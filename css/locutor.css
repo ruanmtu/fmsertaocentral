@@ -1,0 +1,85 @@
+/* =========================================================
+   Card do locutor — usado no site e no painel (mesmo visual).
+   Pensado para fotos recortadas (PNG/WEBP sem fundo): o fundo
+   é montado em camadas, no estilo dos cards da rádio.
+   Variáveis: --c1/--c2 (cores do card), --z (tamanho da foto),
+   --x/--y (posição da foto, em % do card).
+   ========================================================= */
+.host {
+  position: relative; border-radius: var(--radius-lg, 22px); overflow: hidden; aspect-ratio: 4 / 5; isolation: isolate; text-align: left;
+  background: var(--c1, #0b5d2e); border: 1px solid rgba(255, 255, 255, .08); container-type: inline-size;
+}
+.host__photo { position: absolute; inset: 0; overflow: hidden; background: radial-gradient(120% 90% at 30% 8%, var(--c2, #1f9d55), var(--c1, #0b5d2e) 75%); }
+
+/* ---- camadas do fundo ---- */
+.host__fx, .host__fx i, .host__fx b { position: absolute; pointer-events: none; }
+.host__fx { inset: 0; }
+/* raios de sol saindo de trás da cabeça */
+.host__rays {
+  inset: -20%;
+  background: repeating-conic-gradient(from 0deg at 50% 38%, rgba(255, 255, 255, .1) 0 5deg, transparent 5deg 15deg);
+  -webkit-mask-image: radial-gradient(circle at 50% 38%, #000 10%, transparent 62%); mask-image: radial-gradient(circle at 50% 38%, #000 10%, transparent 62%);
+  animation: host-gira 60s linear infinite;
+}
+@keyframes host-gira { to { transform: rotate(360deg); } }
+/* ondas de som concêntricas */
+.host__waves {
+  inset: 0;
+  background: repeating-radial-gradient(circle at 50% 30%, transparent 0 6.5cqw, rgba(255, 255, 255, .07) 6.5cqw 7cqw);
+  -webkit-mask-image: radial-gradient(circle at 50% 30%, #000 20%, transparent 70%); mask-image: radial-gradient(circle at 50% 30%, #000 20%, transparent 70%);
+}
+/* luz atrás da pessoa, para destacar o recorte */
+.host__halo { left: 50%; top: 30%; width: 95%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(circle, rgba(255, 255, 255, .32), rgba(255, 255, 255, .08) 45%, transparent 68%); }
+/* anel dourado */
+.host__ring { left: 50%; top: 30%; width: 74%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; border: .9cqw solid rgba(246, 195, 59, .75); box-shadow: 0 0 6cqw rgba(246, 195, 59, .35), inset 0 0 6cqw rgba(246, 195, 59, .2); }
+.host__ring::after { content: ""; position: absolute; inset: -5.5cqw; border-radius: 50%; border: .5cqw dashed rgba(255, 255, 255, .22); }
+/* frequência gigante, só o contorno */
+.host__freq {
+  left: 0; right: 0; top: 2%; text-align: center; font: 800 31cqw/1 var(--font-head, "Plus Jakarta Sans", sans-serif); letter-spacing: -.05em;
+  color: transparent; -webkit-text-stroke: .45cqw rgba(255, 255, 255, .2);
+}
+/* bolinha listrada (como nos cards da programação) */
+.host__hatch {
+  right: -9%; bottom: 20%; width: 42%; aspect-ratio: 1; border-radius: 50%;
+  background: repeating-linear-gradient(-45deg, rgba(255, 255, 255, .16) 0 1.3cqw, transparent 1.3cqw 3.4cqw);
+}
+.host__dots {
+  left: 5%; top: 44%; width: 22%; aspect-ratio: 1;
+  background: radial-gradient(rgba(255, 255, 255, .35) 22%, transparent 26%) 0 0 / 4.4cqw 4.4cqw;
+  -webkit-mask-image: linear-gradient(135deg, #000, transparent 75%); mask-image: linear-gradient(135deg, #000, transparent 75%);
+}
+/* equalizador dourado no pé do card */
+.host__eq { left: 0; right: 0; bottom: 0; height: 38%; display: flex; align-items: flex-end; gap: 1.6cqw; padding: 0 3cqw; opacity: .55; }
+.host__eq i { position: static; flex: 1; border-radius: 1.4cqw 1.4cqw 0 0; background: linear-gradient(180deg, #f6c33b, rgba(246, 195, 59, 0)); height: var(--h); transition: height .5s cubic-bezier(.2, .8, .2, 1); }
+.host:hover .host__eq i { animation: host-eq 1s ease-in-out infinite alternate; }
+.host__eq i:nth-child(2n) { animation-delay: -.3s !important; }
+.host__eq i:nth-child(3n) { animation-delay: -.6s !important; animation-duration: .8s !important; }
+@keyframes host-eq { from { height: 12%; } to { height: var(--h); } }
+
+/* ---- foto ---- */
+.host__img {
+  position: absolute; left: calc(50% + var(--x, 0) * 1%); top: calc(var(--y, 4) * 1%);
+  width: calc(var(--z, 1) * 100%); max-width: none; height: auto; transform: translateX(-50%); transform-origin: 50% 0;
+  filter: drop-shadow(0 2cqw 4cqw rgba(0, 0, 0, .45)); transition: transform .6s cubic-bezier(.2, .8, .2, 1); user-select: none; -webkit-user-drag: none;
+}
+.host:hover .host__img { transform: translateX(-50%) scale(1.03); }
+.host__ini { position: absolute; left: 0; right: 0; top: 30%; transform: translateY(-50%); text-align: center; font: 800 19cqw var(--font-head, sans-serif); color: rgba(255, 255, 255, .92); letter-spacing: -.04em; text-shadow: 0 2cqw 6cqw rgba(0, 0, 0, .3); }
+
+/* ---- selos e texto ---- */
+.host__logo { position: absolute; z-index: 2; top: 4.5cqw; right: 4.5cqw; width: 15cqw; height: auto; filter: drop-shadow(0 1cqw 2cqw rgba(0, 0, 0, .45)); }
+.host__tag {
+  position: absolute; z-index: 2; top: 5cqw; left: 5cqw; max-width: 66%; padding: 1.4cqw 3cqw; border-radius: 99px;
+  background: #f6c33b; color: #0b1a11; font: 800 3.9cqw/1.15 var(--font-head, sans-serif); letter-spacing: .02em; text-transform: uppercase;
+  box-shadow: 0 1.5cqw 4cqw rgba(0, 0, 0, .3);
+}
+.host__info {
+  position: absolute; z-index: 2; inset: auto 0 0; padding: 18cqw 5.5cqw 5cqw;
+  background: linear-gradient(180deg, transparent, rgba(4, 10, 6, .55) 35%, rgba(4, 10, 6, .94));
+}
+.host__info h3 { margin: 0; font: 800 6.6cqw/1.15 var(--font-head, sans-serif); color: #fff; letter-spacing: -.02em; }
+.host__info p { margin: 1cqw 0 0; color: #f6c33b; font: 700 4.6cqw/1.2 var(--font-head, sans-serif); }
+.host__info p::before { content: ""; display: inline-block; width: 5cqw; height: .6cqw; margin-right: 1.8cqw; vertical-align: middle; border-radius: 1cqw; background: currentColor; }
+
+@media (prefers-reduced-motion: reduce) {
+  .host__rays, .host:hover .host__eq i { animation: none; }
+}

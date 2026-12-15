@@ -313,20 +313,21 @@ label small { font: 400 .8rem var(--font-body); color: var(--muted); }
 .row__grow { flex: 1; min-width: 0; }
 
 /* ---------- Locutores ---------- */
-.people { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 1rem; margin-bottom: 1rem; }
-.person { background: rgba(0, 0, 0, .18); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 1.4rem 1.2rem .6rem; text-align: center; }
-.person__photo {
-  position: relative; width: 96px; height: 96px; margin: 0 auto 1rem; border-radius: 50%; overflow: hidden; cursor: pointer;
-  background: linear-gradient(135deg, var(--green-2), var(--green-deep)); display: grid; place-items: center;
-  box-shadow: 0 0 0 4px var(--bg-2), 0 0 0 6px var(--gold);
-}
-.person__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
-.person__photo span { color: #fff; font: 800 1.7rem var(--font-head); }
-.person__photo em {
-  position: absolute; inset: auto 0 0; background: rgba(0, 0, 0, .65); color: #fff; font: 600 .68rem var(--font-body); font-style: normal;
-  padding: .3rem 0 .5rem; opacity: 0; transition: opacity .2s;
-}
-.person__photo:hover em { opacity: 1; }
+.people { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1rem; margin-bottom: 1rem; }
+.person { background: rgba(0, 0, 0, .18); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: .8rem .8rem .4rem; text-align: center; }
+.person__card { position: relative; margin-bottom: .9rem; border-radius: 22px; touch-action: none; }
+.person__card .host { box-shadow: 0 24px 50px -30px rgba(0, 0, 0, .9); }
+.person__card.tem-foto { cursor: grab; }
+.person__card.is-arrastando { cursor: grabbing; }
+.person__card.is-arrastando .host__img, .person__card.tem-foto .host:hover .host__img { transform: translateX(-50%); transition: none; }
+.person__card.is-arrastando::after { content: ""; position: absolute; inset: 0; border-radius: 22px; outline: 2px dashed var(--gold); outline-offset: -6px; pointer-events: none; }
+.person__tools { display: flex; justify-content: center; gap: .5rem; margin-bottom: .7rem; }
+.person__tools .btn svg { width: 16px; height: 16px; }
+.person__tools .icon-btn:hover { color: var(--gold); }
+.person__zoom { display: flex; align-items: center; gap: .6rem; margin-bottom: .3rem; font: 600 .78rem var(--font-head); color: var(--muted); }
+.person__zoom b { width: 3rem; text-align: right; color: var(--text); font-weight: 700; }
+.person__zoom input { flex: 1; accent-color: var(--gold); }
+.person__dica { margin: 0 0 1rem; font-size: .76rem; color: var(--muted); line-height: 1.4; }
 .person label { text-align: left; }
 .person__actions { display: flex; justify-content: flex-end; align-items: center; gap: .3rem; margin-bottom: .6rem; }
 

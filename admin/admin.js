@@ -264,14 +264,102 @@
     var p = String(nome || "").split(/\s+/).filter(function (w) { return w.length > 2; });
     return (p.slice(0, 2).map(function (w) { return w[0]; }).join("") || String(nome || "?").slice(0, 2)).toUpperCase();
   }
+
+  /* Card do locutor: mesmo HTML e CSS (css/locutor.css) do site */
+  var ALTURAS_EQ = [38, 62, 45, 80, 55, 92, 48, 70, 40, 66, 52, 84];
+  function num(v, d) { v = parseFloat(v); return isFinite(v) ? v : d; }
+  function horarioLocutor(programa, grade) {
+    var alvo = String(programa || "").trim().toLowerCase();
+    if (!alvo) return "";
+    var dias = { semana: "", sabado: "", domingo: "" };
+    Object.keys(dias).forEach(function (d) {
+      ((grade || {})[d] || []).forEach(function (it) {
+        if (!dias[d] && String(it.titulo || "").trim().toLowerCase() === alvo) dias[d] = it.inicio;
+      });
+    });
+    var s = dias.semana, sa = dias.sabado, dom = dias.domingo;
+    var rotulo = s && sa && dom ? "Todo dia" : s && sa ? "Seg–Sáb" : s && dom ? "Seg–Sex e Dom" : s ? "Seg–Sex" : sa && dom ? "Sáb e Dom" : sa ? "Sábado" : dom ? "Domingo" : "";
+    var hora = s || sa || dom;
+    return rotulo ? rotulo + " · " + hora.replace(":", "h") : "";
+  }
+  function htmlLocutor(l, i, opt) {
+    var c = palette[i % palette.length];
+    var bars = ALTURAS_EQ.map(function (h) { return '<i style="--h:' + h + '%"></i>'; }).join("");
+    var tag = horarioLocutor(l.programa, opt.grade);
+    var foto = opt.foto
+      ? '<img class="host__img" src="' + esc(opt.foto) + '" alt="' + esc(l.nome) + '" draggable="false" loading="lazy" style="--z:' + num(l.z, 1) + ";--x:" + num(l.x, 0) + ";--y:" + num(l.y, 4) + '">'
+      : '<span class="host__ini">' + esc(iniciais(l.nome)) + "</span>";
+    return '<article class="host" style="--c1:' + c[0] + ";--c2:" + c[1] + '">' +
+      '<div class="host__photo"><span class="host__fx" aria-hidden="true">' +
+      '<i class="host__rays"></i><i class="host__waves"></i><b class="host__freq">' + esc(opt.freq || "104,9") + "</b>" +
+      '<i class="host__hatch"></i><i class="host__dots"></i><i class="host__halo"></i><i class="host__ring"></i>' +
+      '<i class="host__eq">' + bars + "</i></span>" + foto + "</div>" +
+      '<img class="host__logo" src="' + opt.base + 'assets/img/icon-192.png" alt="" aria-hidden="true">' +
+      (tag ? '<span class="host__tag">' + esc(tag) + "</span>" : "") +
+      '<div class="host__info"><h3>' + esc(l.nome || "Nome do locutor") + "</h3>" + (l.programa ? "<p>" + esc(l.programa) + "</p>" : "") + "</div></article>";
+  }
+  var palette = [["#0b5d2e", "#1f9d55"], ["#8a5a00", "#f0a31a"], ["#064e3b", "#0f9f6e"], ["#14532d", "#4d7c0f"]];
+  var icoFoto = '<svg viewBox="0 0 24 24"><path d="M9 3 7.2 5H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3.2L15 3zm3 5a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg>';
+  var icoCentro = '<svg viewBox="0 0 24 24"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM3 11h3v2H3zm15 0h3v2h-3zM11 3h2v3h-2zm0 15h2v3h-2z"/></svg>';
+
+  function cardAdmin(l, i) {
+    return htmlLocutor(l, i, { foto: l.foto ? "../" + l.foto : "", grade: site.programacao, freq: (site.geral || {}).frequencia, base: "../" });
+  }
+  function limitar(v, a, b) { return Math.min(b, Math.max(a, v)); }
+
+  // arrastar para mover, rolar (ou o controle) para aumentar/diminuir
+  function ligarEnquadre(el, l) {
+    var card = $(".person__card", el), img = $(".host__img", card), faixa = $("[data-zoom]", el);
+    if (!img) return;
+    function aplicar() {
+      img.style.setProperty("--z", l.z); img.style.setProperty("--x", l.x); img.style.setProperty("--y", l.y);
+      if (faixa) { faixa.value = Math.round(l.z * 100); $("[data-zoom-v]", el).textContent = Math.round(l.z * 100) + "%"; }
+    }
+    l.z = num(l.z, 1); l.x = num(l.x, 0); l.y = num(l.y, 4);
+    var ini = null;
+    card.addEventListener("pointerdown", function (e) {
+      if (e.button) return;
+      ini = { px: e.clientX, py: e.clientY, x: l.x, y: l.y, w: card.offsetWidth, h: card.offsetHeight };
+      card.setPointerCapture(e.pointerId); card.classList.add("is-arrastando"); e.preventDefault();
+    });
+    card.addEventListener("pointermove", function (e) {
+      if (!ini) return;
+      l.x = +limitar(ini.x + (e.clientX - ini.px) / ini.w * 100, -100, 100).toFixed(2);
+      l.y = +limitar(ini.y + (e.clientY - ini.py) / ini.h * 100, -100, 100).toFixed(2);
+      aplicar();
+    });
+    function soltar() { if (!ini) return; ini = null; card.classList.remove("is-arrastando"); marcar(); }
+    card.addEventListener("pointerup", soltar); card.addEventListener("pointercancel", soltar);
+    card.addEventListener("wheel", function (e) {
+      e.preventDefault();
+      l.z = +limitar(l.z * (e.deltaY < 0 ? 1.05 : 1 / 1.05), 0.3, 3).toFixed(3); aplicar(); marcar();
+    }, { passive: false });
+    if (faixa) faixa.addEventListener("input", function () { l.z = faixa.value / 100; aplicar(); marcar(); });
+    var c = $("[data-centro]", el);
+    if (c) c.addEventListener("click", function () { l.z = 1; l.x = 0; l.y = 4; aplicar(); marcar(); });
+    aplicar();
+  }
+
+  function trocarParte(velho, novo, k) {
+    var a = $("." + k, velho), b = $("." + k, novo);
+    if (a && b) a.parentNode.replaceChild(b, a);
+    else if (a) a.parentNode.removeChild(a);
+    else if (b) velho.appendChild(b);
+  }
+
   function renderLocutores() {
     var lista = site.locutores = site.locutores || [];
     var box = $("#listaLocutores");
     box.innerHTML = lista.length ? lista.map(function (l, i) {
-      var foto = l.foto ? '<img src="../' + esc(l.foto) + '" alt="">' : "<span>" + esc(iniciais(l.nome)) + "</span>";
       return '<div class="person" data-i="' + i + '">' +
-        '<label class="person__photo" title="Trocar foto">' + foto +
-        '<input type="file" accept="image/png,image/jpeg,image/webp" hidden><em>Trocar foto</em></label>' +
+        '<div class="person__card' + (l.foto ? " tem-foto" : "") + '">' + cardAdmin(l, i) + "</div>" +
+        '<div class="person__tools">' +
+        '<label class="btn btn--soft btn--sm">' + icoFoto + (l.foto ? "Trocar foto" : "Enviar foto") +
+        '<input type="file" accept="image/png,image/jpeg,image/webp" hidden></label>' +
+        (l.foto ? '<button class="icon-btn" data-centro title="Voltar ao enquadramento padrão" aria-label="Voltar ao enquadramento padrão">' + icoCentro + "</button>" : "") +
+        "</div>" +
+        (l.foto ? '<div class="person__zoom"><span>Tamanho</span><input type="range" min="30" max="300" step="1" data-zoom aria-label="Tamanho da foto"><b data-zoom-v></b></div>' +
+          '<p class="person__dica">Arraste a foto para enquadrar. A rodinha do mouse também aumenta e diminui.</p>' : "") +
         '<label>Nome <input data-k="nome" maxlength="80" value="' + esc(l.nome) + '"></label>' +
         '<label>Programa <input data-k="programa" maxlength="80" value="' + esc(l.programa) + '"></label>' +
         '<div class="person__actions">' +
@@ -279,24 +367,38 @@
         '<button class="icon-btn" data-del title="Remover locutor" aria-label="Remover locutor">' + icoLixo + "</button></div></div>";
     }).join("") : '<p class="empty">Nenhum locutor cadastrado.</p>';
     $$(".person", box).forEach(function (el) {
-      var i = +el.dataset.i;
+      var i = +el.dataset.i, l = lista[i];
+      ligarEnquadre(el, l);
       $$("input[data-k]", el).forEach(function (inp) {
-        inp.addEventListener("input", function () { lista[i][inp.dataset.k] = inp.value; marcar(); });
+        inp.addEventListener("input", function () {
+          l[inp.dataset.k] = inp.value; marcar();
+          // atualiza só o texto do card, sem perder o foco do campo
+          var tmp = document.createElement("div");
+          tmp.innerHTML = cardAdmin(l, i);
+          var novo = $(".host", tmp), velho = $(".person__card .host", el);
+          trocarParte(velho, novo, "host__info");
+          trocarParte(velho, novo, "host__tag");
+          var ini = $(".host__ini", velho);
+          if (ini) ini.textContent = iniciais(l.nome);
+        });
       });
       $("input[type=file]", el).addEventListener("change", function (e) {
         toast("Enviando foto…");
         enviarImagem(e.target.files[0]).then(function (c) {
-          lista[i].foto = c; marcar(); renderLocutores(); toast("Foto enviada. Lembre de salvar.");
+          l.foto = c; l.z = 1; l.x = 0; l.y = 4;
+          marcar(); renderLocutores(); toast("Foto enviada. Ajuste o enquadramento e salve.");
         }).catch(function (err) { toast(err.message, true); });
       });
       var sf = $("[data-sem-foto]", el);
-      if (sf) sf.addEventListener("click", function () { lista[i].foto = ""; marcar(); renderLocutores(); });
+      if (sf) sf.addEventListener("click", function () { l.foto = ""; marcar(); renderLocutores(); });
       $("[data-del]", el).addEventListener("click", function () {
-        if (!confirm('Remover o locutor "' + (lista[i].nome || "sem nome") + '"?')) return;
+        if (!confirm('Remover o locutor "' + (l.nome || "sem nome") + '"?')) return;
         lista.splice(i, 1); marcar(); renderLocutores();
       });
     });
   }
+  // o selo de horário do card depende da programação: atualiza ao abrir a aba
+  window.addEventListener("hashchange", function () { if (location.hash === "#locutores" && site) renderLocutores(); });
   $("#addLocutor").addEventListener("click", function () {
     site.locutores.push({ nome: "", programa: "", foto: "" });
     marcar(); renderLocutores();

@@ -161,11 +161,14 @@ function aplicar_grade(array $site): array
     $chave = fn($n) => mb_strtolower(preg_replace('/\s+/u', ' ', trim((string) $n)));
     $fotos = [];
     foreach ($site['locutores'] ?? [] as $l) {
-        if (!empty($l['foto'])) $fotos[$chave($l['nome'] ?? '')] = $l['foto'];
+        if (!empty($l['foto'])) $fotos[$chave($l['nome'] ?? '')] = $l;
     }
     $site['programacao'] = $def['programacao'];
     $site['locutores'] = array_map(function ($l) use ($fotos, $chave) {
-        $l['foto'] = $fotos[$chave($l['nome'])] ?? ($l['foto'] ?? '');
+        $antigo = $fotos[$chave($l['nome'])] ?? null;
+        if ($antigo) {
+            foreach (['foto', 'z', 'x', 'y'] as $k) if (isset($antigo[$k])) $l[$k] = $antigo[$k];
+        }
         return $l;
     }, $def['locutores'] ?? []);
     $site['grade'] = GRADE_ATUAL;
@@ -234,6 +237,9 @@ function sanitize_site(array $in): array
             'nome'     => str_field($l['nome'] ?? '', 80),
             'programa' => str_field($l['programa'] ?? '', 80),
             'foto'     => upload_field($l['foto'] ?? ''),
+            'z'        => round(max(0.3, min(3, (float) ($l['z'] ?? 1))), 3),
+            'x'        => round(max(-100, min(100, (float) ($l['x'] ?? 0))), 2),
+            'y'        => round(max(-100, min(100, (float) ($l['y'] ?? 4))), 2),
         ], 40),
         'apoiadores' => list_field($in['apoiadores'] ?? [], fn($a) => [
             'nome'      => str_field($a['nome'] ?? '', 80),
