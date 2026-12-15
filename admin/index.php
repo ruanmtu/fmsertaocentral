@@ -31,30 +31,74 @@ $v    = '?v=' . (@filemtime(__DIR__ . '/admin.js') ?: 1);
 <?php if ($modo !== 'painel'): ?>
   <!-- ===== Login / primeiro acesso ===== -->
   <main class="auth">
-    <form class="auth__card" id="authForm" data-acao="<?= $modo === 'criar' ? 'criar-conta' : 'login' ?>">
-      <img src="../assets/img/logo-contorno.webp" alt="FM Sertão Central 104,9" class="auth__logo" width="240" height="84">
-      <?php if ($modo === 'criar'): ?>
-        <h1>Bem-vindo ao painel</h1>
-        <p class="muted">Primeiro acesso: crie o usuário e a senha de administrador. Guarde bem esses dados.</p>
-      <?php else: ?>
-        <h1>Acesso ao painel</h1>
-        <p class="muted">Entre para atualizar o site da rádio.</p>
-      <?php endif; ?>
-      <label>Usuário
-        <input type="text" name="usuario" autocomplete="username" required autofocus>
-      </label>
-      <label>Senha
-        <input type="password" name="senha" autocomplete="<?= $modo === 'criar' ? 'new-password' : 'current-password' ?>" required minlength="<?= $modo === 'criar' ? 8 : 1 ?>">
-      </label>
-      <?php if ($modo === 'criar'): ?>
-        <label>Repita a senha
-          <input type="password" name="senha2" autocomplete="new-password" required minlength="8">
+    <span class="auth__glow auth__glow--1" aria-hidden="true"></span>
+    <span class="auth__glow auth__glow--2" aria-hidden="true"></span>
+
+    <div class="auth__shell">
+      <!-- Vitrine da marca (só no computador) -->
+      <section class="auth__hero">
+        <img src="../assets/img/logo-contorno.webp" alt="FM Sertão Central 104,9" class="auth__hero-logo" width="200" height="70">
+        <div class="auth__art" aria-hidden="true">
+          <span class="auth__ring"></span><span class="auth__ring auth__ring--2"></span><span class="auth__ring auth__ring--3"></span>
+          <img src="../assets/img/icon-512.png" alt="" width="150" height="150">
+        </div>
+        <span class="auth__pill"><i></i>Painel de gestão · 104,9 FM</span>
+        <h2>Tudo da rádio,<br><span>num só lugar.</span></h2>
+        <ul class="auth__feats">
+          <li><svg viewBox="0 0 24 24"><path d="M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 16H5V9h14z"/></svg>Programação e locutores</li>
+          <li><svg viewBox="0 0 24 24"><path d="M12 21.4 10.6 20C5.4 15.4 2 12.3 2 8.5 2 5.4 4.4 3 7.5 3c1.7 0 3.4.8 4.5 2.1C13.1 3.8 14.8 3 16.5 3 19.6 3 22 5.4 22 8.5c0 3.8-3.4 6.9-8.6 11.5z"/></svg>Apoiadores e propagandas</li>
+          <li><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-9 9v7a2 2 0 0 0 2 2h2v-8H5v-1a7 7 0 0 1 14 0v1h-2v8h2a2 2 0 0 0 2-2v-7a9 9 0 0 0-9-9z"/></svg>Streaming e WhatsApp do estúdio</li>
+        </ul>
+        <div class="auth__eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </section>
+
+      <!-- Formulário -->
+      <form class="auth__card" id="authForm" data-acao="<?= $modo === 'criar' ? 'criar-conta' : 'login' ?>">
+        <img src="../assets/img/logo-contorno.webp" alt="FM Sertão Central 104,9" class="auth__logo" width="240" height="84">
+        <span class="auth__kicker"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1 3 5v6c0 5.5 3.8 10.7 9 12 5.2-1.3 9-6.5 9-12V5z"/></svg>Área restrita</span>
+        <?php if ($modo === 'criar'): ?>
+          <h1>Bem-vindo ao painel</h1>
+          <p class="muted">Primeiro acesso: crie o usuário e a senha de administrador. Guarde bem esses dados.</p>
+        <?php else: ?>
+          <h1>Que bom te ver de novo</h1>
+          <p class="muted">Entre para atualizar o site da rádio.</p>
+        <?php endif; ?>
+        <label>Usuário
+          <span class="field">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0 2c-3.3 0-10 1.7-10 5v3h20v-3c0-3.3-6.7-5-10-5z"/></svg>
+            <input type="text" name="usuario" autocomplete="username" placeholder="Seu usuário" required autofocus>
+          </span>
         </label>
-      <?php endif; ?>
-      <p class="msg" id="authMsg" role="alert"></p>
-      <button class="btn btn--primary btn--block" type="submit"><?= $modo === 'criar' ? 'Criar acesso e entrar' : 'Entrar' ?></button>
-      <a href="../" class="auth__back">← Voltar para o site</a>
-    </form>
+        <label>Senha
+          <span class="field">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 5a3 3 0 0 1 6 0v3H9z"/></svg>
+            <input type="password" name="senha" autocomplete="<?= $modo === 'criar' ? 'new-password' : 'current-password' ?>" placeholder="<?= $modo === 'criar' ? 'Mínimo de 8 caracteres' : 'Sua senha' ?>" required minlength="<?= $modo === 'criar' ? 8 : 1 ?>">
+            <button type="button" class="field__eye" data-olho aria-label="Mostrar senha" aria-pressed="false">
+              <svg class="eye-on" viewBox="0 0 24 24"><path d="M12 5C6.5 5 2.7 9.3 1.5 12c1.2 2.7 5 7 10.5 7s9.3-4.3 10.5-7C21.3 9.3 17.5 5 12 5zm0 11a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm0-6a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></svg>
+              <svg class="eye-off" viewBox="0 0 24 24"><path d="M2.8 2.8 1.4 4.2l3.2 3.2C2.9 8.8 1.9 10.6 1.5 12c1.2 2.7 5 7 10.5 7 1.8 0 3.4-.4 4.8-1.1l3 3 1.4-1.4zM12 16a4 4 0 0 1-3.8-5.2l1.6 1.6a2 2 0 0 0 1.8 1.8l1.6 1.6c-.4.1-.8.2-1.2.2zm0-11c5.5 0 9.3 4.3 10.5 7-.5 1.2-1.5 2.7-2.9 4l-3.7-3.7A4 4 0 0 0 11.7 8L8.9 5.4C9.9 5.2 10.9 5 12 5z"/></svg>
+            </button>
+          </span>
+        </label>
+        <?php if ($modo === 'criar'): ?>
+          <label>Repita a senha
+            <span class="field">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 5a3 3 0 0 1 6 0v3H9z"/></svg>
+              <input type="password" name="senha2" autocomplete="new-password" placeholder="Digite a senha de novo" required minlength="8">
+            </span>
+          </label>
+        <?php endif; ?>
+        <p class="msg" id="authMsg" role="alert"></p>
+        <button class="btn btn--primary btn--block auth__submit" type="submit">
+          <span class="auth__spin" aria-hidden="true"></span>
+          <span class="auth__label"><?= $modo === 'criar' ? 'Criar acesso e entrar' : 'Entrar no painel' ?></span>
+          <svg class="auth__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 5l7 7-7 7-1.4-1.4 4.6-4.6H4v-2h12.2l-4.6-4.6z"/></svg>
+        </button>
+        <div class="auth__foot">
+          <a href="../" class="auth__back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 4 12l7 7 1.4-1.4L7.8 13H20v-2H7.8l4.6-4.6z"/></svg>Voltar para o site</a>
+          <span class="auth__secure"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1 3 5v6c0 5.5 3.8 10.7 9 12 5.2-1.3 9-6.5 9-12V5zm-1.4 15.4L6.6 12.4 8 11l2.6 2.6L16 8.2l1.4 1.4z"/></svg>Conexão protegida</span>
+        </div>
+      </form>
+    </div>
   </main>
 
 <?php else: ?>

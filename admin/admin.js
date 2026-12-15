@@ -41,10 +41,27 @@
       }
       var btn = $("button[type=submit]", form);
       btn.disabled = true;
+      form.classList.add("is-busy");
+      form.classList.remove("is-erro");
       msg.textContent = "";
       api(form.dataset.acao, { usuario: d.usuario, senha: d.senha })
-        .then(function () { location.reload(); })
-        .catch(function (err) { msg.textContent = err.message; btn.disabled = false; });
+        .then(function () { form.classList.add("is-ok"); setTimeout(function () { location.reload(); }, 350); })
+        .catch(function (err) {
+          msg.textContent = err.message; btn.disabled = false;
+          form.classList.remove("is-busy");
+          void form.offsetWidth; form.classList.add("is-erro");
+        });
+    });
+    // mostrar / esconder a senha
+    $$("[data-olho]", form).forEach(function (b) {
+      b.addEventListener("click", function () {
+        var inp = b.parentNode.querySelector("input");
+        var ver = inp.type === "password";
+        inp.type = ver ? "text" : "password";
+        b.setAttribute("aria-pressed", String(ver));
+        b.setAttribute("aria-label", ver ? "Esconder senha" : "Mostrar senha");
+        inp.focus();
+      });
     });
     return;
   }
