@@ -147,7 +147,7 @@ function read_site(): array
  * troca programação e locutores pelos do modelo (site.default.json) uma única vez.
  * Fotos já enviadas são mantidas para locutores de mesmo nome.
  */
-const GRADE_ATUAL = 5; // 2 = programação e locutores, 3 = contato e redes, 4 = logos 16:9 e destaque, 5 = slogan
+const GRADE_ATUAL = 6; // 2 = programação e locutores, 3 = contato e redes, 4 = logos 16:9 e destaque, 5 = slogan, 6 = Refis
 
 function precisa_grade(array $site): bool
 {
@@ -172,6 +172,19 @@ function aplicar_grade(array $site): array
     if ($versao < 5 && ($site['geral']['heroTitulo'] ?? '') === 'A rádio que é a' && ($site['geral']['heroDestaque'] ?? '') === 'cara do Sertão') {
         $site['geral']['heroTitulo'] = 'O Sertão';
         $site['geral']['heroDestaque'] = 'ligado em você';
+    }
+    if ($versao < 6) {
+        // primeiro destaque oficial: arte do Refis (Governo do Ceará); o card de exemplo sai do ar
+        $site['anuncios'] = $site['anuncios'] ?? [];
+        $refis = 'uploads/5aef3f5390b1ae3834b788b0.webp';
+        $tem = false;
+        foreach ($site['anuncios'] ?? [] as $i => $a) {
+            if (($a['imagem'] ?? '') === $refis) $tem = true;
+            if (($a['imagem'] ?? '') === '' && ($a['titulo'] ?? '') === 'Sua marca em destaque para todo o Sertão Central') $site['anuncios'][$i]['ativo'] = false;
+        }
+        if (!$tem) {
+            array_unshift($site['anuncios'], ['titulo' => 'Refis Ceará: até 100% de desconto em multas e juros', 'texto' => '', 'link' => '', 'imagem' => $refis, 'ativo' => true]);
+        }
     }
     if ($versao < 4) {
         // a área da logo passou a ser 16:9 (arte inteira, sem cortes): o zoom antigo não vale mais
