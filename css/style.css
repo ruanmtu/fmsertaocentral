@@ -617,7 +617,7 @@ a.flink:hover .flink__ico, button.flink:hover .flink__ico { background: rgba(246
   .sponsor__body h3 { font-size: .88rem; }
   .sponsor__cat { font-size: .6rem; }
   .sponsor--master { flex-direction: column; }
-  .sponsor--master .sponsor__logo { width: 100%; }
+  .sponsor--master .sponsor__logo { width: 100%; border-radius: 0; }
   .sponsor--master .sponsor__body { padding: .9rem 1rem 1rem; }
   .cta { padding: 1.6rem; }
   .cta .btn { width: 100%; }
