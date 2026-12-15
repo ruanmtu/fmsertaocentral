@@ -5,8 +5,8 @@
     "streamUrl": "",
     "whatsapp": "5588994455570",
     "heroTag": "No ar agora",
-    "heroTitulo": "A rádio que é a",
-    "heroDestaque": "cara do Sertão",
+    "heroTitulo": "O Sertão",
+    "heroDestaque": "ligado em você",
     "heroTexto": "Música boa, informação de verdade e a companhia de sempre. Sintonize 104,9 FM ou ouça de qualquer lugar, aqui mesmo no site."
   },
   "destaques": [
@@ -381,5 +381,5 @@
     "x": "https://x.com/fmsertaocentral",
     "youtube": ""
   },
-  "grade": 4
+  "grade": 5
 }

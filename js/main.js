@@ -141,6 +141,8 @@
   function aplicarTextos() {
     var g = site.geral, at = site.apoiadoresTexto || {}, c = site.contato || {};
     texto("nome", g.nome);
+    // slogan antigo (padrão de fábrica) vira o slogan oficial
+    if (g.heroTitulo === "A rádio que é a" && g.heroDestaque === "cara do Sertão") { g.heroTitulo = "O Sertão"; g.heroDestaque = "ligado em você"; }
     texto("heroTag", g.heroTag); texto("heroTitulo", g.heroTitulo);
     texto("heroDestaque", g.heroDestaque); texto("heroTexto", g.heroTexto);
     texto("apTitulo", at.titulo); texto("apTexto", at.texto);

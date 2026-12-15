@@ -147,7 +147,7 @@ function read_site(): array
  * troca programação e locutores pelos do modelo (site.default.json) uma única vez.
  * Fotos já enviadas são mantidas para locutores de mesmo nome.
  */
-const GRADE_ATUAL = 4; // 2 = programação e locutores, 3 = contato e redes, 4 = logos 16:9 e destaque
+const GRADE_ATUAL = 5; // 2 = programação e locutores, 3 = contato e redes, 4 = logos 16:9 e destaque, 5 = slogan
 
 function precisa_grade(array $site): bool
 {
@@ -168,6 +168,10 @@ function aplicar_grade(array $site): array
         $site['geral']['whatsapp'] = $def['geral']['whatsapp'] ?? '';
         foreach (['telefone', 'email', 'endereco'] as $k) $site['contato'][$k] = $def['contato'][$k] ?? '';
         $site['redes'] = $def['redes'] ?? [];
+    }
+    if ($versao < 5 && ($site['geral']['heroTitulo'] ?? '') === 'A rádio que é a' && ($site['geral']['heroDestaque'] ?? '') === 'cara do Sertão') {
+        $site['geral']['heroTitulo'] = 'O Sertão';
+        $site['geral']['heroDestaque'] = 'ligado em você';
     }
     if ($versao < 4) {
         // a área da logo passou a ser 16:9 (arte inteira, sem cortes): o zoom antigo não vale mais
