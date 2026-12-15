@@ -114,7 +114,7 @@ $v    = '?v=' . (@filemtime(__DIR__ . '/admin.js') ?: 1);
         <a href="#inicio" data-tab="inicio" title="Início"><span class="rail__ico"><svg viewBox="0 0 24 24"><path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z"/></svg></span><span class="rail__txt">Início</span></a>
         <a href="#geral" data-tab="geral" title="Rádio e topo"><span class="rail__ico"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-9 9v7a2 2 0 0 0 2 2h2v-8H5v-1a7 7 0 0 1 14 0v1h-2v8h2a2 2 0 0 0 2-2v-7a9 9 0 0 0-9-9z"/></svg></span><span class="rail__txt">Rádio</span></a>
         <a href="#destaques" data-tab="destaques" title="Destaques"><span class="rail__ico"><svg viewBox="0 0 24 24"><path d="M12 2 15 9l7 .6-5.3 4.6L18.3 21 12 17.3 5.7 21l1.6-6.8L2 9.6 9 9z"/></svg></span><span class="rail__txt">Destaques</span></a>
-        <a href="#publicidade" data-tab="publicidade" title="Publicidade"><span class="rail__ico"><svg viewBox="0 0 24 24"><path d="M3 10v4a1 1 0 0 0 1 1h2l4 5h2V4h-2L6 9H4a1 1 0 0 0-1 1zm13.5 2A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg><span class="count" id="countAnuncios"></span></span><span class="rail__txt">Anúncios</span></a>
+        <a href="#publicidade" data-tab="publicidade" title="Em destaque"><span class="rail__ico"><svg viewBox="0 0 24 24"><path d="M3 10v4a1 1 0 0 0 1 1h2l4 5h2V4h-2L6 9H4a1 1 0 0 0-1 1zm13.5 2A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg><span class="count" id="countAnuncios"></span></span><span class="rail__txt">Em destaque</span></a>
         <a href="#programacao" data-tab="programacao" title="Programação"><span class="rail__ico"><svg viewBox="0 0 24 24"><path d="M7 2v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2zm-2 8h14v10H5z"/></svg></span><span class="rail__txt">Programação</span></a>
         <a href="#locutores" data-tab="locutores" title="Locutores"><span class="rail__ico"><svg viewBox="0 0 24 24"><path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0 2c-4 0-9 2-9 5v3h18v-3c0-3-5-5-9-5z"/></svg></span><span class="rail__txt">Locutores</span></a>
         <a href="#futebol" data-tab="futebol" title="Futebol: jogos"><span class="rail__ico"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 3.3 2.6 1.9-1 3h-3.2l-1-3zM5.6 8.5l2 .4 1 3.1-1.5 2.3-2.4-.3A8 8 0 0 1 5.6 8.5zm12.8 0a8 8 0 0 1 .9 5.5l-2.4.3-1.5-2.3 1-3.1zM9.8 15.6h4.4l1.3 2.2a8 8 0 0 1-7 0z"/></svg><span class="count" id="countJogos"></span></span><span class="rail__txt">Futebol</span></a>
@@ -150,7 +150,7 @@ $v    = '?v=' . (@filemtime(__DIR__ . '/admin.js') ?: 1);
           <div class="stats" id="stats"></div>
           <div class="shortcuts">
             <a href="#apoiadores" class="shortcut"><strong>+ Novo apoiador</strong><span>Cadastre uma empresa parceira com logo e link</span></a>
-            <a href="#publicidade" class="shortcut"><strong>+ Nova propaganda</strong><span>Card de destaque com imagem, texto e botão</span></a>
+            <a href="#publicidade" class="shortcut"><strong>+ Novo destaque</strong><span>Card em destaque com imagem, título e subtítulo</span></a>
             <a href="#programacao" class="shortcut"><strong>Atualizar programação</strong><span>Horários e programas de cada dia</span></a>
             <a href="#geral" class="shortcut"><strong>Streaming e WhatsApp</strong><span>Link do áudio ao vivo e número do estúdio</span></a>
           </div>
@@ -194,16 +194,16 @@ $v    = '?v=' . (@filemtime(__DIR__ . '/admin.js') ?: 1);
           </div>
         </section>
 
-        <!-- Publicidade -->
+        <!-- Em destaque -->
         <section class="tab" data-tab="publicidade" hidden>
           <div class="card">
             <div class="card__head">
-              <h2>Cards de propaganda</h2>
-              <button class="btn btn--primary" id="addAnuncio">+ Nova propaganda</button>
+              <h2>Cards em destaque</h2>
+              <button class="btn btn--primary" id="addAnuncio">+ Novo destaque</button>
             </div>
-            <p class="muted">Aparecem em destaque logo abaixo do topo do site. Com mais de uma propaganda visível, elas passam sozinhas a cada 7 segundos.
-              <br><strong>Imagem:</strong> de preferência 1200 × 750 px (horizontal). <strong>Só imagem, sem título:</strong> vira um banner inteiro clicável.
-              <br><strong>Link:</strong> endereço de site, Instagram ou WhatsApp (https://wa.me/55…). Para levar ao contato da rádio, use <code>#contato</code>.</p>
+            <p class="muted">Aparecem logo abaixo do topo do site, com imagem, título e subtítulo. Com mais de um card visível, eles passam sozinhos a cada 7 segundos.
+              <br><strong>Imagem:</strong> de preferência 1200 × 750 px (horizontal). <strong>Só imagem, sem título:</strong> vira um banner inteiro.
+              <br><strong>Link (opcional):</strong> ao clicar no card, abre esse endereço (site, Instagram ou WhatsApp). Deixe vazio para não ter link.</p>
             <div class="ads-admin" id="listaAnuncios"></div>
           </div>
         </section>
@@ -347,7 +347,7 @@ $v    = '?v=' . (@filemtime(__DIR__ . '/admin.js') ?: 1);
             <button type="button" class="btn btn--link" id="logoRemover">Remover</button>
           </div>
           <div class="person__zoom" id="logoZoomBox"><span>Tamanho</span><input type="range" min="30" max="300" step="1" id="logoZoom" aria-label="Tamanho da logo"><b id="logoZoomV"></b></div>
-          <p class="person__dica" id="logoDica">Arraste a logo dentro da caixa para posicionar. A rodinha do mouse também aumenta e diminui. PNG, JPG ou WEBP, de preferência com fundo transparente ou branco.</p>
+          <p class="person__dica" id="logoDica">Tamanho ideal da arte: <strong>2000 × 1125 px</strong> (formato 16:9) — assim ela aparece inteira, sem cortes. Arraste para posicionar; a rodinha do mouse aumenta e diminui.</p>
         </div>
         <label>Nome da empresa * <input name="nome" required maxlength="80"></label>
         <div class="grid-2">

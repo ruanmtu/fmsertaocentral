@@ -96,7 +96,7 @@
 
   /* ---------- Abas ---------- */
   var titulos = {
-    inicio: "Início", geral: "Rádio e topo", destaques: "Destaques", publicidade: "Publicidade", programacao: "Programação",
+    inicio: "Início", geral: "Rádio e topo", destaques: "Destaques", publicidade: "Em destaque", programacao: "Programação",
     locutores: "Locutores", futebol: "Futebol", apoiadores: "Apoiadores", contato: "Contato e redes", conta: "Minha conta"
   };
   function abrirAba() {
@@ -592,18 +592,18 @@
         '<label class="adm-ad__img" title="Trocar imagem">' + img +
         '<input type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden><em>Trocar imagem</em></label>' +
         '<div class="adm-ad__fields">' +
-        '<div class="grid-2">' + campo("Etiqueta", "etiqueta", 30, "Ex.: Promoção") + campo("Título", "titulo", 90, "Deixe vazio para banner só com imagem") + "</div>" +
-        campo("Texto", "texto", 260, "Uma frase curta sobre a oferta", true) +
-        '<div class="grid-2">' + campo("Link (site, Instagram ou WhatsApp)", "link", 500, "https://") + campo("Texto do botão", "botao", 30, "Saiba mais") + "</div>" +
+        campo("Título", "titulo", 90, "Deixe vazio para banner só com imagem") +
+        campo("Subtítulo", "texto", 260, "Uma frase curta de apoio ao título", true) +
+        campo("Link ao clicar (opcional)", "link", 500, "https://") +
         '<div class="adm-ad__foot">' +
         '<label class="switch"><input type="checkbox" data-ativo' + (a.ativo ? " checked" : "") + "><span></span> Visível no site</label>" +
         '<span class="spacer"></span>' +
         (a.imagem ? '<button class="btn btn--link" data-sem-img>Tirar imagem</button>' : "") +
         '<button class="icon-btn" data-up title="Mover para cima" aria-label="Mover para cima"' + (i === 0 ? " disabled" : "") + ">↑</button>" +
         '<button class="icon-btn" data-down title="Mover para baixo" aria-label="Mover para baixo"' + (i === lista.length - 1 ? " disabled" : "") + ">↓</button>" +
-        '<button class="icon-btn" data-del title="Excluir propaganda" aria-label="Excluir propaganda">' + icoLixo + "</button>" +
+        '<button class="icon-btn" data-del title="Excluir destaque" aria-label="Excluir destaque">' + icoLixo + "</button>" +
         "</div></div></article>";
-    }).join("") : '<p class="empty">Nenhuma propaganda cadastrada. Clique em “+ Nova propaganda”.</p>';
+    }).join("") : '<p class="empty">Nenhum destaque cadastrado. Clique em “+ Novo destaque”.</p>';
     $$(".adm-ad", box).forEach(function (el) {
       var i = +el.dataset.i;
       $$("[data-k]", el).forEach(function (inp) {
@@ -623,7 +623,7 @@
       $("[data-up]", el).addEventListener("click", function () { moverAnuncio(i, -1); });
       $("[data-down]", el).addEventListener("click", function () { moverAnuncio(i, 1); });
       $("[data-del]", el).addEventListener("click", function () {
-        if (!confirm('Excluir a propaganda "' + (lista[i].titulo || "sem título") + '"?')) return;
+        if (!confirm('Excluir o destaque "' + (lista[i].titulo || "sem título") + '"?')) return;
         lista.splice(i, 1); marcar(); renderAnuncios();
       });
     });
@@ -635,7 +635,7 @@
     marcar(); renderAnuncios();
   }
   $("#addAnuncio").addEventListener("click", function () {
-    site.anuncios.unshift({ etiqueta: "Destaque", titulo: "", texto: "", botao: "Saiba mais", link: "", imagem: "", ativo: true });
+    site.anuncios.unshift({ titulo: "", texto: "", link: "", imagem: "", ativo: true });
     marcar(); renderAnuncios();
     var t = $('#listaAnuncios .adm-ad input[data-k="titulo"]');
     if (t) t.focus();

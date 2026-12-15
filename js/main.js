@@ -273,10 +273,13 @@
     var list = ((site.programacao || {})[key] || []).filter(function (it) { return it.titulo; });
     box.innerHTML = list.length ? list.map(function (it) {
       var live = isNow(it, key);
-      return '<article class="slot' + (live ? " is-live" : "") + '">' +
-        '<div class="slot__time">' + esc(it.inicio) + " <span>— " + esc(it.fim) + "</span></div>" +
-        '<div class="slot__info"><h3>' + esc(it.titulo) + "</h3><p>" + esc(it.apresentador) + "</p></div>" +
-        (live ? '<span class="slot__badge"><span class="live-dot"></span>No ar</span>' : "<span></span>") +
+      // programas de hoje que já terminaram ficam mais apagados
+      var hoje = dayKey(new Date()) === key, s = toMin(it.inicio), e = toMin(it.fim);
+      var passou = !live && hoje && e > s && nowMin() >= e;
+      return '<article class="slot' + (live ? " is-live" : "") + (passou ? " is-past" : "") + '">' +
+        (live ? '<span class="slot__badge"><span class="live-dot"></span>No ar</span>' : "") +
+        '<div class="slot__time">' + esc(it.inicio) + " <span>– " + esc(it.fim) + "</span></div>" +
+        '<div class="slot__info"><h3>' + esc(it.titulo) + "</h3>" + (it.apresentador ? "<p>" + esc(it.apresentador) + "</p>" : "") + "</div>" +
         "</article>";
     }).join("") : '<p class="empty">Programação em breve.</p>';
     tabs.forEach(function (t) { t.setAttribute("aria-selected", t.dataset.day === key); });
@@ -438,22 +441,21 @@
       var interno = /^#[a-z0-9-]+$/i.test(a.link || "");
       var link = interno ? a.link : safeLink(a.link);
       var alvo = !link ? "" : interno ? ' href="' + esc(link) + '"' : ' href="' + esc(link) + '" target="_blank" rel="noopener sponsored"';
-      var rot = ' role="group" aria-roledescription="anúncio" aria-label="' + (i + 1) + " de " + lista.length + '"';
+      var rot = ' role="group" aria-roledescription="destaque" aria-label="' + (i + 1) + " de " + lista.length + '"';
       if (!a.titulo) {
         var tag = link ? "a" : "div";
-        return "<" + tag + ' class="ad ad--banner"' + alvo + rot + '><img src="' + esc(img) + '" alt="Publicidade" loading="lazy"></' + tag + ">";
+        return "<" + tag + ' class="ad ad--banner"' + alvo + rot + '><img src="' + esc(img) + '" alt="Destaque" loading="lazy"></' + tag + ">";
       }
       var media = img ? '<img src="' + esc(img) + '" alt="" loading="lazy">'
         : '<span class="ad__placeholder"><img src="assets/img/icon-512.png" alt=""></span>';
-      return '<article class="ad"' + rot + '><div class="ad__media">' + media + "</div>" +
-        '<div class="ad__body">' + (a.etiqueta ? '<span class="ad__tag">' + esc(a.etiqueta) + "</span>" : "") +
-        "<h3>" + esc(a.titulo) + "</h3>" + (a.texto ? "<p>" + esc(a.texto) + "</p>" : "") +
-        (link ? '<a class="btn btn--gold"' + alvo + ">" + esc(a.botao || "Saiba mais") +
-          ' <svg viewBox="0 0 24 24" width="18" height="18"><path d="M13 5l7 7-7 7-1.4-1.4 4.6-4.6H4v-2h12.2l-4.6-4.6z"/></svg></a>' : "") +
-        "</div></article>";
+      // destaque: imagem, título e subtítulo; com link, o card inteiro é clicável
+      var el = link ? "a" : "article";
+      return "<" + el + ' class="ad"' + (link ? alvo : "") + rot + '><div class="ad__media">' + media + "</div>" +
+        '<div class="ad__body"><h3>' + esc(a.titulo) + "</h3>" + (a.texto ? "<p>" + esc(a.texto) + "</p>" : "") +
+        "</div></" + el + ">";
     }).join("");
     $("#adsDots").innerHTML = lista.map(function (a, i) {
-      return '<button type="button" role="tab" aria-label="Anúncio ' + (i + 1) + '"></button>';
+      return '<button type="button" role="tab" aria-label="Destaque ' + (i + 1) + '"></button>';
     }).join("");
     $$("#adsDots button").forEach(function (b, i) { b.addEventListener("click", function () { irAnuncio(i, true); }); });
     irAnuncio(0);

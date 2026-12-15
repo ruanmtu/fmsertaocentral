@@ -29,11 +29,11 @@
   ],
   "anuncios": [
     {
-      "etiqueta": "Anuncie aqui",
+      "etiqueta": "",
       "titulo": "Sua marca em destaque para todo o Sertão Central",
       "texto": "Este espaço é seu: coloque a sua empresa na frente de quem ouve a 104,9 todos os dias, no rádio e no site.",
-      "botao": "Quero anunciar",
-      "link": "#contato",
+      "botao": "",
+      "link": "",
       "imagem": "",
       "ativo": true
     }
@@ -381,5 +381,5 @@
     "x": "https://x.com/fmsertaocentral",
     "youtube": ""
   },
-  "grade": 3
+  "grade": 4
 }

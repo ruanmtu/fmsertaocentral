@@ -147,7 +147,7 @@ function read_site(): array
  * troca programação e locutores pelos do modelo (site.default.json) uma única vez.
  * Fotos já enviadas são mantidas para locutores de mesmo nome.
  */
-const GRADE_ATUAL = 3; // 2 = programação e locutores, 3 = contato e redes
+const GRADE_ATUAL = 4; // 2 = programação e locutores, 3 = contato e redes, 4 = logos 16:9 e destaque
 
 function precisa_grade(array $site): bool
 {
@@ -168,6 +168,16 @@ function aplicar_grade(array $site): array
         $site['geral']['whatsapp'] = $def['geral']['whatsapp'] ?? '';
         foreach (['telefone', 'email', 'endereco'] as $k) $site['contato'][$k] = $def['contato'][$k] ?? '';
         $site['redes'] = $def['redes'] ?? [];
+    }
+    if ($versao < 4) {
+        // a área da logo passou a ser 16:9 (arte inteira, sem cortes): o zoom antigo não vale mais
+        foreach ($site['apoiadores'] ?? [] as $i => $a) {
+            $site['apoiadores'][$i]['z'] = 1; $site['apoiadores'][$i]['x'] = 0; $site['apoiadores'][$i]['y'] = 0;
+        }
+        foreach ($site['anuncios'] ?? [] as $i => $a) {
+            $site['anuncios'][$i]['etiqueta'] = ''; $site['anuncios'][$i]['botao'] = '';
+            if (($a['link'] ?? '') === '#contato') $site['anuncios'][$i]['link'] = '';
+        }
     }
     if ($versao >= 2) { $site['grade'] = GRADE_ATUAL; return $site; }
     $site['programacao'] = $def['programacao'];
