@@ -211,12 +211,52 @@
   });
 
   /* ---------- Upload ---------- */
+  var LIMITE = 3 * 1024 * 1024;
+  var LADO_MAX = 1600;
+
+  // Fotos grandes (ex.: PNG recortado de 5 MB) são reduzidas no navegador antes de enviar.
+  // O fundo transparente é mantido (WEBP ou PNG); fotos comuns viram WEBP/JPG leves.
+  function reduzirImagem(file) {
+    if (!/^image\/(png|jpeg|webp)$/.test(file.type)) return Promise.resolve(file);
+    return new Promise(function (ok) {
+      var url = URL.createObjectURL(file);
+      var img = new Image();
+      img.onload = function () {
+        URL.revokeObjectURL(url);
+        var w = img.naturalWidth, h = img.naturalHeight;
+        if (file.size <= 1.2 * 1024 * 1024 && Math.max(w, h) <= LADO_MAX) return ok(file);
+        var k = Math.min(1, LADO_MAX / Math.max(w, h));
+        var cv = document.createElement("canvas");
+        cv.width = Math.round(w * k); cv.height = Math.round(h * k);
+        var cx = cv.getContext("2d");
+        cx.imageSmoothingQuality = "high";
+        cx.drawImage(img, 0, 0, cv.width, cv.height);
+        var alfa = file.type !== "image/jpeg";
+        var gerar = function (tipo, q) {
+          return new Promise(function (r) { cv.toBlob(function (b) { r(b); }, tipo, q); });
+        };
+        gerar("image/webp", 0.88).then(function (b) {
+          if (b && b.type === "image/webp") return b;
+          return gerar(alfa ? "image/png" : "image/jpeg", 0.88);
+        }).then(function (b) {
+          if (!b || b.size >= file.size) return ok(file);
+          var ext = b.type.split("/")[1].replace("jpeg", "jpg");
+          ok(new File([b], "foto." + ext, { type: b.type }));
+        });
+      };
+      img.onerror = function () { URL.revokeObjectURL(url); ok(file); };
+      img.src = url;
+    });
+  }
+
   function enviarImagem(file) {
     if (!file) return Promise.reject(new Error("Nenhuma imagem."));
-    if (file.size > 3 * 1024 * 1024) return Promise.reject(new Error("Imagem muito grande (máximo 3 MB)."));
-    var fd = new FormData();
-    fd.append("imagem", file);
-    return api("upload", fd).then(function (j) { return j.caminho; });
+    return reduzirImagem(file).then(function (f) {
+      if (f.size > LIMITE) throw new Error("Imagem muito grande (máximo 3 MB), mesmo depois de reduzida.");
+      var fd = new FormData();
+      fd.append("imagem", f);
+      return api("upload", fd).then(function (j) { return j.caminho; });
+    });
   }
 
   /* ---------- Locutores ---------- */

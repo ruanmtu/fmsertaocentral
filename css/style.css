@@ -335,9 +335,14 @@ a.ad--banner:hover { filter: brightness(1.06); }
 .hosts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; }
 .host { position: relative; border-radius: var(--radius-lg); overflow: hidden; aspect-ratio: 4 / 5; background: var(--surface); border: 1px solid var(--line); }
 .host__photo { position: absolute; inset: 0; display: grid; place-items: center; background: radial-gradient(120% 90% at 30% 10%, var(--c2), var(--c1)); }
-.host__photo img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease); }
+/* foto recortada (PNG sem fundo) aparece sobre o degradê com o emblema ao fundo */
+.host__photo::before {
+  content: ""; position: absolute; inset: 8% -18% auto auto; width: 85%; aspect-ratio: 1; opacity: .13;
+  background: url("../assets/img/icon-512.png") center / contain no-repeat; pointer-events: none;
+}
+.host__photo img { position: relative; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; transform-origin: 50% 0; transition: transform .6s var(--ease); }
 .host:hover .host__photo img { transform: scale(1.04); }
-.host__photo span { font: 800 4.2rem var(--font-head); color: rgba(255, 255, 255, .9); letter-spacing: -.04em; }
+.host__photo span { position: relative; font: 800 4.2rem var(--font-head); color: rgba(255, 255, 255, .9); letter-spacing: -.04em; }
 .host__info {
   position: absolute; inset: auto 0 0; padding: 4rem 1.3rem 1.2rem;
   background: linear-gradient(180deg, transparent, rgba(4, 10, 6, .92));
