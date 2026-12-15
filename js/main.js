@@ -507,6 +507,36 @@
   $("#year").textContent = new Date().getFullYear();
   setState("stopped", "Clique para ouvir");
 
+  /* ---------- Futebol (cards em js/futebol.js) ---------- */
+  var fxLigado = false;
+  function renderFutebol() {
+    var F = window.Futebol;
+    if (!F) return;
+    var sec = $("#futebol"), track = $("#fxTrack");
+    var lista = F.proximos(site.jogos);
+    if (!lista.length) lista = F.resultados(site.jogos).slice(0, 6);
+    sec.hidden = !lista.length;
+    if (!lista.length) return;
+    var opt = { freq: site.geral.frequencia || "104,9", radioNome: nomeRadio() + " " + (site.geral.frequencia || "104,9") };
+    track.innerHTML = lista.slice(0, 12).map(function (j) { return F.card(j, opt); }).join("");
+    if (fxLigado) return atualizarSetas();
+    fxLigado = true;
+    // "Ouvir" no card: toca a rádio pelo player do site
+    F.ligar(track, function () { if (state === "stopped") $(".header__live").click(); });
+    function passo() { var c = track.firstElementChild; return c ? c.offsetWidth + 16 : 260; }
+    $("#fxAnt").addEventListener("click", function () { track.scrollBy({ left: -passo() * 2, behavior: "smooth" }); });
+    $("#fxProx").addEventListener("click", function () { track.scrollBy({ left: passo() * 2, behavior: "smooth" }); });
+    function atualizarSetas() {
+      var fim = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+      $("#fxAnt").disabled = track.scrollLeft <= 4;
+      $("#fxProx").disabled = fim;
+      $("#fxStrip").classList.toggle("no-fim", fim);
+    }
+    track.addEventListener("scroll", atualizarSetas, { passive: true });
+    window.addEventListener("resize", atualizarSetas);
+    atualizarSetas();
+  }
+
   /* ---------- Carregar conteúdo do painel ---------- */
   function aplicar(d) {
     if (d && typeof d === "object") {
@@ -519,6 +549,7 @@
     updateNow();
     renderTicker();
     renderAnuncios();
+    renderFutebol();
     initSponsors();
     animar();
   }

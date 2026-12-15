@@ -97,7 +97,7 @@
   /* ---------- Abas ---------- */
   var titulos = {
     inicio: "Início", geral: "Rádio e topo", destaques: "Destaques", publicidade: "Publicidade", programacao: "Programação",
-    locutores: "Locutores", apoiadores: "Apoiadores", contato: "Contato e redes", conta: "Minha conta"
+    locutores: "Locutores", futebol: "Futebol", apoiadores: "Apoiadores", contato: "Contato e redes", conta: "Minha conta"
   };
   function abrirAba() {
     var id = (location.hash || "#inicio").slice(1);
@@ -641,19 +641,160 @@
     if (t) t.focus();
   });
 
+  /* ---------- Futebol ---------- */
+  var filtroJogos = "proximos";
+  function hojeISO(d) {
+    d = d || new Date();
+    return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
+  }
+  function jogoQuando(j) { return (j.data || "") + " " + (j.hora || ""); }
+  function jogoPassou(j) {
+    var d = String(j.data || "").split("-"), h = String(j.hora || "0:0").split(":");
+    return new Date(+d[0], +d[1] - 1, +d[2], +h[0] || 0, +h[1] || 0).getTime() + 2 * 3600e3 < Date.now();
+  }
+  function novoTime() { return { nome: "", sigla: "", escudo: "", gols: "" }; }
+  // procura o escudo e a sigla do time em outros jogos
+  function acharTime(nome, menos) {
+    var n = String(nome || "").trim().toLowerCase(), achado = null;
+    if (!n) return null;
+    (site.jogos || []).forEach(function (j) {
+      [j.casa, j.fora].forEach(function (t) {
+        if (t && t !== menos && !achado && String(t.nome || "").trim().toLowerCase() === n && (t.escudo || t.sigla)) achado = t;
+      });
+    });
+    return achado;
+  }
+  function htmlTime(t, lado, rotulo) {
+    var crest = t.escudo ? '<img src="../' + esc(t.escudo) + '" alt="">' : '<span>Escudo</span>';
+    return '<div class="fx-adm-time" data-lado="' + lado + '">' +
+      '<label class="fx-adm-crest" title="Enviar escudo">' + crest + '<input type="file" accept="image/png,image/jpeg,image/webp" hidden></label>' +
+      '<label class="fx-adm-nome">' + rotulo + ' <input data-t="nome" maxlength="40" list="fxTimes" placeholder="Nome do time" value="' + esc(t.nome) + '"></label>' +
+      '<label class="fx-adm-sigla">Sigla <input data-t="sigla" maxlength="4" placeholder="ABC" value="' + esc(t.sigla) + '"></label>' +
+      '<label class="fx-adm-gols">Gols <input data-t="gols" type="number" min="0" max="99" inputmode="numeric" value="' + esc(t.gols) + '"></label>' +
+      (t.escudo ? '<button type="button" class="btn btn--link" data-sem-escudo>tirar escudo</button>' : "") +
+      "</div>";
+  }
+  function renderJogos() {
+    var lista = site.jogos = site.jogos || [];
+    lista.forEach(function (j) { j.casa = j.casa || novoTime(); j.fora = j.fora || novoTime(); });
+    var cont = lista.filter(function (j) { return !jogoPassou(j); }).length;
+    $("#countJogos").textContent = cont || "";
+    // sugestões de campeonato e de times
+    var camps = {}, times = {};
+    lista.forEach(function (j) {
+      if (j.campeonato) camps[j.campeonato] = 1;
+      [j.casa, j.fora].forEach(function (t) { if (t.nome) times[t.nome] = 1; });
+    });
+    $("#fxCamps").innerHTML = Object.keys(camps).map(function (c) { return '<option value="' + esc(c) + '">'; }).join("");
+    $("#fxTimes").innerHTML = Object.keys(times).map(function (c) { return '<option value="' + esc(c) + '">'; }).join("");
+    $$("#filtroJogos button").forEach(function (b) { b.classList.toggle("is-on", b.dataset.f === filtroJogos); });
+
+    var itens = lista.map(function (j, i) { return { j: j, i: i }; }).filter(function (x) {
+      return filtroJogos === "todos" || (filtroJogos === "passados") === jogoPassou(x.j);
+    }).sort(function (a, b) {
+      var r = jogoQuando(a.j).localeCompare(jogoQuando(b.j));
+      return filtroJogos === "passados" ? -r : r;
+    });
+    var box = $("#listaJogos");
+    box.innerHTML = itens.length ? itens.map(function (x) {
+      var j = x.j;
+      return '<article class="fx-adm' + (jogoPassou(j) ? " is-passado" : "") + (j.radio ? " is-radio" : "") + '" data-i="' + x.i + '">' +
+        '<div class="fx-adm__quando">' +
+        '<label>Data <input type="date" data-k="data" value="' + esc(j.data) + '"></label>' +
+        '<label>Hora <input type="time" data-k="hora" value="' + esc(j.hora) + '"></label>' +
+        '<label class="fx-adm__camp">Campeonato <input data-k="campeonato" maxlength="60" list="fxCamps" placeholder="Ex.: Campeonato Cearense" value="' + esc(j.campeonato) + '"></label>' +
+        "</div>" +
+        '<div class="fx-adm__times">' + htmlTime(j.casa, "casa", "Time da casa") + '<span class="fx-adm__x">×</span>' + htmlTime(j.fora, "fora", "Visitante") + "</div>" +
+        '<div class="fx-adm__foot">' +
+        '<label class="fx-adm__onde">Onde assistir <input data-k="onde" maxlength="200" placeholder="Ex.: Globo, Premiere, CazéTV" value="' + esc(j.onde) + '"></label>' +
+        '<label class="switch"><input type="checkbox" data-radio' + (j.radio ? " checked" : "") + '><span></span> Narração na rádio</label>' +
+        '<span class="spacer"></span>' +
+        '<button type="button" class="btn btn--soft btn--sm" data-dup title="Criar outro jogo igual">Duplicar</button>' +
+        '<button type="button" class="icon-btn" data-del title="Excluir jogo" aria-label="Excluir jogo">' + icoLixo + "</button>" +
+        "</div></article>";
+    }).join("") : '<p class="empty">' + (filtroJogos === "proximos" ? "Nenhum jogo agendado. Clique em “+ Novo jogo”." : "Nenhum jogo aqui.") + "</p>";
+
+    $$(".fx-adm", box).forEach(function (el) {
+      var j = lista[+el.dataset.i];
+      $$("[data-k]", el).forEach(function (inp) {
+        inp.addEventListener("input", function () { j[inp.dataset.k] = inp.value; marcar(); });
+      });
+      $("[data-radio]", el).addEventListener("change", function (e) { j.radio = e.target.checked; el.classList.toggle("is-radio", j.radio); marcar(); });
+      $$(".fx-adm-time", el).forEach(function (tb) {
+        var t = j[tb.dataset.lado];
+        $$("[data-t]", tb).forEach(function (inp) {
+          inp.addEventListener("input", function () {
+            t[inp.dataset.t] = inp.dataset.t === "sigla" ? inp.value.toUpperCase() : inp.value; marcar();
+          });
+        });
+        // ao escolher um time já usado, puxa escudo e sigla
+        $('[data-t="nome"]', tb).addEventListener("change", function () {
+          var o = acharTime(t.nome, t);
+          if (o && !t.escudo) { t.escudo = o.escudo || ""; if (!t.sigla) t.sigla = o.sigla || ""; marcar(); renderJogos(); }
+        });
+        $("input[type=file]", tb).addEventListener("change", function (e) {
+          toast("Enviando escudo…");
+          enviarImagem(e.target.files[0]).then(function (c) {
+            t.escudo = c;
+            // aplica o mesmo escudo aos outros jogos desse time que estão sem escudo
+            lista.forEach(function (o) { [o.casa, o.fora].forEach(function (x) {
+              if (x !== t && !x.escudo && x.nome && x.nome.trim().toLowerCase() === String(t.nome).trim().toLowerCase()) x.escudo = c;
+            }); });
+            marcar(); renderJogos(); toast("Escudo enviado. Lembre de salvar.");
+          }).catch(function (err) { toast(err.message, true); });
+        });
+        var se = $("[data-sem-escudo]", tb);
+        if (se) se.addEventListener("click", function () { t.escudo = ""; marcar(); renderJogos(); });
+      });
+      $("[data-dup]", el).addEventListener("click", function () {
+        var c = JSON.parse(JSON.stringify(j));
+        c.casa.gols = ""; c.fora.gols = "";
+        lista.push(c); filtroJogos = "todos"; marcar(); renderJogos();
+        toast("Jogo duplicado: ajuste a data e os times.");
+      });
+      $("[data-del]", el).addEventListener("click", function () {
+        if (!confirm("Excluir o jogo " + (j.casa.nome || "?") + " × " + (j.fora.nome || "?") + "?")) return;
+        lista.splice(lista.indexOf(j), 1); marcar(); renderJogos();
+      });
+    });
+  }
+  $("#filtroJogos").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-f]");
+    if (b) { filtroJogos = b.dataset.f; renderJogos(); }
+  });
+  $("#addJogo").addEventListener("click", function () {
+    var lista = site.jogos = site.jogos || [];
+    var ultimo = lista[lista.length - 1];
+    lista.push({ data: hojeISO(), hora: "16:00", campeonato: ultimo ? ultimo.campeonato : "", casa: novoTime(), fora: novoTime(), onde: "", radio: false });
+    filtroJogos = "proximos"; marcar(); renderJogos();
+    var els = $$("#listaJogos .fx-adm"), ult = els.filter(function (e) { return +e.dataset.i === lista.length - 1; })[0];
+    if (ult) { ult.scrollIntoView({ block: "center", behavior: "smooth" }); var n = $('[data-t="nome"]', ult); if (n) n.focus(); }
+  });
+  $("#limparJogos").addEventListener("click", function () {
+    var limite = hojeISO(new Date(Date.now() - 30 * 864e5));
+    var antes = (site.jogos || []).length;
+    var resto = (site.jogos || []).filter(function (j) { return (j.data || "") >= limite; });
+    if (resto.length === antes) { toast("Nenhum jogo com mais de 30 dias."); return; }
+    if (!confirm("Apagar " + (antes - resto.length) + " jogo(s) com mais de 30 dias?")) return;
+    site.jogos = resto; marcar(); renderJogos();
+  });
+
   /* ---------- Salvar ---------- */
   function ordenarProgramacao() {
     ["semana", "sabado", "domingo"].forEach(function (d) {
       (site.programacao[d] || []).sort(function (a, b) { return (a.inicio || "").localeCompare(b.inicio || ""); });
     });
   }
+  var rev = null; // versão do site carregada neste painel
   function salvar() {
     btnSalvar.disabled = true;
     status.textContent = "Salvando…";
     status.className = "status";
     ordenarProgramacao();
-    return api("salvar", { site: site }).then(function (j) {
+    (site.jogos || []).sort(function (a, b) { return jogoQuando(a).localeCompare(jogoQuando(b)); });
+    return api("salvar", { site: site, rev: rev }).then(function (j) {
       site = j.site;
+      rev = j.rev;
       sujo = false;
       status.textContent = "Salvo às " + new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
       status.className = "status is-ok";
@@ -703,16 +844,19 @@
     renderLocutores();
     renderApoiadores();
     renderAnuncios();
+    renderJogos();
     atualizarResumo();
   }
 
   /* ---------- Carregar ---------- */
   api("dados", null, { method: "GET" }).then(function (j) {
     site = j.site;
+    rev = j.rev;
     site.geral = site.geral || {};
     site.programacao = site.programacao || {};
     site.destaques = site.destaques || [];
     site.anuncios = site.anuncios || [];
+    site.jogos = site.jogos || [];
     $("#userName").textContent = j.usuario;
     fS.usuario.value = j.usuario;
     renderTudo();

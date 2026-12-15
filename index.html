@@ -20,6 +20,7 @@
   <!-- cards compartilhados com o painel; style.css depois, para os ajustes de celular valerem -->
   <link rel="stylesheet" href="css/locutor.css?v=dev">
   <link rel="stylesheet" href="css/apoiador.css?v=dev">
+  <link rel="stylesheet" href="css/futebol.css?v=dev">
   <link rel="stylesheet" href="css/style.css?v=dev">
 </head>
 <body>
@@ -33,10 +34,11 @@
       <nav class="nav" id="nav" aria-label="Menu principal">
         <a href="#programacao">Programação</a>
         <a href="#locutores">Locutores</a>
+        <a href="#futebol">Futebol</a>
         <a href="#pedidos">Pedidos</a>
         <a href="#apoiadores">Apoiadores</a>
         <a href="#contato">Contato</a>
-        <a href="admin/" class="nav__admin" target="_blank" rel="noopener" title="Painel de gestão" aria-label="Painel de gestão">
+        <a href="admin/" class="nav__admin" target="fmsc-painel" rel="noopener" title="Painel de gestão" aria-label="Painel de gestão">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 5a3 3 0 0 1 6 0v3H9zm3 7a2 2 0 0 1 1 3.7V20h-2v-2.3A2 2 0 0 1 12 14z"/></svg><span>Painel de gestão</span>
         </a>
       </nav>
@@ -197,6 +199,25 @@
       </div>
     </section>
 
+    <!-- ================= Futebol ================= -->
+    <section class="section" id="futebol" hidden>
+      <div class="container">
+        <header class="section__head section__head--row">
+          <div>
+            <span class="eyebrow">Futebol</span>
+            <h2>Agenda de jogos</h2>
+            <p>Os próximos jogos, onde assistir e as partidas com narração ao vivo na 104,9.</p>
+          </div>
+          <div class="fx-strip__nav">
+            <button type="button" id="fxAnt" aria-label="Jogos anteriores"><svg viewBox="0 0 24 24"><path d="M15.4 7.4 14 6l-6 6 6 6 1.4-1.4L10.8 12z"/></svg></button>
+            <button type="button" id="fxProx" aria-label="Próximos jogos"><svg viewBox="0 0 24 24"><path d="M8.6 16.6 10 18l6-6-6-6-1.4 1.4 4.6 4.6z"/></svg></button>
+          </div>
+        </header>
+        <div class="fx-strip" id="fxStrip"><div class="fx-strip__track" id="fxTrack"></div></div>
+        <a class="fx-mais" href="jogos.html">Ver todos os jogos e resultados <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 5l7 7-7 7-1.4-1.4 4.6-4.6H4v-2h12.2l-4.6-4.6z"/></svg></a>
+      </div>
+    </section>
+
     <!-- ================= Pedidos ================= -->
     <section class="section" id="pedidos">
       <div class="container">
@@ -307,6 +328,7 @@
         <h4>Navegação</h4>
         <a href="#inicio" class="flink"><span class="flink__ico"><svg viewBox="0 0 24 24"><path d="M12 3 3 10.5V21h6.5v-6h5v6H21V10.5zm0 2.6 7 5.8V19h-2.5v-6h-9v6H5v-7.6z"/></svg></span>Início</a>
         <a href="#programacao" class="flink"><span class="flink__ico"><svg viewBox="0 0 24 24"><path d="M7 2v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2zM5 9h14v11H5zm2 2v2h2v-2zm4 0v2h2v-2zm4 0v2h2v-2z"/></svg></span>Programação</a>
+        <a href="jogos.html" class="flink"><span class="flink__ico"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 3.3 2.6 1.9-1 3h-3.2l-1-3zM5.6 8.5l2 .4 1 3.1-1.5 2.3-2.4-.3A8 8 0 0 1 5.6 8.5zm12.8 0a8 8 0 0 1 .9 5.5l-2.4.3-1.5-2.3 1-3.1zM9.8 15.6h4.4l1.3 2.2a8 8 0 0 1-7 0z"/></svg></span>Futebol</a>
         <a href="#locutores" class="flink"><span class="flink__ico"><svg viewBox="0 0 24 24"><path d="M12 2a4 4 0 0 1 4 4v5a4 4 0 0 1-8 0V6a4 4 0 0 1 4-4zm7 9a7 7 0 0 1-6 6.93V21h-2v-3.07A7 7 0 0 1 5 11h2a5 5 0 0 0 10 0z"/></svg></span>Locutores</a>
         <a href="#apoiadores" class="flink"><span class="flink__ico"><svg viewBox="0 0 24 24"><path d="M12 21 3.6 12.6a5.2 5.2 0 0 1 7.4-7.4l1 1 1-1a5.2 5.2 0 0 1 7.4 7.4zm0-2.8 7-7a3.2 3.2 0 0 0-4.6-4.6L12 9 9.6 6.6A3.2 3.2 0 0 0 5 11.2z"/></svg></span>Apoiadores</a>
       </nav>
@@ -317,7 +339,7 @@
         <button type="button" class="flink" data-popout><span class="flink__ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7h-2V6.4l-8.3 8.3-1.4-1.4L17.6 5H14zM5 5h6v2H5v12h12v-6h2v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/></svg></span>Player em janela</button>
         <a href="#pedidos" class="flink"><span class="flink__ico"><svg viewBox="0 0 24 24"><path d="M19 3v12.5a3.5 3.5 0 1 1-2-3.16V7l-8 1.6v8.9a3.5 3.5 0 1 1-2-3.16V5.4z"/></svg></span>Peça sua música</a>
         <a href="#apoiadores" class="flink" data-seja-apoiador><span class="flink__ico"><svg viewBox="0 0 24 24"><path d="M3 10v4h3l5 4V6L6 10zm13.5-3.7-1.4 1.4a6 6 0 0 1 0 8.6l1.4 1.4a8 8 0 0 0 0-11.4zM14 9a3 3 0 0 1 0 6z"/></svg></span>Anuncie na rádio</a>
-        <a href="admin/" class="flink" target="_blank" rel="noopener"><span class="flink__ico"><svg viewBox="0 0 24 24"><path d="M10 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h5v-2H5V5h5zm4.6 4.4-1.4 1.4 2.2 2.2H8v2h7.4l-2.2 2.2 1.4 1.4L19.2 12z"/></svg></span>Área restrita</a>
+        <a href="admin/" class="flink" target="fmsc-painel" rel="noopener"><span class="flink__ico"><svg viewBox="0 0 24 24"><path d="M10 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h5v-2H5V5h5zm4.6 4.4-1.4 1.4 2.2 2.2H8v2h7.4l-2.2 2.2 1.4 1.4L19.2 12z"/></svg></span>Área restrita</a>
       </nav>
 
       <div class="fcol">
@@ -353,6 +375,7 @@
     </button>
   </div>
 
+  <script src="js/futebol.js?v=dev"></script>
   <script src="js/main.js?v=dev"></script>
 </body>
 </html>

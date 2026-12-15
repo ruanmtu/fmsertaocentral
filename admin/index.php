@@ -117,6 +117,7 @@ $v    = '?v=' . (@filemtime(__DIR__ . '/admin.js') ?: 1);
         <a href="#publicidade" data-tab="publicidade" title="Publicidade"><span class="rail__ico"><svg viewBox="0 0 24 24"><path d="M3 10v4a1 1 0 0 0 1 1h2l4 5h2V4h-2L6 9H4a1 1 0 0 0-1 1zm13.5 2A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg><span class="count" id="countAnuncios"></span></span><span class="rail__txt">Anúncios</span></a>
         <a href="#programacao" data-tab="programacao" title="Programação"><span class="rail__ico"><svg viewBox="0 0 24 24"><path d="M7 2v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2zm-2 8h14v10H5z"/></svg></span><span class="rail__txt">Programação</span></a>
         <a href="#locutores" data-tab="locutores" title="Locutores"><span class="rail__ico"><svg viewBox="0 0 24 24"><path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0 2c-4 0-9 2-9 5v3h18v-3c0-3-5-5-9-5z"/></svg></span><span class="rail__txt">Locutores</span></a>
+        <a href="#futebol" data-tab="futebol" title="Futebol: jogos"><span class="rail__ico"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 3.3 2.6 1.9-1 3h-3.2l-1-3zM5.6 8.5l2 .4 1 3.1-1.5 2.3-2.4-.3A8 8 0 0 1 5.6 8.5zm12.8 0a8 8 0 0 1 .9 5.5l-2.4.3-1.5-2.3 1-3.1zM9.8 15.6h4.4l1.3 2.2a8 8 0 0 1-7 0z"/></svg><span class="count" id="countJogos"></span></span><span class="rail__txt">Futebol</span></a>
         <a href="#apoiadores" data-tab="apoiadores" title="Apoiadores"><span class="rail__ico"><svg viewBox="0 0 24 24"><path d="M12 21 3.5 12.5A5 5 0 0 1 12 5.6a5 5 0 0 1 8.5 6.9z"/></svg><span class="count" id="countApoiadores"></span></span><span class="rail__txt">Apoiadores</span></a>
         <a href="#contato" data-tab="contato" title="Contato e redes"><span class="rail__ico"><svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5z"/></svg></span><span class="rail__txt">Contato</span></a>
         <a href="#conta" data-tab="conta" title="Minha conta"><span class="rail__ico"><svg viewBox="0 0 24 24"><path d="M18 8h-1V6A5 5 0 0 0 7 6v2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2zM9 6a3 3 0 0 1 6 0v2H9z"/></svg></span><span class="rail__txt">Conta</span></a>
@@ -232,6 +233,34 @@ $v    = '?v=' . (@filemtime(__DIR__ . '/admin.js') ?: 1);
               <button class="btn btn--soft" id="addLocutor">+ Adicionar locutor</button>
             </div>
             <div class="people" id="listaLocutores"></div>
+          </div>
+        </section>
+
+        <!-- Futebol -->
+        <section class="tab" data-tab="futebol" hidden>
+          <div class="card">
+            <div class="card__head">
+              <div>
+                <h2>Jogos de futebol</h2>
+                <p class="muted">Aparecem na página inicial (seção Futebol) e na página <a href="../jogos.html" target="_blank" rel="noopener">jogos.html</a>.</p>
+              </div>
+              <button class="btn btn--primary" id="addJogo">+ Novo jogo</button>
+            </div>
+            <p class="muted"><strong>Placar:</strong> preencha durante ou depois do jogo; o jogo aparece como <em>ao vivo</em> por 2 horas a partir do horário.
+              <strong>Onde assistir:</strong> separe os canais por vírgula (ex.: Globo, Premiere, CazéTV).
+              <strong>Escudo:</strong> envie uma vez; nos próximos jogos do mesmo time ele é preenchido sozinho.</p>
+            <div class="toolbar">
+              <div class="seg" id="filtroJogos">
+                <button type="button" data-f="proximos" class="is-on">Próximos</button>
+                <button type="button" data-f="passados">Já passaram</button>
+                <button type="button" data-f="todos">Todos</button>
+              </div>
+              <span class="spacer"></span>
+              <button type="button" class="btn btn--ghost btn--sm" id="limparJogos">Apagar jogos com mais de 30 dias</button>
+            </div>
+            <datalist id="fxCamps"></datalist>
+            <datalist id="fxTimes"></datalist>
+            <div class="fx-adm-lista" id="listaJogos"></div>
           </div>
         </section>
 

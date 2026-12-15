@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Futebol: jogos e resultados | FM Sertão Central 104,9</title>
+  <meta name="description" content="Agenda de jogos, resultados e onde assistir. Narração ao vivo na FM Sertão Central 104,9.">
+  <meta name="theme-color" content="#06100a">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/futebol.css?v=dev">
+  <link rel="stylesheet" href="css/style.css?v=dev">
+</head>
+<body>
+
+  <header class="header is-scrolled">
+    <div class="container header__inner">
+      <a href="./" class="brand" aria-label="FM Sertão Central 104,9 — página inicial">
+        <img src="assets/img/logo-contorno.webp" alt="FM Sertão Central 104,9" class="brand__logo" width="171" height="60">
+      </a>
+      <nav class="nav" id="nav" aria-label="Menu principal">
+        <a href="./">Início</a>
+        <a href="./#programacao">Programação</a>
+        <a href="./#locutores">Locutores</a>
+        <a href="jogos.html" aria-current="page">Futebol</a>
+        <a href="./#contato">Contato</a>
+      </nav>
+      <button class="btn btn--gold header__live" id="fxOuvirTopo" aria-label="Ouvir ao vivo">
+        <span class="eqmini" aria-hidden="true"><i></i><i></i><i></i></span><span class="header__live-txt">Ouvir ao vivo</span>
+      </button>
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main class="fx-page">
+    <div class="container">
+      <a href="./" class="fx-voltar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 4 12l7 7 1.4-1.4L7.8 13H20v-2H7.8l4.6-4.6z"/></svg>Voltar para o site</a>
+      <div class="fx-page__head">
+        <div>
+          <span class="eyebrow" style="margin-top:1.2rem">Futebol</span>
+          <h1>Jogos e resultados</h1>
+          <p>Agenda dos próximos jogos, onde assistir e os resultados. Os jogos marcados com <b style="color:var(--gold)">Na 104,9</b> têm narração ao vivo na rádio.</p>
+        </div>
+        <div class="fx-tabs" role="tablist">
+          <button type="button" role="tab" data-aba="proximos" aria-selected="true">Próximos</button>
+          <button type="button" role="tab" data-aba="resultados" aria-selected="false">Resultados</button>
+        </div>
+      </div>
+      <div class="fx-chips" id="fxChips" hidden></div>
+      <div id="fxLista"></div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__bottom">
+      <p>© <span id="year"></span> <span data-c="nome">FM Sertão Central</span> 104,9 | Todos os direitos reservados.</p>
+      <p>Desenvolvido por <a href="https://instagram.com/ruanmtu_" target="_blank" rel="noopener" class="dev">Ruan Uchoa
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.8 2h8.4A5.8 5.8 0 0 1 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8A5.8 5.8 0 0 1 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8A3.6 3.6 0 0 0 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6A3.6 3.6 0 0 0 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg></a></p>
+    </div>
+  </footer>
+
+  <script src="js/futebol.js?v=dev"></script>
+  <script src="js/jogos.js?v=dev"></script>
+</body>
+</html>

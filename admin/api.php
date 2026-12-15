@@ -80,15 +80,18 @@ switch ($acao) {
             $site = sanitize_site(aplicar_grade($site));
             save_site($site); // guarda cópia da versão anterior em data/backups
         }
-        json_out(['site' => $site, 'usuario' => $_SESSION['user']]);
+        json_out(['site' => $site, 'rev' => site_rev(), 'usuario' => $_SESSION['user']]);
 
     case 'salvar':
         check_csrf();
         $b = body();
         if (!isset($b['site']) || !is_array($b['site'])) json_out(['erro' => 'Dados inválidos.'], 400);
+        if (isset($b['rev']) && is_string($b['rev']) && !hash_equals(site_rev(), $b['rev'])) {
+            json_out(['erro' => 'Este painel está desatualizado: o site já foi salvo em outra aba ou aparelho. Recarregue a página (F5) e refaça a alteração.', 'conflito' => true], 409);
+        }
         $site = sanitize_site($b['site']);
         save_site($site);
-        json_out(['ok' => true, 'site' => $site]);
+        json_out(['ok' => true, 'site' => $site, 'rev' => site_rev()]);
 
     case 'upload':
         check_csrf();

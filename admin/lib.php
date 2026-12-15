@@ -203,6 +203,25 @@ function upload_field($v): string
     return preg_match('~^uploads/[a-f0-9]{16,40}\.(jpg|png|webp|gif)$~', $v) ? $v : '';
 }
 
+function date_field($v): string
+{
+    $v = str_field($v, 10);
+    if (!preg_match('/^(\d{4})-(\d{2})-(\d{2})$/', $v, $m)) return '';
+    return checkdate((int) $m[2], (int) $m[3], (int) $m[1]) ? $v : '';
+}
+
+function time_team($t): array
+{
+    $t = is_array($t) ? $t : [];
+    $g = $t['gols'] ?? '';
+    return [
+        'nome'   => str_field($t['nome'] ?? '', 40),
+        'sigla'  => mb_strtoupper(str_field($t['sigla'] ?? '', 4)),
+        'escudo' => upload_field($t['escudo'] ?? ''),
+        'gols'   => ($g === '' || $g === null || !is_numeric($g)) ? '' : (string) max(0, min(99, (int) $g)),
+    ];
+}
+
 function time_field($v): string
 {
     $v = str_field($v, 5);
@@ -299,8 +318,24 @@ function sanitize_site(array $in): array
     }
     $site['locutores']  = array_values(array_filter($site['locutores'], fn($l) => $l['nome'] !== ''));
     $site['apoiadores'] = array_values(array_filter($site['apoiadores'], fn($a) => $a['nome'] !== ''));
+    $site['jogos'] = array_values(array_filter(list_field($in['jogos'] ?? [], fn($j) => [
+        'data'       => date_field($j['data'] ?? ''),
+        'hora'       => time_field($j['hora'] ?? ''),
+        'campeonato' => str_field($j['campeonato'] ?? '', 60),
+        'casa'       => time_team($j['casa'] ?? []),
+        'fora'       => time_team($j['fora'] ?? []),
+        'onde'       => str_field($j['onde'] ?? '', 200),
+        'radio'      => !empty($j['radio']),
+    ], 300), fn($j) => $j['data'] !== '' && ($j['casa']['nome'] !== '' || $j['fora']['nome'] !== '')));
     $site['anuncios']   = array_values(array_filter($site['anuncios'], fn($a) => $a['titulo'] !== '' || $a['imagem'] !== ''));
     return $site;
+}
+
+/* Versão do arquivo gravado: impede que uma aba antiga do painel salve por cima de outra. */
+function site_rev(): string
+{
+    clearstatcache(true, SITE_FILE);
+    return is_file(SITE_FILE) ? md5((string) file_get_contents(SITE_FILE)) : 'novo';
 }
 
 function save_site(array $site): void
