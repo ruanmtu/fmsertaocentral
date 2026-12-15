@@ -112,6 +112,14 @@ svg { fill: currentColor; }
 }
 .nav a:hover { color: var(--text); background: rgba(255, 255, 255, .05); }
 .header__live { height: 40px; padding: 0 1rem; font-size: .86rem; }
+/* atalho do painel de gestão: ícone discreto no topo, item de menu no celular */
+.nav .nav__admin {
+  width: 40px; height: 40px; padding: 0; margin: 0 .35rem 0 .4rem; border-radius: 50%; display: grid; place-items: center;
+  border: 1px solid var(--line-2); color: var(--muted); background: rgba(255, 255, 255, .03);
+}
+.nav .nav__admin:hover { color: var(--gold); border-color: var(--gold); background: rgba(246, 195, 59, .08); }
+.nav__admin svg { width: 17px; height: 17px; fill: currentColor; }
+.nav__admin span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .menu-toggle { display: none; }
 
 /* ---------- Hero ---------- */
@@ -558,6 +566,12 @@ a.flink:hover .flink__ico, button.flink:hover .flink__ico { background: rgba(246
   .menu-open { overflow: hidden; }
   .nav a { font-size: 1.5rem; font-weight: 700; color: var(--text); padding: 1rem 0; border-radius: 0; border-bottom: 1px solid var(--line); letter-spacing: -.02em; }
   .nav a:hover { background: none; color: var(--gold); }
+  .nav .nav__admin {
+    width: auto; height: auto; margin: 1.2rem 0 0; padding: .9rem 1.1rem; border-radius: 16px; display: flex; align-items: center; gap: .7rem;
+    font-size: 1rem; font-weight: 600; letter-spacing: 0; color: var(--muted); border: 1px solid var(--line-2);
+  }
+  .nav__admin svg { width: 20px; height: 20px; }
+  .nav__admin span { position: static; width: auto; height: auto; overflow: visible; clip: auto; }
 
   .hero { padding: calc(var(--header-h) + 2.5rem) 0 3.5rem; }
   .hero__inner { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; }

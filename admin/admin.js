@@ -93,7 +93,9 @@
     window.scrollTo(0, 0);
   }
   window.addEventListener("hashchange", abrirAba);
-  $("#btnMenu").addEventListener("click", function () { document.body.classList.toggle("side-open"); });
+  // no celular o trilho vira barra embaixo: mantém o item ativo à vista
+  function trilhoAtivo() { var a = $("#sideNav a.is-on"); if (a && a.scrollIntoView) a.scrollIntoView({ block: "nearest", inline: "center" }); }
+  window.addEventListener("hashchange", trilhoAtivo);
 
   /* ---------- Campos simples (data-bind="grupo.campo") ---------- */
   function get(path) {

@@ -20,9 +20,10 @@ $v    = '?v=' . (@filemtime(__DIR__ . '/admin.js') ?: 1);
   <meta name="csrf" content="<?= htmlspecialchars($csrf) ?>">
   <title>Painel — FM Sertão Central</title>
   <link rel="icon" type="image/png" href="../assets/img/favicon.png">
+  <meta name="theme-color" content="#06100a">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="admin.css<?= $v ?>">
 </head>
 <body data-modo="<?= $modo ?>">
@@ -31,7 +32,7 @@ $v    = '?v=' . (@filemtime(__DIR__ . '/admin.js') ?: 1);
   <!-- ===== Login / primeiro acesso ===== -->
   <main class="auth">
     <form class="auth__card" id="authForm" data-acao="<?= $modo === 'criar' ? 'criar-conta' : 'login' ?>">
-      <img src="../assets/img/logo.webp" alt="FM Sertão Central 104,9" class="auth__logo">
+      <img src="../assets/img/logo-contorno.webp" alt="FM Sertão Central 104,9" class="auth__logo" width="240" height="84">
       <?php if ($modo === 'criar'): ?>
         <h1>Bem-vindo ao painel</h1>
         <p class="muted">Primeiro acesso: crie o usuário e a senha de administrador. Guarde bem esses dados.</p>
@@ -59,32 +60,31 @@ $v    = '?v=' . (@filemtime(__DIR__ . '/admin.js') ?: 1);
 <?php else: ?>
   <!-- ===== Painel ===== -->
   <div class="layout">
-    <aside class="side" id="side">
-      <a href="#inicio" class="side__brand">
-        <img src="../assets/img/favicon.png" alt="">
-        <span><strong>Painel</strong><small>FM Sertão Central</small></span>
+    <aside class="rail" id="side" aria-label="Menu do painel">
+      <a href="#inicio" class="rail__brand" title="Início do painel">
+        <img src="../assets/img/favicon.png" alt="FM Sertão Central" width="44" height="44">
       </a>
-      <nav class="side__nav" id="sideNav">
-        <a href="#inicio" data-tab="inicio"><svg viewBox="0 0 24 24"><path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z"/></svg>Início</a>
-        <a href="#geral" data-tab="geral"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-9 9v7a2 2 0 0 0 2 2h2v-8H5v-1a7 7 0 0 1 14 0v1h-2v8h2a2 2 0 0 0 2-2v-7a9 9 0 0 0-9-9z"/></svg>Rádio e topo</a>
-        <a href="#destaques" data-tab="destaques"><svg viewBox="0 0 24 24"><path d="M12 2 15 9l7 .6-5.3 4.6L18.3 21 12 17.3 5.7 21l1.6-6.8L2 9.6 9 9z"/></svg>Destaques</a>
-        <a href="#publicidade" data-tab="publicidade"><svg viewBox="0 0 24 24"><path d="M3 10v4a1 1 0 0 0 1 1h2l4 5h2V4h-2L6 9H4a1 1 0 0 0-1 1zm13.5 2A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>Publicidade <span class="count" id="countAnuncios"></span></a>
-        <a href="#programacao" data-tab="programacao"><svg viewBox="0 0 24 24"><path d="M7 2v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2zm-2 8h14v10H5z"/></svg>Programação</a>
-        <a href="#locutores" data-tab="locutores"><svg viewBox="0 0 24 24"><path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0 2c-4 0-9 2-9 5v3h18v-3c0-3-5-5-9-5z"/></svg>Locutores</a>
-        <a href="#apoiadores" data-tab="apoiadores"><svg viewBox="0 0 24 24"><path d="M12 21 3.5 12.5A5 5 0 0 1 12 5.6a5 5 0 0 1 8.5 6.9z"/></svg>Apoiadores <span class="count" id="countApoiadores"></span></a>
-        <a href="#contato" data-tab="contato"><svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5z"/></svg>Contato e redes</a>
-        <a href="#conta" data-tab="conta"><svg viewBox="0 0 24 24"><path d="M18 8h-1V6A5 5 0 0 0 7 6v2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2zM9 6a3 3 0 0 1 6 0v2H9z"/></svg>Minha conta</a>
+      <nav class="rail__nav side__nav" id="sideNav">
+        <a href="#inicio" data-tab="inicio" title="Início"><span class="rail__ico"><svg viewBox="0 0 24 24"><path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z"/></svg></span><span class="rail__txt">Início</span></a>
+        <a href="#geral" data-tab="geral" title="Rádio e topo"><span class="rail__ico"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-9 9v7a2 2 0 0 0 2 2h2v-8H5v-1a7 7 0 0 1 14 0v1h-2v8h2a2 2 0 0 0 2-2v-7a9 9 0 0 0-9-9z"/></svg></span><span class="rail__txt">Rádio</span></a>
+        <a href="#destaques" data-tab="destaques" title="Destaques"><span class="rail__ico"><svg viewBox="0 0 24 24"><path d="M12 2 15 9l7 .6-5.3 4.6L18.3 21 12 17.3 5.7 21l1.6-6.8L2 9.6 9 9z"/></svg></span><span class="rail__txt">Destaques</span></a>
+        <a href="#publicidade" data-tab="publicidade" title="Publicidade"><span class="rail__ico"><svg viewBox="0 0 24 24"><path d="M3 10v4a1 1 0 0 0 1 1h2l4 5h2V4h-2L6 9H4a1 1 0 0 0-1 1zm13.5 2A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg><span class="count" id="countAnuncios"></span></span><span class="rail__txt">Anúncios</span></a>
+        <a href="#programacao" data-tab="programacao" title="Programação"><span class="rail__ico"><svg viewBox="0 0 24 24"><path d="M7 2v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2zm-2 8h14v10H5z"/></svg></span><span class="rail__txt">Programação</span></a>
+        <a href="#locutores" data-tab="locutores" title="Locutores"><span class="rail__ico"><svg viewBox="0 0 24 24"><path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0 2c-4 0-9 2-9 5v3h18v-3c0-3-5-5-9-5z"/></svg></span><span class="rail__txt">Locutores</span></a>
+        <a href="#apoiadores" data-tab="apoiadores" title="Apoiadores"><span class="rail__ico"><svg viewBox="0 0 24 24"><path d="M12 21 3.5 12.5A5 5 0 0 1 12 5.6a5 5 0 0 1 8.5 6.9z"/></svg><span class="count" id="countApoiadores"></span></span><span class="rail__txt">Apoiadores</span></a>
+        <a href="#contato" data-tab="contato" title="Contato e redes"><span class="rail__ico"><svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5z"/></svg></span><span class="rail__txt">Contato</span></a>
+        <a href="#conta" data-tab="conta" title="Minha conta"><span class="rail__ico"><svg viewBox="0 0 24 24"><path d="M18 8h-1V6A5 5 0 0 0 7 6v2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2zM9 6a3 3 0 0 1 6 0v2H9z"/></svg></span><span class="rail__txt">Conta</span></a>
       </nav>
-      <div class="side__foot">
-        <a href="../" target="_blank" rel="noopener" class="btn btn--ghost btn--block">Ver o site ↗</a>
-        <button class="btn btn--link" id="btnSair">Sair</button>
+      <div class="rail__foot">
+        <a href="../" target="_blank" rel="noopener" title="Ver o site"><span class="rail__ico"><svg viewBox="0 0 24 24"><path d="M14 3h7v7h-2V6.4l-8.3 8.3-1.4-1.4L17.6 5H14zM5 5h6v2H5v12h12v-6h2v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/></svg></span><span class="rail__txt">Ver site</span></a>
+        <button type="button" id="btnSair" title="Sair do painel"><span class="rail__ico"><svg viewBox="0 0 24 24"><path d="M10 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h5v-2H5V5h5zm6.6 4.4-1.4 1.4 2.2 2.2H9v2h8.4l-2.2 2.2 1.4 1.4L21.2 12z"/></svg></span><span class="rail__txt">Sair</span></button>
       </div>
     </aside>
 
     <div class="main">
       <header class="topbar">
-        <button class="topbar__menu" id="btnMenu" aria-label="Abrir menu"><span></span><span></span><span></span></button>
-        <h1 id="pageTitle">Início</h1>
+        <a href="../" target="_blank" rel="noopener" class="topbar__logo" title="Abrir o site"><img src="../assets/img/logo-contorno.webp" alt="FM Sertão Central 104,9" width="137" height="48"></a>
+        <div class="topbar__title"><small>Painel de gestão</small><h1 id="pageTitle">Início</h1></div>
         <span class="status" id="saveStatus"></span>
         <button class="btn btn--primary" id="btnSalvar" disabled>Salvar alterações</button>
       </header>
