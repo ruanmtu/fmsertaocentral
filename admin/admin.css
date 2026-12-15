@@ -256,3 +256,21 @@ label small { font: 400 .8rem var(--font-body); color: var(--muted); }
   .upload { flex-direction: column; align-items: flex-start; }
   .modal__foot { flex-wrap: wrap; }
 }
+
+/* ---------- Publicidade ---------- */
+.ads-admin { display: grid; gap: 1rem; }
+.adm-ad { display: grid; grid-template-columns: 260px 1fr; gap: 1.2rem; background: #fbfcfb; border: 1px solid var(--line); border-radius: 18px; padding: 1rem; transition: opacity .2s; }
+.adm-ad.is-off { opacity: .6; }
+.adm-ad__img {
+  position: relative; aspect-ratio: 16 / 10; border-radius: 14px; overflow: hidden; cursor: pointer; margin: 0;
+  background: repeating-linear-gradient(45deg, #eef2ef 0 10px, #f6f8f6 10px 20px); border: 1px dashed #c9d3cc;
+  display: grid; place-items: center; text-align: center; color: var(--muted); font: 600 .85rem var(--font-body);
+}
+.adm-ad__img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.adm-ad__img em { position: absolute; inset: auto 0 0; padding: .45rem; background: rgba(0, 0, 0, .6); color: #fff; font: 600 .78rem var(--font-body); font-style: normal; opacity: 0; transition: opacity .2s; }
+.adm-ad__img:hover em { opacity: 1; }
+.adm-ad__fields label { margin-bottom: .6rem; }
+.adm-ad__foot { display: flex; align-items: center; gap: .35rem; }
+.adm-ad__foot .spacer { flex: 1; }
+.adm-ad__foot .icon-btn[data-up]:hover:not(:disabled), .adm-ad__foot .icon-btn[data-down]:hover:not(:disabled) { color: var(--green-600); }
+@media (max-width: 760px) { .adm-ad { grid-template-columns: 1fr; } }

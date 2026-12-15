@@ -68,6 +68,7 @@ $v    = '?v=' . (@filemtime(__DIR__ . '/admin.js') ?: 1);
         <a href="#inicio" data-tab="inicio"><svg viewBox="0 0 24 24"><path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z"/></svg>Início</a>
         <a href="#geral" data-tab="geral"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-9 9v7a2 2 0 0 0 2 2h2v-8H5v-1a7 7 0 0 1 14 0v1h-2v8h2a2 2 0 0 0 2-2v-7a9 9 0 0 0-9-9z"/></svg>Rádio e topo</a>
         <a href="#destaques" data-tab="destaques"><svg viewBox="0 0 24 24"><path d="M12 2 15 9l7 .6-5.3 4.6L18.3 21 12 17.3 5.7 21l1.6-6.8L2 9.6 9 9z"/></svg>Destaques</a>
+        <a href="#publicidade" data-tab="publicidade"><svg viewBox="0 0 24 24"><path d="M3 10v4a1 1 0 0 0 1 1h2l4 5h2V4h-2L6 9H4a1 1 0 0 0-1 1zm13.5 2A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>Publicidade <span class="count" id="countAnuncios"></span></a>
         <a href="#programacao" data-tab="programacao"><svg viewBox="0 0 24 24"><path d="M7 2v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2zm-2 8h14v10H5z"/></svg>Programação</a>
         <a href="#locutores" data-tab="locutores"><svg viewBox="0 0 24 24"><path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0 2c-4 0-9 2-9 5v3h18v-3c0-3-5-5-9-5z"/></svg>Locutores</a>
         <a href="#apoiadores" data-tab="apoiadores"><svg viewBox="0 0 24 24"><path d="M12 21 3.5 12.5A5 5 0 0 1 12 5.6a5 5 0 0 1 8.5 6.9z"/></svg>Apoiadores <span class="count" id="countApoiadores"></span></a>
@@ -102,6 +103,7 @@ $v    = '?v=' . (@filemtime(__DIR__ . '/admin.js') ?: 1);
           <div class="stats" id="stats"></div>
           <div class="shortcuts">
             <a href="#apoiadores" class="shortcut"><strong>+ Novo apoiador</strong><span>Cadastre uma empresa parceira com logo e link</span></a>
+            <a href="#publicidade" class="shortcut"><strong>+ Nova propaganda</strong><span>Card de destaque com imagem, texto e botão</span></a>
             <a href="#programacao" class="shortcut"><strong>Atualizar programação</strong><span>Horários e programas de cada dia</span></a>
             <a href="#geral" class="shortcut"><strong>Streaming e WhatsApp</strong><span>Link do áudio ao vivo e número do estúdio</span></a>
           </div>
@@ -142,6 +144,20 @@ $v    = '?v=' . (@filemtime(__DIR__ . '/admin.js') ?: 1);
             <h2>Cartões de destaque</h2>
             <p class="muted">Os 4 cartões logo abaixo do topo do site.</p>
             <div class="grid-2" id="listaDestaques"></div>
+          </div>
+        </section>
+
+        <!-- Publicidade -->
+        <section class="tab" data-tab="publicidade" hidden>
+          <div class="card">
+            <div class="card__head">
+              <h2>Cards de propaganda</h2>
+              <button class="btn btn--primary" id="addAnuncio">+ Nova propaganda</button>
+            </div>
+            <p class="muted">Aparecem em destaque logo abaixo do topo do site. Com mais de uma propaganda visível, elas passam sozinhas a cada 7 segundos.
+              <br><strong>Imagem:</strong> de preferência 1200 × 750 px (horizontal). <strong>Só imagem, sem título:</strong> vira um banner inteiro clicável.
+              <br><strong>Link:</strong> endereço de site, Instagram ou WhatsApp (https://wa.me/55…). Para levar ao contato da rádio, use <code>#contato</code>.</p>
+            <div class="ads-admin" id="listaAnuncios"></div>
           </div>
         </section>
 

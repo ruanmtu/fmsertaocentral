@@ -213,6 +213,15 @@ function sanitize_site(array $in): array
             'master'    => !empty($a['master']),
             'ativo'     => !empty($a['ativo']),
         ], 300),
+        'anuncios' => list_field($in['anuncios'] ?? [], fn($a) => [
+            'etiqueta' => str_field($a['etiqueta'] ?? '', 30),
+            'titulo'   => str_field($a['titulo'] ?? '', 90),
+            'texto'    => str_field($a['texto'] ?? '', 260),
+            'botao'    => str_field($a['botao'] ?? '', 30),
+            'link'     => preg_match('/^#[a-z0-9-]{1,40}$/i', trim((string) ($a['link'] ?? ''))) ? trim($a['link']) : url_field($a['link'] ?? ''),
+            'imagem'   => upload_field($a['imagem'] ?? ''),
+            'ativo'    => !empty($a['ativo']),
+        ], 20),
         'apoiadoresTexto' => [
             'titulo'    => str_field($in['apoiadoresTexto']['titulo'] ?? '', 100),
             'texto'     => str_field($in['apoiadoresTexto']['texto'] ?? '', 400),
@@ -241,6 +250,7 @@ function sanitize_site(array $in): array
     }
     $site['locutores']  = array_values(array_filter($site['locutores'], fn($l) => $l['nome'] !== ''));
     $site['apoiadores'] = array_values(array_filter($site['apoiadores'], fn($a) => $a['nome'] !== ''));
+    $site['anuncios']   = array_values(array_filter($site['anuncios'], fn($a) => $a['titulo'] !== '' || $a['imagem'] !== ''));
     return $site;
 }
 

@@ -79,7 +79,7 @@
 
   /* ---------- Abas ---------- */
   var titulos = {
-    inicio: "Início", geral: "Rádio e topo", destaques: "Destaques", programacao: "Programação",
+    inicio: "Início", geral: "Rádio e topo", destaques: "Destaques", publicidade: "Publicidade", programacao: "Programação",
     locutores: "Locutores", apoiadores: "Apoiadores", contato: "Contato e redes", conta: "Minha conta"
   };
   function abrirAba() {
@@ -120,6 +120,7 @@
     var ativos = ap.filter(function (a) { return a.ativo; }).length;
     var progs = ["semana", "sabado", "domingo"].reduce(function (n, d) { return n + ((site.programacao || {})[d] || []).length; }, 0);
     $("#countApoiadores").textContent = ap.length || "";
+    $("#countAnuncios").textContent = (site.anuncios || []).length || "";
     $("#stats").innerHTML =
       stat(ativos, "apoiadores visíveis", ap.length - ativos ? (ap.length - ativos) + " oculto(s)" : "") +
       stat(ap.filter(function (a) { return a.master && a.ativo; }).length, "apoiadores master", "") +
@@ -346,6 +347,70 @@
     toast("Apoiador excluído. Lembre de salvar.");
   });
 
+  /* ---------- Publicidade ---------- */
+  function renderAnuncios() {
+    var lista = site.anuncios = site.anuncios || [];
+    var box = $("#listaAnuncios");
+    box.innerHTML = lista.length ? lista.map(function (a, i) {
+      var img = a.imagem ? '<img src="../' + esc(a.imagem) + '" alt="">' : "<span>Sem imagem<br><small>clique para enviar</small></span>";
+      function campo(rotulo, k, max, ph, area) {
+        return "<label>" + rotulo + (area
+          ? ' <textarea data-k="' + k + '" rows="2" maxlength="' + max + '" placeholder="' + ph + '">' + esc(a[k]) + "</textarea>"
+          : ' <input data-k="' + k + '" maxlength="' + max + '" placeholder="' + ph + '" value="' + esc(a[k]) + '">') + "</label>";
+      }
+      return '<article class="adm-ad' + (a.ativo ? "" : " is-off") + '" data-i="' + i + '">' +
+        '<label class="adm-ad__img" title="Trocar imagem">' + img +
+        '<input type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden><em>Trocar imagem</em></label>' +
+        '<div class="adm-ad__fields">' +
+        '<div class="grid-2">' + campo("Etiqueta", "etiqueta", 30, "Ex.: Promoção") + campo("Título", "titulo", 90, "Deixe vazio para banner só com imagem") + "</div>" +
+        campo("Texto", "texto", 260, "Uma frase curta sobre a oferta", true) +
+        '<div class="grid-2">' + campo("Link (site, Instagram ou WhatsApp)", "link", 500, "https://") + campo("Texto do botão", "botao", 30, "Saiba mais") + "</div>" +
+        '<div class="adm-ad__foot">' +
+        '<label class="switch"><input type="checkbox" data-ativo' + (a.ativo ? " checked" : "") + "><span></span> Visível no site</label>" +
+        '<span class="spacer"></span>' +
+        (a.imagem ? '<button class="btn btn--link" data-sem-img>Tirar imagem</button>' : "") +
+        '<button class="icon-btn" data-up title="Mover para cima" aria-label="Mover para cima"' + (i === 0 ? " disabled" : "") + ">↑</button>" +
+        '<button class="icon-btn" data-down title="Mover para baixo" aria-label="Mover para baixo"' + (i === lista.length - 1 ? " disabled" : "") + ">↓</button>" +
+        '<button class="icon-btn" data-del title="Excluir propaganda" aria-label="Excluir propaganda">' + icoLixo + "</button>" +
+        "</div></div></article>";
+    }).join("") : '<p class="empty">Nenhuma propaganda cadastrada. Clique em “+ Nova propaganda”.</p>';
+    $$(".adm-ad", box).forEach(function (el) {
+      var i = +el.dataset.i;
+      $$("[data-k]", el).forEach(function (inp) {
+        inp.addEventListener("input", function () { lista[i][inp.dataset.k] = inp.value; marcar(); });
+      });
+      $("[data-ativo]", el).addEventListener("change", function (e) {
+        lista[i].ativo = e.target.checked; el.classList.toggle("is-off", !e.target.checked); marcar();
+      });
+      $("input[type=file]", el).addEventListener("change", function (e) {
+        toast("Enviando imagem…");
+        enviarImagem(e.target.files[0]).then(function (c) {
+          lista[i].imagem = c; marcar(); renderAnuncios(); toast("Imagem enviada. Lembre de salvar.");
+        }).catch(function (err) { toast(err.message, true); });
+      });
+      var si = $("[data-sem-img]", el);
+      if (si) si.addEventListener("click", function () { lista[i].imagem = ""; marcar(); renderAnuncios(); });
+      $("[data-up]", el).addEventListener("click", function () { moverAnuncio(i, -1); });
+      $("[data-down]", el).addEventListener("click", function () { moverAnuncio(i, 1); });
+      $("[data-del]", el).addEventListener("click", function () {
+        if (!confirm('Excluir a propaganda "' + (lista[i].titulo || "sem título") + '"?')) return;
+        lista.splice(i, 1); marcar(); renderAnuncios();
+      });
+    });
+  }
+  function moverAnuncio(i, d) {
+    var l = site.anuncios, j = i + d;
+    if (j < 0 || j >= l.length) return;
+    var t = l[i]; l[i] = l[j]; l[j] = t;
+    marcar(); renderAnuncios();
+  }
+  $("#addAnuncio").addEventListener("click", function () {
+    site.anuncios.unshift({ etiqueta: "Destaque", titulo: "", texto: "", botao: "Saiba mais", link: "", imagem: "", ativo: true });
+    marcar(); renderAnuncios();
+    var t = $('#listaAnuncios .adm-ad input[data-k="titulo"]');
+    if (t) t.focus();
+  });
+
   /* ---------- Salvar ---------- */
   function ordenarProgramacao() {
     ["semana", "sabado", "domingo"].forEach(function (d) {
@@ -407,6 +472,7 @@
     renderProgramacao();
     renderLocutores();
     renderApoiadores();
+    renderAnuncios();
     atualizarResumo();
   }
 
@@ -416,6 +482,7 @@
     site.geral = site.geral || {};
     site.programacao = site.programacao || {};
     site.destaques = site.destaques || [];
+    site.anuncios = site.anuncios || [];
     $("#userName").textContent = j.usuario;
     fS.usuario.value = j.usuario;
     renderTudo();

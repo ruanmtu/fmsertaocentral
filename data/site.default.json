@@ -27,6 +27,17 @@
       "texto": "No rádio, no celular ou no computador — sempre com você."
     }
   ],
+  "anuncios": [
+    {
+      "etiqueta": "Anuncie aqui",
+      "titulo": "Sua marca em destaque para todo o Sertão Central",
+      "texto": "Este espaço é seu: coloque a sua empresa na frente de quem ouve a 104,9 todos os dias, no rádio e no site.",
+      "botao": "Quero anunciar",
+      "link": "#contato",
+      "imagem": "",
+      "ativo": true
+    }
+  ],
   "programacao": {
     "semana": [
       {

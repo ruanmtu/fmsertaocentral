@@ -5,7 +5,7 @@
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
 
   // Conteúdo vindo do painel (data/site.json). Preenchido em carregar().
-  var site = { geral: {}, programacao: {}, apoiadores: [], locutores: [], destaques: [], contato: {}, redes: {}, apoiadoresTexto: {} };
+  var site = { geral: {}, programacao: {}, apoiadores: [], locutores: [], destaques: [], anuncios: [], contato: {}, redes: {}, apoiadoresTexto: {} };
 
   function esc(t) {
     return String(t == null ? "" : t).replace(/[&<>"']/g, function (c) {
@@ -347,6 +347,70 @@
     form.reset();
   });
 
+  /* ---------- Publicidade (card de destaque) ---------- */
+  var ads = { i: 0, n: 0, timer: null };
+  function renderAnuncios() {
+    var lista = (site.anuncios || []).filter(function (a) { return a.ativo && (a.titulo || safeImg(a.imagem)); });
+    var sec = $("#publicidade");
+    ads.n = lista.length;
+    sec.hidden = !ads.n;
+    sec.classList.toggle("is-single", ads.n < 2);
+    if (!ads.n) return;
+    $("#adsTrack").innerHTML = lista.map(function (a, i) {
+      var img = safeImg(a.imagem);
+      var interno = /^#[a-z0-9-]+$/i.test(a.link || "");
+      var link = interno ? a.link : safeLink(a.link);
+      var alvo = !link ? "" : interno ? ' href="' + esc(link) + '"' : ' href="' + esc(link) + '" target="_blank" rel="noopener sponsored"';
+      var rot = ' role="group" aria-roledescription="anúncio" aria-label="' + (i + 1) + " de " + lista.length + '"';
+      if (!a.titulo) {
+        var tag = link ? "a" : "div";
+        return "<" + tag + ' class="ad ad--banner"' + alvo + rot + '><img src="' + esc(img) + '" alt="Publicidade" loading="lazy"></' + tag + ">";
+      }
+      var media = img ? '<img src="' + esc(img) + '" alt="" loading="lazy">'
+        : '<span class="ad__placeholder"><img src="assets/img/icon-512.png" alt=""></span>';
+      return '<article class="ad"' + rot + '><div class="ad__media">' + media + "</div>" +
+        '<div class="ad__body">' + (a.etiqueta ? '<span class="ad__tag">' + esc(a.etiqueta) + "</span>" : "") +
+        "<h3>" + esc(a.titulo) + "</h3>" + (a.texto ? "<p>" + esc(a.texto) + "</p>" : "") +
+        (link ? '<a class="btn btn--gold"' + alvo + ">" + esc(a.botao || "Saiba mais") +
+          ' <svg viewBox="0 0 24 24" width="18" height="18"><path d="M13 5l7 7-7 7-1.4-1.4 4.6-4.6H4v-2h12.2l-4.6-4.6z"/></svg></a>' : "") +
+        "</div></article>";
+    }).join("");
+    $("#adsDots").innerHTML = lista.map(function (a, i) {
+      return '<button type="button" role="tab" aria-label="Anúncio ' + (i + 1) + '"></button>';
+    }).join("");
+    $$("#adsDots button").forEach(function (b, i) { b.addEventListener("click", function () { irAnuncio(i, true); }); });
+    irAnuncio(0);
+  }
+  function irAnuncio(i, manual) {
+    if (!ads.n) return;
+    ads.i = (i + ads.n) % ads.n;
+    $("#adsTrack").style.transform = "translateX(" + (-100 * ads.i) + "%)";
+    $$("#adsDots button").forEach(function (b, k) { b.setAttribute("aria-selected", k === ads.i); });
+    $$("#adsTrack > .ad").forEach(function (el, k) { el.setAttribute("aria-hidden", k !== ads.i); el.inert = k !== ads.i; });
+    autoAnuncio(manual);
+  }
+  function autoAnuncio(parar) {
+    clearInterval(ads.timer);
+    if (ads.n > 1 && !parar && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      ads.timer = setInterval(function () { irAnuncio(ads.i + 1); }, 7000);
+    }
+  }
+  $$("#adsNav [data-dir]").forEach(function (b) {
+    b.addEventListener("click", function () { irAnuncio(ads.i + +b.dataset.dir, true); });
+  });
+  (function () {
+    var vp = $("#publicidade .ads__viewport"), x0 = null;
+    vp.addEventListener("mouseenter", function () { clearInterval(ads.timer); });
+    vp.addEventListener("mouseleave", function () { autoAnuncio(); });
+    vp.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+    vp.addEventListener("touchend", function (e) {
+      if (x0 === null) return;
+      var dx = e.changedTouches[0].clientX - x0;
+      if (Math.abs(dx) > 40) irAnuncio(ads.i + (dx < 0 ? 1 : -1), true);
+      x0 = null;
+    });
+  })();
+
   /* ---------- Animações ao aparecer ---------- */
   var io = "IntersectionObserver" in window ? new IntersectionObserver(function (entries) {
     entries.forEach(function (en) {
@@ -355,7 +419,7 @@
   }, { threshold: 0.1, rootMargin: "0px 0px -40px 0px" }) : null;
   function animar() {
     if (!io) return;
-    $$(".section__head, .feature, .host, .request, .sponsor, .cta, .contact > *").forEach(function (el, i) {
+    $$(".section__head, .feature, .ads__viewport, .host, .request, .sponsor, .cta, .contact > *").forEach(function (el, i) {
       if (el.classList.contains("reveal")) return;
       el.classList.add("reveal");
       el.style.transitionDelay = (i % 4) * 60 + "ms";
@@ -377,6 +441,7 @@
     render(dayKey(new Date()));
     updateNow();
     renderTicker();
+    renderAnuncios();
     initSponsors();
     animar();
   }

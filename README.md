@@ -31,6 +31,7 @@ O que dá para alterar:
 |------------------|--------------------------------------------------------------------------|
 | Rádio e topo     | Nome, frequência, **link do streaming**, **WhatsApp do estúdio**, textos do topo |
 | Destaques        | Os 4 cartões abaixo do topo                                              |
+| Publicidade      | Cards de propaganda em destaque (imagem, etiqueta, título, texto, botão e link); vários passam em carrossel |
 | Programação      | Programas de segunda a sexta, sábado e domingo                           |
 | Locutores        | Nome, programa e foto                                                    |
 | Apoiadores       | Cadastro com logo, categoria, link, descrição, master/destaque, visível/oculto e ordem |
