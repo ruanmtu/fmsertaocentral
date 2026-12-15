@@ -52,7 +52,7 @@ Cadastre em **Settings → Secrets and variables → Actions**:
 | Secret   | `FTP_SERVER`     | IP do FTP, **sem** `ftp://` (ex.: `82.25.67.104`)    |
 | Secret   | `FTP_USERNAME`   | Nome de usuário do FTP                              |
 | Secret   | `FTP_PASSWORD`   | Senha do FTP                                        |
-| Variable | `FTP_SERVER_DIR` | Opcional. Padrão: `public_html/`                    |
+| Variable | `FTP_SERVER_DIR` | Opcional. Padrão: `./` (a conta FTP já entra no `public_html`) |
 | Variable | `FTP_PROTOCOL`   | Opcional. Padrão: `ftps`. Use `ftp` se a conexão criptografada falhar |
 
 O deploy **não apaga** o que o painel gravou no servidor (`data/site.json`, `data/auth.php`, backups e `uploads/`).
