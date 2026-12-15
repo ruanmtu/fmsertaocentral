@@ -18,6 +18,7 @@ Edite `js/config.js`:
 
 - `streamUrl`: URL do streaming de áudio da rádio (Shoutcast, Icecast, Zeno etc.).
 - `whatsapp`: número do estúdio com DDI e DDD, só números (ex.: `5588999999999`).
+- `sponsors`: lista de apoiadores (nome, categoria, logo, link e `destaque: true` para apoiador master). Coloque as logos em `assets/img/apoiadores/`.
 - `schedule`: grade de programação de segunda a sexta, sábado e domingo.
 
 Em `index.html`, troque também os dados de contato (e-mail, endereço), os locutores e os links das redes sociais.
@@ -28,6 +29,7 @@ Em `index.html`, troque também os dados de contato (e-mail, endereço), os locu
 - "Tocando agora" automático conforme o horário da programação
 - Grade de programação por dia com destaque do programa no ar
 - Pedido de música e recados enviados pelo WhatsApp
+- Aba de apoiadores com filtro por categoria, apoiadores master em destaque e botão "Quero ser apoiador"
 - Layout responsivo (celular, tablet e desktop) e menu lateral no celular
 
 ## Publicar

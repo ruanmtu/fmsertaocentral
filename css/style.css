@@ -310,6 +310,66 @@ h2 { font-size: clamp(1.8rem, 3.6vw, 2.7rem); font-weight: 900; letter-spacing: 
 .form__msg.is-ok { color: var(--green-600); }
 .form__msg.is-error { color: #dc2626; }
 
+/* ---------- Apoiadores ---------- */
+.sponsor-filters {
+  display: flex; justify-content: center; flex-wrap: wrap; gap: .5rem; margin: 0 auto 2rem;
+}
+.sponsor-filters button {
+  border: 1.5px solid var(--line); background: #fff; padding: .55rem 1.1rem; border-radius: 999px; cursor: pointer;
+  font: 700 .85rem var(--font-head); color: var(--muted); transition: background .2s, color .2s, border-color .2s;
+}
+.sponsor-filters button:hover { border-color: var(--green-500); color: var(--green-700); }
+.sponsor-filters button[aria-selected="true"] { background: var(--grad-green); color: #fff; border-color: transparent; }
+
+.sponsors { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem; }
+.sponsor {
+  position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; gap: .9rem;
+  background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.6rem 1.2rem;
+  transition: transform .3s, box-shadow .3s, border-color .3s;
+}
+a.sponsor:hover, .sponsor:hover { transform: translateY(-6px); box-shadow: var(--shadow); border-color: transparent; }
+.sponsor__logo {
+  width: 100%; height: 96px; display: grid; place-items: center;
+  background: #fff; border-radius: 16px; padding: .8rem; border: 1px solid var(--line);
+}
+.sponsor__logo img { max-height: 72px; width: auto; object-fit: contain; filter: grayscale(.35); transition: filter .3s; }
+.sponsor:hover .sponsor__logo img { filter: none; }
+.sponsor__initials {
+  width: 64px; height: 64px; border-radius: 18px; display: grid; place-items: center;
+  background: linear-gradient(135deg, var(--c1), var(--c2)); color: #fff; font: 900 1.4rem var(--font-head);
+}
+.sponsor__body h3 { font-size: 1rem; margin: 0 0 .35rem; }
+.sponsor__cat {
+  display: inline-block; font: 700 .7rem var(--font-head); text-transform: uppercase; letter-spacing: .12em;
+  color: var(--green-600); background: rgba(22, 163, 74, .1); padding: .25rem .6rem; border-radius: 999px;
+}
+.sponsor__body p { color: var(--muted); font-size: .9rem; margin: .7rem 0 0; }
+
+.sponsor--master {
+  grid-column: span 2; flex-direction: row; text-align: left; gap: 1.4rem;
+  background: var(--grad-green); color: #fff; border-color: transparent; box-shadow: var(--shadow);
+}
+.sponsor--master .sponsor__logo { width: 140px; height: 120px; flex: none; border: 0; }
+.sponsor--master .sponsor__initials { width: 80px; height: 80px; font-size: 1.8rem; }
+.sponsor--master .sponsor__body h3 { font-size: 1.25rem; }
+.sponsor--master .sponsor__cat { color: var(--green-900); background: var(--yellow-400); }
+.sponsor--master .sponsor__body p { color: rgba(255,255,255,.8); }
+.sponsor__badge {
+  position: absolute; top: -12px; right: 1.2rem; background: var(--grad-gold); color: var(--green-900);
+  font: 800 .7rem var(--font-head); text-transform: uppercase; letter-spacing: .1em;
+  padding: .35rem .8rem; border-radius: 999px; box-shadow: 0 6px 16px -6px rgba(245, 158, 11, .7);
+}
+.sponsors__empty { grid-column: 1 / -1; text-align: center; color: var(--muted); }
+
+.sponsor-cta {
+  display: flex; align-items: center; justify-content: space-between; gap: 2rem; margin-top: 2.5rem;
+  background: var(--grad-gold); color: var(--green-900); border-radius: 28px; padding: 2rem 2.4rem;
+  box-shadow: 0 20px 40px -20px rgba(245, 158, 11, .7);
+}
+.sponsor-cta h3 { font-size: 1.4rem; font-weight: 900; margin-bottom: .3rem; }
+.sponsor-cta p { margin: 0; color: rgba(5, 46, 22, .8); max-width: 560px; }
+.sponsor-cta .btn { background: var(--green-800); color: #fff; box-shadow: 0 10px 25px -8px rgba(5, 46, 22, .6); flex: none; }
+
 /* ---------- Contato ---------- */
 .contact { display: grid; grid-template-columns: 1fr 1.2fr; gap: 3rem; align-items: center; }
 .contact p { color: rgba(255,255,255,.8); }
@@ -359,6 +419,7 @@ a.contact__card:hover { background: rgba(255,255,255,.15); transform: translateX
    ========================================================== */
 @media (max-width: 1024px) {
   .features__grid, .hosts { grid-template-columns: repeat(2, 1fr); }
+  .sponsors { grid-template-columns: repeat(2, 1fr); }
   .hero__inner { gap: 2rem; }
 }
 
@@ -398,6 +459,7 @@ a.contact__card:hover { background: rgba(255,255,255,.15); transform: translateX
 
   .schedule { grid-template-columns: 1fr; }
   .request, .contact { grid-template-columns: 1fr; gap: 2rem; }
+  .sponsor-cta { flex-direction: column; text-align: center; padding: 1.8rem 1.4rem; }
 }
 
 @media (max-width: 560px) {
@@ -415,6 +477,11 @@ a.contact__card:hover { background: rgba(255,255,255,.15); transform: translateX
   .host__avatar { width: 84px; height: 84px; font-size: 1.5rem; }
   .form { padding: 1.4rem; }
   .form__row { grid-template-columns: 1fr; }
+  .sponsors { gap: .8rem; }
+  .sponsor { padding: 1.2rem .8rem; }
+  .sponsor__logo { height: 80px; }
+  .sponsor--master { flex-direction: column; text-align: center; }
+  .sponsor--master .sponsor__logo { width: 100%; height: 100px; }
   .section { padding: 4.5rem 0; }
   .footer__inner { justify-content: center; text-align: center; }
   .freq-badge { right: calc(50% - 140px); }

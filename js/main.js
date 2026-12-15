@@ -150,6 +150,61 @@
     if (sel) render(sel.dataset.day);
   }, 60000);
 
+  /* ---------- Apoiadores ---------- */
+  var sponsors = cfg.sponsors || [];
+  var sBox = $("#sponsors");
+  var sFilters = $("#sponsorFilters");
+  var palette = [["#0b5d2e", "#16a34a"], ["#d97706", "#facc15"], ["#065f46", "#f59e0b"], ["#14532d", "#22c55e"]];
+
+  function initials(name) {
+    return name.split(/\s+/).filter(function (w) { return w.length > 2; }).slice(0, 2)
+      .map(function (w) { return w[0]; }).join("").toUpperCase() || name.slice(0, 2).toUpperCase();
+  }
+  function safeLink(url) {
+    return /^(https?:|mailto:|tel:)/i.test(url || "") ? url : "";
+  }
+
+  function renderSponsors(cat) {
+    var list = sponsors
+      .filter(function (s) { return cat === "Todos" || s.category === cat; })
+      .sort(function (a, b) { return (b.destaque ? 1 : 0) - (a.destaque ? 1 : 0); });
+    sBox.innerHTML = list.map(function (s, i) {
+      var c = palette[i % palette.length];
+      var link = safeLink(s.link);
+      var tag = link ? "a" : "div";
+      var attrs = link ? ' href="' + escapeHtml(link) + '" target="_blank" rel="noopener"' : "";
+      var logo = s.logo
+        ? '<img src="' + escapeHtml(s.logo) + '" alt="' + escapeHtml(s.name) + '" loading="lazy">'
+        : '<span class="sponsor__initials" style="--c1:' + c[0] + ";--c2:" + c[1] + '">' + escapeHtml(initials(s.name)) + "</span>";
+      return "<" + tag + ' class="sponsor' + (s.destaque ? " sponsor--master" : "") + '"' + attrs + ">" +
+        (s.destaque ? '<span class="sponsor__badge">Apoiador master</span>' : "") +
+        '<div class="sponsor__logo">' + logo + "</div>" +
+        '<div class="sponsor__body"><h3>' + escapeHtml(s.name) + "</h3>" +
+        '<span class="sponsor__cat">' + escapeHtml(s.category || "") + "</span>" +
+        (s.desc ? "<p>" + escapeHtml(s.desc) + "</p>" : "") + "</div>" +
+        "</" + tag + ">";
+    }).join("") || '<p class="sponsors__empty">Nenhum apoiador nesta categoria ainda.</p>';
+    $$("button", sFilters).forEach(function (b) { b.setAttribute("aria-selected", b.dataset.cat === cat); });
+  }
+
+  if (sponsors.length) {
+    var cats = ["Todos"].concat(sponsors.map(function (s) { return s.category; })
+      .filter(function (c, i, a) { return c && a.indexOf(c) === i; }));
+    sFilters.innerHTML = cats.map(function (c) {
+      return '<button role="tab" data-cat="' + escapeHtml(c) + '">' + escapeHtml(c) + "</button>";
+    }).join("");
+    $$("button", sFilters).forEach(function (b) {
+      b.addEventListener("click", function () { renderSponsors(b.dataset.cat); });
+    });
+    renderSponsors("Todos");
+  } else {
+    sFilters.hidden = true;
+    sBox.innerHTML = '<p class="sponsors__empty">Seja o primeiro apoiador da FM Sertão Central!</p>';
+  }
+
+  $("#sponsorCta").href = "https://wa.me/" + (cfg.whatsapp || "") + "?text=" +
+    encodeURIComponent("Olá! Tenho interesse em ser apoiador da FM Sertão Central 104,9.");
+
   /* ---------- Pedido de música via WhatsApp ---------- */
   var form = $("#requestForm");
   var msg = $("#formMsg");
@@ -185,7 +240,7 @@
         if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
       });
     }, { threshold: 0.12 });
-    $$(".feature, .section__head, .host, .request > *, .contact > *").forEach(function (el) {
+    $$(".feature, .section__head, .host, .request > *, .contact > *, .sponsor-cta").forEach(function (el) {
       el.classList.add("reveal");
       io.observe(el);
     });

@@ -8,6 +8,23 @@ window.RADIO_CONFIG = {
   // Número do WhatsApp do estúdio com DDI + DDD, só números. Ex.: 5588999999999
   whatsapp: "5500000000000",
 
+  // Apoiadores / patrocinadores.
+  // logo: caminho da imagem (ex.: "assets/img/apoiadores/mercado.png") — se ficar vazio, mostra as iniciais.
+  // link: site, Instagram ou WhatsApp da empresa (opcional).
+  // destaque: true para aparecer como apoiador master (cartão maior, no topo).
+  sponsors: [
+    { name: "Supermercado Sertão", category: "Comércio", logo: "", link: "", destaque: true, desc: "Tudo para sua casa com o melhor preço da região." },
+    { name: "Farmácia Central", category: "Saúde", logo: "", link: "", destaque: true, desc: "Cuidando da sua saúde todos os dias." },
+    { name: "Auto Peças Sertanejo", category: "Serviços", logo: "", link: "" },
+    { name: "Clínica Bem Viver", category: "Saúde", logo: "", link: "" },
+    { name: "Construmais Materiais", category: "Comércio", logo: "", link: "" },
+    { name: "Padaria Pão Quente", category: "Alimentação", logo: "", link: "" },
+    { name: "Ótica Visão", category: "Saúde", logo: "", link: "" },
+    { name: "Churrascaria do Vaqueiro", category: "Alimentação", logo: "", link: "" },
+    { name: "Agropecuária Boa Safra", category: "Comércio", logo: "", link: "" },
+    { name: "Escola Saber", category: "Educação", logo: "", link: "" }
+  ],
+
   // Grade de programação. Horários no formato HH:MM (24h).
   schedule: {
     semana: [
