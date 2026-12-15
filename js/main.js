@@ -21,33 +21,48 @@
   function whatsLink(texto) {
     return "https://wa.me/" + (site.geral.whatsapp || "") + (texto ? "?text=" + encodeURIComponent(texto) : "");
   }
-  var palette = [["#0b5d2e", "#16a34a"], ["#d97706", "#facc15"], ["#065f46", "#f59e0b"], ["#14532d", "#22c55e"]];
+  function nomeRadio() { return site.geral.nome || "FM Sertão Central"; }
+  var palette = [["#0b5d2e", "#1f9d55"], ["#8a5a00", "#f0a31a"], ["#064e3b", "#0f9f6e"], ["#14532d", "#4d7c0f"]];
+  var arrow = '<svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
   /* ---------- Menu mobile ---------- */
   var toggle = $("#menuToggle");
+  function fecharMenu() {
+    document.body.classList.remove("menu-open");
+    toggle.setAttribute("aria-expanded", "false");
+  }
   toggle.addEventListener("click", function () {
     var open = document.body.classList.toggle("menu-open");
     toggle.setAttribute("aria-expanded", open);
   });
-  $$("#nav a").forEach(function (a) {
-    a.addEventListener("click", function () {
-      document.body.classList.remove("menu-open");
-      toggle.setAttribute("aria-expanded", "false");
-    });
-  });
+  $$("#nav a").forEach(function (a) { a.addEventListener("click", fecharMenu); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") fecharMenu(); });
 
   /* ---------- Header ao rolar + mini player ---------- */
   var header = $(".header");
   var mini = $("#miniPlayer");
   var heroPlayer = $("#player");
   function onScroll() {
-    header.classList.toggle("is-scrolled", window.scrollY > 20);
+    header.classList.toggle("is-scrolled", window.scrollY > 10);
     var show = heroPlayer.getBoundingClientRect().bottom < 0;
     mini.classList.toggle("is-visible", show);
     mini.setAttribute("aria-hidden", !show);
   }
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
+
+  /* ---------- Barras de áudio do player ---------- */
+  (function () {
+    var wave = $("#wave");
+    var n = window.innerWidth < 600 ? 34 : 48;
+    var html = "";
+    for (var i = 0; i < n; i++) {
+      var hi = 35 + Math.round(Math.abs(Math.sin(i * 0.55)) * 45 + Math.random() * 20);
+      var lo = 10 + Math.round(Math.random() * 18);
+      html += '<i style="--hi:' + hi + "%;--lo:" + lo + "%;animation-delay:" + (-Math.random() * 1.2).toFixed(2) + "s;animation-duration:" + (0.9 + Math.random() * 0.7).toFixed(2) + 's"></i>';
+    }
+    wave.innerHTML = html;
+  })();
 
   /* ---------- Player ---------- */
   var audio = new Audio();
@@ -60,6 +75,7 @@
     state = s;
     document.body.dataset.player = s;
     status.textContent = msg;
+    $$(".play-label").forEach(function (el) { el.textContent = s === "stopped" ? "Ouvir ao vivo" : "Pausar"; });
   }
   function play() {
     var url = site.geral.streamUrl;
@@ -80,7 +96,10 @@
   audio.addEventListener("waiting", function () { if (state === "playing") setState("loading", "Carregando…"); });
   audio.addEventListener("error", function () { if (audio.getAttribute("src")) setState("stopped", "Sinal indisponível no momento"); });
   $$("[data-play]").forEach(function (btn) {
-    btn.addEventListener("click", function () { if (state === "stopped") play(); else stop(); });
+    btn.addEventListener("click", function () {
+      fecharMenu();
+      if (state === "stopped") play(); else stop();
+    });
   });
   volume.addEventListener("input", function () { audio.volume = parseFloat(volume.value); });
 
@@ -91,16 +110,18 @@
   }
   function aplicarTextos() {
     var g = site.geral, at = site.apoiadoresTexto || {}, c = site.contato || {};
+    texto("nome", g.nome);
     texto("heroTag", g.heroTag); texto("heroTitulo", g.heroTitulo);
     texto("heroDestaque", g.heroDestaque); texto("heroTexto", g.heroTexto);
     texto("apTitulo", at.titulo); texto("apTexto", at.texto);
     texto("apCtaTitulo", at.ctaTitulo); texto("apCtaTexto", at.ctaTexto);
     texto("textoAnuncio", c.textoAnuncio);
     texto("telefone", c.telefone); texto("email", c.email); texto("endereco", c.endereco);
+    $("#miniName").textContent = nomeRadio();
 
-    $("#ctWhats").href = whatsLink();
-    $("#ctWhats").hidden = !g.whatsapp && !c.telefone;
-    if (!g.whatsapp) $("#ctWhats").removeAttribute("href");
+    var w = $("#ctWhats");
+    w.hidden = !g.whatsapp && !c.telefone;
+    if (g.whatsapp) w.href = whatsLink(); else w.removeAttribute("href");
     $("#ctEmail").href = "mailto:" + (c.email || "");
     $("#ctEmail").hidden = !c.email;
     $("#ctEndereco").hidden = !c.endereco;
@@ -113,7 +134,7 @@
     });
     $(".social").hidden = !algumaRede;
 
-    $("#sponsorCta").href = whatsLink("Olá! Tenho interesse em ser apoiador da " + (g.nome || "FM Sertão Central") + " " + (g.frequencia || "") + ".");
+    $("#sponsorCta").href = whatsLink("Olá! Tenho interesse em ser apoiador da " + nomeRadio() + " " + (g.frequencia || "") + ".");
 
     (site.destaques || []).forEach(function (d, i) {
       var card = $$(".feature")[i];
@@ -124,9 +145,9 @@
 
     if ("mediaSession" in navigator) {
       navigator.mediaSession.metadata = new MediaMetadata({
-        title: (g.nome || "FM Sertão Central") + " " + (g.frequencia || ""),
+        title: nomeRadio() + " " + (g.frequencia || ""),
         artist: "Ao vivo",
-        artwork: [{ src: "assets/img/favicon.png", sizes: "256x256", type: "image/png" }]
+        artwork: [{ src: "assets/img/icon-512.png", sizes: "512x512", type: "image/png" }]
       });
       navigator.mediaSession.setActionHandler("play", play);
       navigator.mediaSession.setActionHandler("pause", stop);
@@ -141,9 +162,9 @@
       var c = palette[i % palette.length];
       var foto = safeImg(h.foto);
       return '<article class="host">' +
-        '<div class="host__avatar" style="--c1:' + c[0] + ";--c2:" + c[1] + '">' +
-        (foto ? '<img src="' + esc(foto) + '" alt="' + esc(h.nome) + '" loading="lazy">' : esc(iniciais(h.nome))) + "</div>" +
-        "<h3>" + esc(h.nome) + "</h3><p>" + esc(h.programa) + "</p></article>";
+        '<div class="host__photo" style="--c1:' + c[0] + ";--c2:" + c[1] + '">' +
+        (foto ? '<img src="' + esc(foto) + '" alt="' + esc(h.nome) + '" loading="lazy">' : "<span>" + esc(iniciais(h.nome)) + "</span>") + "</div>" +
+        '<div class="host__info"><h3>' + esc(h.nome) + "</h3><p>" + esc(h.programa) + "</p></div></article>";
     }).join("");
   }
 
@@ -158,11 +179,10 @@
     var w = d.getDay();
     return w === 0 ? "domingo" : w === 6 ? "sabado" : "semana";
   }
+  function nowMin() { var n = new Date(); return n.getHours() * 60 + n.getMinutes() + n.getSeconds() / 60; }
   function isNow(item, key) {
-    var now = new Date();
-    if (dayKey(now) !== key) return false;
-    var m = now.getHours() * 60 + now.getMinutes();
-    var s = toMin(item.inicio), e = toMin(item.fim);
+    if (dayKey(new Date()) !== key) return false;
+    var m = nowMin(), s = toMin(item.inicio), e = toMin(item.fim);
     return s < e ? m >= s && m < e : m >= s || m < e; // atravessa meia-noite
   }
   function render(key) {
@@ -170,32 +190,77 @@
     box.innerHTML = list.length ? list.map(function (it) {
       var live = isNow(it, key);
       return '<article class="slot' + (live ? " is-live" : "") + '">' +
-        '<div class="slot__time">' + esc(it.inicio) + "<span>" + esc(it.fim) + "</span></div>" +
+        '<div class="slot__time">' + esc(it.inicio) + " <span>— " + esc(it.fim) + "</span></div>" +
         '<div class="slot__info"><h3>' + esc(it.titulo) + "</h3><p>" + esc(it.apresentador) + "</p></div>" +
-        (live ? '<span class="slot__badge"><span class="dot"></span>No ar</span>' : "") +
+        (live ? '<span class="slot__badge"><span class="live-dot"></span>No ar</span>' : "<span></span>") +
         "</article>";
-    }).join("") : '<p class="sponsors__empty">Programação em breve.</p>';
+    }).join("") : '<p class="empty">Programação em breve.</p>';
     tabs.forEach(function (t) { t.setAttribute("aria-selected", t.dataset.day === key); });
   }
   tabs.forEach(function (t) { t.addEventListener("click", function () { render(t.dataset.day); }); });
+
   function updateNow() {
     var key = dayKey(new Date());
-    var current = ((site.programacao || {})[key] || []).filter(function (it) { return isNow(it, key); })[0];
-    var nome = (site.geral.nome || "FM Sertão Central");
-    $("#nowShow").textContent = current ? current.titulo : "Programação ao vivo";
-    $("#miniShow").textContent = (current ? current.titulo : (site.geral.frequencia || "104,9")) + " — Ao vivo";
-    $(".mini-player strong").textContent = nome;
+    var list = ((site.programacao || {})[key] || []).slice();
+    var idx = -1;
+    list.forEach(function (it, i) { if (idx < 0 && isNow(it, key)) idx = i; });
+    var cur = list[idx];
+    $("#nowShow").textContent = cur ? cur.titulo : "Programação ao vivo";
+    $("#nowHost").textContent = cur ? (cur.apresentador || nomeRadio()) : nomeRadio();
+    $("#miniShow").textContent = (cur ? cur.titulo : (site.geral.frequencia || "104,9") + " FM") + " · Ao vivo";
+
+    if (cur) {
+      var s = toMin(cur.inicio), e = toMin(cur.fim), m = nowMin();
+      if (e <= s) { e += 1440; if (m < s) m += 1440; }
+      $("#nowProgress").style.width = Math.max(0, Math.min(100, (m - s) / (e - s) * 100)) + "%";
+      $("#nowStart").textContent = cur.inicio;
+      $("#nowEnd").textContent = cur.fim;
+    } else {
+      $("#nowProgress").style.width = "0";
+      $("#nowStart").textContent = "--:--";
+      $("#nowEnd").textContent = "--:--";
+    }
+    var next = idx >= 0 ? list[(idx + 1) % list.length] : null;
+    if (!next) {
+      var m2 = nowMin();
+      next = list.filter(function (it) { return toMin(it.inicio) > m2; })[0] || list[0];
+    }
+    $(".player__next").hidden = !next || next === cur;
+    if (next) {
+      $("#nextShow").textContent = next.titulo + (next.apresentador ? " · " + next.apresentador : "");
+      $("#nextTime").textContent = next.inicio;
+    }
   }
   setInterval(function () {
     updateNow();
     var sel = tabs.filter(function (t) { return t.getAttribute("aria-selected") === "true"; })[0];
     if (sel) render(sel.dataset.day);
-  }, 60000);
+  }, 30000);
 
   /* ---------- Apoiadores ---------- */
   var sBox = $("#sponsors");
   var sFilters = $("#sponsorFilters");
   function ativos() { return (site.apoiadores || []).filter(function (s) { return s.ativo; }); }
+
+  function renderTicker() {
+    var list = ativos();
+    if (!list.length) { $("#strip").hidden = true; return; }
+    var item = function (s) {
+      var img = safeImg(s.logo), link = safeLink(s.link);
+      var inner = (img ? '<img src="' + esc(img) + '" alt="" loading="lazy">' : "") + "<span>" + esc(s.nome) + "</span>";
+      return link ? '<a class="tick" href="' + esc(link) + '" target="_blank" rel="noopener">' + inner + "</a>"
+                  : '<span class="tick">' + inner + "</span>";
+    };
+    var once = list.map(item).join("");
+    // repete até preencher bem a faixa, depois duplica para o loop contínuo
+    var reps = Math.max(1, Math.ceil(8 / list.length));
+    var half = new Array(reps + 1).join(once);
+    var track = $("#ticker");
+    track.innerHTML = half + half;
+    track.style.setProperty("--dur", Math.max(20, list.length * reps * 4) + "s");
+    $$(".tick", track).slice(list.length * reps).forEach(function (el) { el.setAttribute("aria-hidden", "true"); el.tabIndex = -1; });
+  }
+
   function renderSponsors(cat) {
     var list = ativos()
       .filter(function (s) { return cat === "Todos" || s.categoria === cat; })
@@ -210,20 +275,23 @@
         ? '<img src="' + esc(img) + '" alt="' + esc(s.nome) + '" loading="lazy">'
         : '<span class="sponsor__initials" style="--c1:' + c[0] + ";--c2:" + c[1] + '">' + esc(iniciais(s.nome)) + "</span>";
       return "<" + tag + ' class="sponsor' + (s.master ? " sponsor--master" : "") + '"' + attrs + ">" +
-        (s.master ? '<span class="sponsor__badge">Apoiador master</span>' : "") +
         '<div class="sponsor__logo">' + logo + "</div>" +
-        '<div class="sponsor__body"><h3>' + esc(s.nome) + "</h3>" +
+        '<div class="sponsor__body">' +
+        (s.master ? '<span class="sponsor__badge">★ Apoiador master</span>' : "") +
+        "<h3>" + esc(s.nome) + "</h3>" +
         (s.categoria ? '<span class="sponsor__cat">' + esc(s.categoria) + "</span>" : "") +
-        (s.descricao ? "<p>" + esc(s.descricao) + "</p>" : "") + "</div>" +
+        (s.descricao && s.master ? "<p>" + esc(s.descricao) + "</p>" : "") + "</div>" +
+        (link ? '<span class="sponsor__arrow">' + arrow + "</span>" : "") +
         "</" + tag + ">";
     }).join("") || '<p class="sponsors__empty">Nenhum apoiador nesta categoria ainda.</p>';
     $$("button", sFilters).forEach(function (b) { b.setAttribute("aria-selected", b.dataset.cat === cat); });
   }
+
   function initSponsors() {
     var list = ativos();
     if (!list.length) {
       sFilters.hidden = true;
-      sBox.innerHTML = '<p class="sponsors__empty">Seja o primeiro apoiador da ' + esc(site.geral.nome || "FM Sertão Central") + "!</p>";
+      sBox.innerHTML = '<p class="sponsors__empty">Seja o primeiro apoiador da ' + esc(nomeRadio()) + "!</p>";
       return;
     }
     var cats = ["Todos"].concat(list.map(function (s) { return s.categoria; })
@@ -256,7 +324,7 @@
       msg.className = "form__msg is-error";
       return;
     }
-    var t = "*Pedido — " + (site.geral.nome || "FM Sertão Central") + " " + (site.geral.frequencia || "") + "*\n" +
+    var t = "*Pedido — " + nomeRadio() + " " + (site.geral.frequencia || "") + "*\n" +
       "Nome: " + nome + "\n" +
       (data.get("cidade") ? "Cidade: " + data.get("cidade").trim() + "\n" : "") +
       (data.get("musica") ? "Música: " + data.get("musica").trim() + "\n" : "") +
@@ -272,17 +340,19 @@
     entries.forEach(function (en) {
       if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
     });
-  }, { threshold: 0.12 }) : null;
+  }, { threshold: 0.1, rootMargin: "0px 0px -40px 0px" }) : null;
   function animar() {
     if (!io) return;
-    $$(".feature, .section__head, .host, .request > *, .contact > *, .sponsor-cta").forEach(function (el) {
+    $$(".section__head, .feature, .host, .request, .sponsor, .cta, .contact > *").forEach(function (el, i) {
       if (el.classList.contains("reveal")) return;
       el.classList.add("reveal");
+      el.style.transitionDelay = (i % 4) * 60 + "ms";
       io.observe(el);
     });
   }
 
   $("#year").textContent = new Date().getFullYear();
+  setState("stopped", "Clique para ouvir");
 
   /* ---------- Carregar conteúdo do painel ---------- */
   function aplicar(d) {
@@ -294,6 +364,7 @@
     renderLocutores();
     render(dayKey(new Date()));
     updateNow();
+    renderTicker();
     initSponsors();
     animar();
   }
