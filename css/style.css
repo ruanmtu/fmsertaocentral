@@ -99,10 +99,11 @@ svg { fill: currentColor; }
 }
 .header__inner { display: flex; align-items: center; gap: 2rem; }
 .brand { display: flex; align-items: center; gap: .75rem; flex: none; }
-.brand__icon { width: 42px; height: 42px; object-fit: contain; filter: drop-shadow(0 4px 10px rgba(0, 0, 0, .35)); }
-.brand__text { display: flex; flex-direction: column; line-height: 1.1; }
-.brand__text strong { font: 800 1.02rem var(--font-head); letter-spacing: -.02em; white-space: nowrap; }
-.brand__text small { font: 600 .72rem var(--font-head); color: var(--gold); letter-spacing: .12em; text-transform: uppercase; }
+/* Logo oficial: contorno claro sutil só para destacar o verde no fundo escuro */
+.brand__logo, .footer__logo img {
+  width: auto; filter: drop-shadow(0 0 .6px rgba(255, 255, 255, .9)) drop-shadow(0 0 1px rgba(255, 255, 255, .45)) drop-shadow(0 6px 14px rgba(0, 0, 0, .45));
+}
+.brand__logo { height: 58px; }
 
 .nav { display: flex; align-items: center; gap: .25rem; margin-left: auto; }
 .nav a {
@@ -393,10 +394,7 @@ a.ccard:hover { border-color: rgba(246, 195, 59, .4); background: var(--surface-
 .footer::before { content: ""; position: absolute; inset: 0 0 auto; height: 4px; background: linear-gradient(90deg, var(--green-deep), var(--green) 35%, var(--gold) 75%, var(--gold-2)); }
 .footer__inner { display: grid; grid-template-columns: 1.35fr 1fr 1fr 1.1fr; gap: 3rem; align-items: start; padding-bottom: 3.5rem; }
 .footer__logo { display: inline-flex; align-items: center; gap: .9rem; }
-.footer__logo img { width: 64px; height: 64px; object-fit: contain; filter: drop-shadow(0 6px 14px rgba(0, 0, 0, .4)); }
-.footer__logo span { display: flex; flex-direction: column; line-height: 1.05; }
-.footer__logo strong { font: 800 1.45rem var(--font-head); letter-spacing: -.03em; text-transform: uppercase; }
-.footer__logo small { font: 700 .8rem var(--font-head); letter-spacing: .18em; color: var(--gold); margin-top: .2rem; }
+.footer__logo img { height: 96px; }
 .footer__brand p { color: var(--muted); max-width: 24rem; margin: 1.3rem 0 1.5rem; font-size: 1rem; line-height: 1.7; }
 .social { display: flex; gap: .5rem; }
 .social a {
@@ -519,8 +517,7 @@ a.flink:hover .flink__ico, button.flink:hover .flink__ico { background: rgba(246
   .header__live-txt { display: none; }
   .header__live .eqmini { height: 12px; }
   .header__live::after { content: "Ao vivo"; }
-  .brand__text strong { font-size: .95rem; }
-  .hero h1 { font-size: clamp(2.4rem, 11vw, 3.2rem); }
+    .hero h1 { font-size: clamp(2.4rem, 11vw, 3.2rem); }
   .hero__lead { font-size: 1.05rem; }
   .hero__actions .btn { flex: 1 1 auto; }
   .hero__meta { gap: 1.5rem; }
@@ -560,8 +557,8 @@ a.flink:hover .flink__ico, button.flink:hover .flink__ico { background: rgba(246
   .cta { padding: 1.6rem; }
   .cta .btn { width: 100%; }
   .footer__inner { grid-template-columns: 1fr; gap: 2.5rem; }
-  .footer__logo img { width: 56px; height: 56px; }
-  .footer__logo strong { font-size: 1.25rem; }
+  .footer__logo img { height: 82px; }
+  .brand__logo { height: 44px; }
   .to-top { right: 1rem; bottom: 5.6rem; width: 48px; height: 48px; }
   .footer__bottom { padding-bottom: 9.5rem; }
 }
