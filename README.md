@@ -1,38 +1,71 @@
-# FM Sertão Central 104,9 — Site
+# FM Sertão Central 104,9 — Site + Painel
 
-Site estático, moderno e responsivo da rádio FM Sertão Central 104,9.
+Site moderno e responsivo da rádio, com **painel administrativo** em `/admin` para atualizar todo o conteúdo
+(sem precisar mexer em código) e **deploy automático** do GitHub para a Hostinger via FTP.
 
 ## Estrutura
 
 ```
-index.html          Página principal
-css/style.css       Estilos (cores da logomarca: verde e amarelo/ouro)
-js/config.js        Configurações: URL do streaming, WhatsApp e grade de programação
-js/main.js          Player ao vivo, menu, programação e formulário de pedidos
-assets/img/         Logomarca e favicon
+index.html               Site público
+css/style.css            Estilos do site
+js/main.js               Player ao vivo, programação, apoiadores, pedidos (lê data/site.json)
+assets/img/              Logomarca e favicon
+admin/                   Painel administrativo (PHP)
+data/site.default.json   Conteúdo inicial (usado até o primeiro "Salvar" no painel)
+data/site.json           Conteúdo salvo pelo painel — criado no servidor, não vai para o GitHub
+uploads/                 Logos e fotos enviadas pelo painel — ficam só no servidor
+.github/workflows/       Deploy automático por FTP
 ```
 
-## Configurar
+## Painel administrativo
 
-Edite `js/config.js`:
+Acesse `https://SEU-DOMINIO/admin`.
 
-- `streamUrl`: URL do streaming de áudio da rádio (Shoutcast, Icecast, Zeno etc.).
-- `whatsapp`: número do estúdio com DDI e DDD, só números (ex.: `5588999999999`).
-- `sponsors`: lista de apoiadores (nome, categoria, logo, link e `destaque: true` para apoiador master). Coloque as logos em `assets/img/apoiadores/`.
-- `schedule`: grade de programação de segunda a sexta, sábado e domingo.
+1. **Primeiro acesso:** o painel pede para criar o usuário e a senha de administrador.
+   Faça isso logo depois do primeiro deploy (enquanto não houver conta, quem abrir `/admin` primeiro cria o acesso).
+2. Depois é só entrar com usuário e senha.
 
-Em `index.html`, troque também os dados de contato (e-mail, endereço), os locutores e os links das redes sociais.
+O que dá para alterar:
 
-## Recursos
+| Seção            | Conteúdo                                                                 |
+|------------------|--------------------------------------------------------------------------|
+| Rádio e topo     | Nome, frequência, **link do streaming**, **WhatsApp do estúdio**, textos do topo |
+| Destaques        | Os 4 cartões abaixo do topo                                              |
+| Programação      | Programas de segunda a sexta, sábado e domingo                           |
+| Locutores        | Nome, programa e foto                                                    |
+| Apoiadores       | Cadastro com logo, categoria, link, descrição, master/destaque, visível/oculto e ordem |
+| Contato e redes  | Telefone, e-mail, endereço, Instagram, Facebook, YouTube                 |
+| Minha conta      | Trocar usuário e senha                                                   |
 
-- Player ao vivo com play/pausa, volume e mini player fixo ao rolar a página
-- "Tocando agora" automático conforme o horário da programação
-- Grade de programação por dia com destaque do programa no ar
-- Pedido de música e recados enviados pelo WhatsApp
-- Aba de apoiadores com filtro por categoria, apoiadores master em destaque e botão "Quero ser apoiador"
-- Layout responsivo (celular, tablet e desktop) e menu lateral no celular
+Segurança: senha com hash, bloqueio de 15 min após 5 tentativas erradas, proteção CSRF, upload só de
+imagens (JPG/PNG/WEBP/GIF até 3 MB, com nome aleatório) e as 20 últimas versões do conteúdo guardadas em `data/backups/`.
 
-## Publicar
+## Deploy automático (GitHub → Hostinger)
 
-Basta hospedar os arquivos em qualquer servidor estático (GitHub Pages, Netlify, Vercel, hospedagem comum).
-Não precisa de build.
+A cada push na branch principal, o GitHub Actions envia os arquivos para a Hostinger por FTP.
+Também dá para rodar manualmente em **Actions → Deploy FTP (Hostinger) → Run workflow**.
+
+Cadastre em **Settings → Secrets and variables → Actions**:
+
+| Tipo     | Nome             | Valor (dados da Hostinger → Arquivos → Contas FTP)  |
+|----------|------------------|-----------------------------------------------------|
+| Secret   | `FTP_SERVER`     | IP do FTP, **sem** `ftp://` (ex.: `82.25.67.104`)    |
+| Secret   | `FTP_USERNAME`   | Nome de usuário do FTP                              |
+| Secret   | `FTP_PASSWORD`   | Senha do FTP                                        |
+| Variable | `FTP_SERVER_DIR` | Opcional. Padrão: `public_html/`                    |
+| Variable | `FTP_PROTOCOL`   | Opcional. Padrão: `ftps`. Use `ftp` se a conexão criptografada falhar |
+
+O deploy **não apaga** o que o painel gravou no servidor (`data/site.json`, `data/auth.php`, backups e `uploads/`).
+
+## Requisitos do servidor
+
+PHP 8.1 ou superior (padrão na Hostinger). As pastas `data/` e `uploads/` precisam permitir escrita pelo PHP
+(já é assim na Hostinger). Não precisa de banco de dados.
+
+## Testar localmente
+
+```bash
+php -S 127.0.0.1:8000
+```
+
+Depois abra http://127.0.0.1:8000 (site) e http://127.0.0.1:8000/admin (painel).
