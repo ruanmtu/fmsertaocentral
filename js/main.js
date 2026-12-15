@@ -444,17 +444,13 @@
       var link = interno ? a.link : safeLink(a.link);
       var alvo = !link ? "" : interno ? ' href="' + esc(link) + '"' : ' href="' + esc(link) + '" target="_blank" rel="noopener sponsored"';
       var rot = ' role="group" aria-roledescription="destaque" aria-label="' + (i + 1) + " de " + lista.length + '"';
-      if (!a.titulo) {
-        var tag = link ? "a" : "div";
-        return "<" + tag + ' class="ad ad--banner"' + alvo + rot + '><img src="' + esc(img) + '" alt="Destaque" loading="lazy"></' + tag + ">";
-      }
-      var media = img ? '<img src="' + esc(img) + '" alt="" loading="lazy">'
-        : '<span class="ad__placeholder"><img src="assets/img/icon-512.png" alt=""></span>';
-      // destaque: imagem, título e subtítulo; com link, o card inteiro é clicável
-      var el = link ? "a" : "article";
-      return "<" + el + ' class="ad"' + (link ? alvo : "") + rot + '><div class="ad__media">' + media + "</div>" +
-        '<div class="ad__body"><h3>' + esc(a.titulo) + "</h3>" + (a.texto ? "<p>" + esc(a.texto) + "</p>" : "") +
-        "</div></" + el + ">";
+      var tag = link ? "a" : "div";
+      // arte quadrada inteira; sem imagem, um card com título e subtítulo
+      var miolo = img
+        ? '<img src="' + esc(img) + '" alt="' + esc(a.titulo || "Destaque") + '" loading="' + (i ? "lazy" : "eager") + '">'
+        : '<span class="ad__texto"><img class="ad__marca" src="assets/img/icon-512.png" alt="">' +
+          "<strong>" + esc(a.titulo) + "</strong>" + (a.texto ? "<span>" + esc(a.texto) + "</span>" : "") + "</span>";
+      return "<" + tag + ' class="ad' + (img ? " ad--img" : "") + '"' + alvo + rot + ">" + miolo + "</" + tag + ">";
     }).join("");
     $("#adsDots").innerHTML = lista.map(function (a, i) {
       return '<button type="button" role="tab" aria-label="Destaque ' + (i + 1) + '"></button>';
@@ -500,7 +496,7 @@
   }, { threshold: 0.1, rootMargin: "0px 0px -40px 0px" }) : null;
   function animar() {
     if (!io) return;
-    $$(".section__head, .feature, .ads__viewport, .host, .request, .sponsor, .cta, .contact > *").forEach(function (el, i) {
+    $$(".section__head, .feature, .host, .request, .sponsor, .cta, .contact > *").forEach(function (el, i) {
       if (el.classList.contains("reveal")) return;
       el.classList.add("reveal");
       el.style.transitionDelay = (i % 4) * 60 + "ms";

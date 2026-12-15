@@ -150,7 +150,7 @@ $v    = '?v=' . (@filemtime(__DIR__ . '/admin.js') ?: 1);
           <div class="stats" id="stats"></div>
           <div class="shortcuts">
             <a href="#apoiadores" class="shortcut"><strong>+ Novo apoiador</strong><span>Cadastre uma empresa parceira com logo e link</span></a>
-            <a href="#publicidade" class="shortcut"><strong>+ Novo destaque</strong><span>Card em destaque com imagem, título e subtítulo</span></a>
+            <a href="#publicidade" class="shortcut"><strong>+ Novo destaque</strong><span>Arte quadrada 1080 × 1080 no topo do site</span></a>
             <a href="#programacao" class="shortcut"><strong>Atualizar programação</strong><span>Horários e programas de cada dia</span></a>
             <a href="#geral" class="shortcut"><strong>Streaming e WhatsApp</strong><span>Link do áudio ao vivo e número do estúdio</span></a>
           </div>
@@ -201,8 +201,8 @@ $v    = '?v=' . (@filemtime(__DIR__ . '/admin.js') ?: 1);
               <h2>Cards em destaque</h2>
               <button class="btn btn--primary" id="addAnuncio">+ Novo destaque</button>
             </div>
-            <p class="muted">Aparecem logo abaixo do topo do site, com imagem, título e subtítulo. Com mais de um card visível, eles passam sozinhos a cada 7 segundos.
-              <br><strong>Imagem:</strong> de preferência 1200 × 750 px (horizontal). <strong>Só imagem, sem título:</strong> vira um banner inteiro.
+            <p class="muted">Aparecem no topo do site, já visíveis ao abrir a página. Com mais de um card visível, eles passam sozinhos a cada 7 segundos.
+              <br><strong>Imagem:</strong> arte <strong>quadrada, 1080 × 1080 px</strong> (formato de post do Instagram). Ela aparece inteira. O título serve de descrição; sem imagem, o card mostra o título e o subtítulo.
               <br><strong>Link (opcional):</strong> ao clicar no card, abre esse endereço (site, Instagram ou WhatsApp). Deixe vazio para não ter link.</p>
             <div class="ads-admin" id="listaAnuncios"></div>
           </div>
