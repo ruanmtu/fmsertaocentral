@@ -1,0 +1,8 @@
+# Arquivos gerados pelo painel no servidor
+data/site.json
+data/auth.php
+data/tentativas.json
+data/backups/
+uploads/*
+!uploads/.gitkeep
+!uploads/.htaccess

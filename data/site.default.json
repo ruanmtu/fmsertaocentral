@@ -1,0 +1,277 @@
+{
+  "geral": {
+    "nome": "FM Sertão Central",
+    "frequencia": "104,9",
+    "streamUrl": "",
+    "whatsapp": "",
+    "heroTag": "No ar agora",
+    "heroTitulo": "A rádio que é a",
+    "heroDestaque": "cara do Sertão",
+    "heroTexto": "Música boa, informação de verdade e a companhia de sempre. Sintonize 104,9 FM ou ouça de qualquer lugar, aqui mesmo no site."
+  },
+  "destaques": [
+    {
+      "titulo": "24 horas no ar",
+      "texto": "Programação sem parar, do amanhecer à madrugada."
+    },
+    {
+      "titulo": "Jornalismo regional",
+      "texto": "As notícias que importam para a nossa gente, em primeira mão."
+    },
+    {
+      "titulo": "Sua música, seu pedido",
+      "texto": "Mande seu recado e peça aquela música que marca o seu dia."
+    },
+    {
+      "titulo": "Ouça onde estiver",
+      "texto": "No rádio, no celular ou no computador — sempre com você."
+    }
+  ],
+  "programacao": {
+    "semana": [
+      {
+        "inicio": "05:00",
+        "fim": "07:00",
+        "titulo": "Madrugada Sertaneja",
+        "apresentador": "Programação musical"
+      },
+      {
+        "inicio": "07:00",
+        "fim": "09:00",
+        "titulo": "Bom Dia Sertão",
+        "apresentador": "João Silva"
+      },
+      {
+        "inicio": "09:00",
+        "fim": "12:00",
+        "titulo": "Sertão em Foco",
+        "apresentador": "Maria Clara"
+      },
+      {
+        "inicio": "12:00",
+        "fim": "13:00",
+        "titulo": "Jornal 104,9",
+        "apresentador": "Equipe de jornalismo"
+      },
+      {
+        "inicio": "13:00",
+        "fim": "17:00",
+        "titulo": "Tarde Show",
+        "apresentador": "Pedro Alves"
+      },
+      {
+        "inicio": "17:00",
+        "fim": "19:00",
+        "titulo": "Forró da Hora",
+        "apresentador": "Programação musical"
+      },
+      {
+        "inicio": "19:00",
+        "fim": "22:00",
+        "titulo": "Noite Romântica",
+        "apresentador": "Ana Lúcia"
+      },
+      {
+        "inicio": "22:00",
+        "fim": "05:00",
+        "titulo": "Sertão Madrugada",
+        "apresentador": "Programação musical"
+      }
+    ],
+    "sabado": [
+      {
+        "inicio": "06:00",
+        "fim": "09:00",
+        "titulo": "Sábado no Campo",
+        "apresentador": "João Silva"
+      },
+      {
+        "inicio": "09:00",
+        "fim": "12:00",
+        "titulo": "Top 104,9",
+        "apresentador": "Maria Clara"
+      },
+      {
+        "inicio": "12:00",
+        "fim": "18:00",
+        "titulo": "Sabadão Forrozeiro",
+        "apresentador": "Pedro Alves"
+      },
+      {
+        "inicio": "18:00",
+        "fim": "23:00",
+        "titulo": "Balada Sertão",
+        "apresentador": "Programação musical"
+      },
+      {
+        "inicio": "23:00",
+        "fim": "06:00",
+        "titulo": "Sertão Madrugada",
+        "apresentador": "Programação musical"
+      }
+    ],
+    "domingo": [
+      {
+        "inicio": "06:00",
+        "fim": "09:00",
+        "titulo": "Domingo de Fé",
+        "apresentador": "Programação religiosa"
+      },
+      {
+        "inicio": "09:00",
+        "fim": "12:00",
+        "titulo": "Raízes do Sertão",
+        "apresentador": "João Silva"
+      },
+      {
+        "inicio": "12:00",
+        "fim": "18:00",
+        "titulo": "Domingão 104,9",
+        "apresentador": "Maria Clara"
+      },
+      {
+        "inicio": "18:00",
+        "fim": "22:00",
+        "titulo": "Flashback",
+        "apresentador": "Ana Lúcia"
+      },
+      {
+        "inicio": "22:00",
+        "fim": "06:00",
+        "titulo": "Sertão Madrugada",
+        "apresentador": "Programação musical"
+      }
+    ]
+  },
+  "locutores": [
+    {
+      "nome": "João Silva",
+      "programa": "Bom Dia Sertão",
+      "foto": ""
+    },
+    {
+      "nome": "Maria Clara",
+      "programa": "Sertão em Foco",
+      "foto": ""
+    },
+    {
+      "nome": "Pedro Alves",
+      "programa": "Tarde Show",
+      "foto": ""
+    },
+    {
+      "nome": "Ana Lúcia",
+      "programa": "Noite Romântica",
+      "foto": ""
+    }
+  ],
+  "apoiadores": [
+    {
+      "nome": "Supermercado Sertão",
+      "categoria": "Comércio",
+      "descricao": "Tudo para sua casa com o melhor preço da região.",
+      "link": "",
+      "logo": "",
+      "master": true,
+      "ativo": true
+    },
+    {
+      "nome": "Farmácia Central",
+      "categoria": "Saúde",
+      "descricao": "Cuidando da sua saúde todos os dias.",
+      "link": "",
+      "logo": "",
+      "master": true,
+      "ativo": true
+    },
+    {
+      "nome": "Auto Peças Sertanejo",
+      "categoria": "Serviços",
+      "descricao": "",
+      "link": "",
+      "logo": "",
+      "master": false,
+      "ativo": true
+    },
+    {
+      "nome": "Clínica Bem Viver",
+      "categoria": "Saúde",
+      "descricao": "",
+      "link": "",
+      "logo": "",
+      "master": false,
+      "ativo": true
+    },
+    {
+      "nome": "Construmais Materiais",
+      "categoria": "Comércio",
+      "descricao": "",
+      "link": "",
+      "logo": "",
+      "master": false,
+      "ativo": true
+    },
+    {
+      "nome": "Padaria Pão Quente",
+      "categoria": "Alimentação",
+      "descricao": "",
+      "link": "",
+      "logo": "",
+      "master": false,
+      "ativo": true
+    },
+    {
+      "nome": "Ótica Visão",
+      "categoria": "Saúde",
+      "descricao": "",
+      "link": "",
+      "logo": "",
+      "master": false,
+      "ativo": true
+    },
+    {
+      "nome": "Churrascaria do Vaqueiro",
+      "categoria": "Alimentação",
+      "descricao": "",
+      "link": "",
+      "logo": "",
+      "master": false,
+      "ativo": true
+    },
+    {
+      "nome": "Agropecuária Boa Safra",
+      "categoria": "Comércio",
+      "descricao": "",
+      "link": "",
+      "logo": "",
+      "master": false,
+      "ativo": true
+    },
+    {
+      "nome": "Escola Saber",
+      "categoria": "Educação",
+      "descricao": "",
+      "link": "",
+      "logo": "",
+      "master": false,
+      "ativo": true
+    }
+  ],
+  "apoiadoresTexto": {
+    "titulo": "Quem faz a 104,9 acontecer",
+    "texto": "Empresas e parceiros que acreditam no Sertão Central e apoiam a nossa programação. Valorize quem valoriza a nossa rádio!",
+    "ctaTitulo": "Sua empresa também pode apoiar a 104,9",
+    "ctaTexto": "Divulgue sua marca para todo o Sertão Central: chamadas na programação, patrocínio de programas e destaque aqui no site."
+  },
+  "contato": {
+    "telefone": "(00) 00000-0000",
+    "email": "contato@fmsertaocentral.com.br",
+    "endereco": "Rua Exemplo, 104 — Centro",
+    "textoAnuncio": "Quer anunciar na rádio que fala direto com o Sertão Central? Entre em contato com o nosso comercial."
+  },
+  "redes": {
+    "instagram": "",
+    "facebook": "",
+    "youtube": ""
+  }
+}

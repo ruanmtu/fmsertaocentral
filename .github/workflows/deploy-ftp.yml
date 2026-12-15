@@ -1,0 +1,49 @@
+# Publica o site na Hostinger por FTP sempre que houver push na branch principal.
+# Também pode ser executado manualmente: aba "Actions" > "Deploy FTP (Hostinger)" > "Run workflow".
+#
+# Segredos necessários (Settings > Secrets and variables > Actions > Secrets):
+#   FTP_SERVER    IP ou host do FTP (sem "ftp://")
+#   FTP_USERNAME  usuário do FTP
+#   FTP_PASSWORD  senha do FTP
+# Variáveis opcionais (aba "Variables"):
+#   FTP_SERVER_DIR  pasta no servidor (padrão: public_html/)
+#   FTP_PROTOCOL    ftps (padrão, conexão criptografada) ou ftp
+#
+# O deploy envia só os arquivos do repositório. O que o painel grava no servidor
+# (data/site.json, data/auth.php, data/backups/ e as imagens em uploads/) nunca é apagado.
+name: Deploy FTP (Hostinger)
+
+on:
+  push:
+    branches: [main, claude/amazing-curie-kxnv0c]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-ftp
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar o código
+        uses: actions/checkout@v4
+
+      - name: Enviar para a Hostinger via FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          port: 21
+          protocol: ${{ vars.FTP_PROTOCOL || 'ftps' }}
+          server-dir: ${{ vars.FTP_SERVER_DIR || 'public_html/' }}
+          exclude: |
+            **/.git*
+            **/.git*/**
+            .github/**
+            README.md
+            data/site.json
+            data/auth.php
+            data/tentativas.json
+            data/backups/**

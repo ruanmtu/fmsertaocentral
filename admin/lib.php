@@ -1,0 +1,283 @@
+<?php
+/**
+ * Funções comuns do painel administrativo.
+ */
+declare(strict_types=1);
+
+const DATA_DIR    = __DIR__ . '/../data';
+const SITE_FILE   = DATA_DIR . '/site.json';         // gravado pelo painel no servidor
+const DEFAULT_FILE = DATA_DIR . '/site.default.json'; // conteúdo inicial que vem do GitHub
+const AUTH_FILE   = DATA_DIR . '/auth.php';
+const TRIES_FILE  = DATA_DIR . '/tentativas.json';
+const BACKUP_DIR  = DATA_DIR . '/backups';
+const UPLOAD_DIR  = __DIR__ . '/../uploads';
+const UPLOAD_URL  = 'uploads/';
+const MAX_UPLOAD  = 3 * 1024 * 1024; // 3 MB
+const MAX_TRIES   = 5;               // tentativas de login
+const LOCK_TIME   = 15 * 60;         // bloqueio de 15 minutos
+
+function start_session(): void
+{
+    if (session_status() === PHP_SESSION_ACTIVE) return;
+    $https = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
+        || (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https');
+    session_name('fmsc_admin');
+    session_set_cookie_params([
+        'lifetime' => 0,
+        'path'     => '/',
+        'secure'   => $https,
+        'httponly' => true,
+        'samesite' => 'Strict',
+    ]);
+    session_start();
+    // expira após 8 horas de inatividade
+    if (isset($_SESSION['last']) && time() - $_SESSION['last'] > 8 * 3600) {
+        $_SESSION = [];
+        session_regenerate_id(true);
+    }
+    $_SESSION['last'] = time();
+}
+
+function csrf_token(): string
+{
+    if (empty($_SESSION['csrf'])) $_SESSION['csrf'] = bin2hex(random_bytes(32));
+    return $_SESSION['csrf'];
+}
+
+function check_csrf(): void
+{
+    $sent = $_SERVER['HTTP_X_CSRF_TOKEN'] ?? ($_POST['csrf'] ?? '');
+    if (!is_string($sent) || empty($_SESSION['csrf']) || !hash_equals($_SESSION['csrf'], $sent)) {
+        json_out(['erro' => 'Sessão expirada. Recarregue a página.'], 403);
+    }
+}
+
+function is_logged(): bool
+{
+    return !empty($_SESSION['user']);
+}
+
+function has_account(): bool
+{
+    return is_file(AUTH_FILE);
+}
+
+function read_auth(): array
+{
+    if (!has_account()) return [];
+    $a = include AUTH_FILE;
+    return is_array($a) ? $a : [];
+}
+
+function write_auth(string $user, string $password): void
+{
+    $data = ['user' => $user, 'hash' => password_hash($password, PASSWORD_DEFAULT)];
+    $php  = "<?php\n// Gerado pelo painel. Não edite.\nreturn " . var_export($data, true) . ";\n";
+    write_file_atomic(AUTH_FILE, $php);
+    if (function_exists('opcache_invalidate')) @opcache_invalidate(AUTH_FILE, true);
+}
+
+function write_file_atomic(string $file, string $content): void
+{
+    $tmp = $file . '.' . bin2hex(random_bytes(4)) . '.tmp';
+    if (file_put_contents($tmp, $content, LOCK_EX) === false || !rename($tmp, $file)) {
+        @unlink($tmp);
+        json_out(['erro' => 'Não foi possível gravar os dados. Verifique as permissões da pasta "data".'], 500);
+    }
+}
+
+function json_out(array $data, int $code = 200): never
+{
+    http_response_code($code);
+    header('Content-Type: application/json; charset=utf-8');
+    header('Cache-Control: no-store');
+    echo json_encode($data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+    exit;
+}
+
+/* ---------- Limite de tentativas de login (por IP) ---------- */
+
+function client_key(): string
+{
+    return hash('sha256', ($_SERVER['REMOTE_ADDR'] ?? '') . '|fmsc');
+}
+
+function read_tries(): array
+{
+    $t = is_file(TRIES_FILE) ? json_decode((string) file_get_contents(TRIES_FILE), true) : [];
+    $t = is_array($t) ? $t : [];
+    $now = time();
+    return array_filter($t, fn($v) => is_array($v) && ($now - ($v['t'] ?? 0)) < LOCK_TIME);
+}
+
+function is_locked(): bool
+{
+    $t = read_tries()[client_key()] ?? null;
+    return $t && $t['n'] >= MAX_TRIES;
+}
+
+function register_fail(): void
+{
+    $t = read_tries();
+    $k = client_key();
+    $t[$k] = ['n' => ($t[$k]['n'] ?? 0) + 1, 't' => time()];
+    @file_put_contents(TRIES_FILE, json_encode($t), LOCK_EX);
+}
+
+function clear_fails(): void
+{
+    $t = read_tries();
+    unset($t[client_key()]);
+    @file_put_contents(TRIES_FILE, json_encode($t), LOCK_EX);
+}
+
+/* ---------- Conteúdo do site ---------- */
+
+function read_site(): array
+{
+    foreach ([SITE_FILE, DEFAULT_FILE] as $f) {
+        $d = is_file($f) ? json_decode((string) file_get_contents($f), true) : null;
+        if (is_array($d)) return $d;
+    }
+    return [];
+}
+
+function str_field($v, int $max = 500): string
+{
+    if (!is_string($v) && !is_numeric($v)) return '';
+    $v = trim(preg_replace('/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/u', '', (string) $v) ?? '');
+    return mb_substr($v, 0, $max);
+}
+
+function url_field($v): string
+{
+    $v = str_field($v, 500);
+    if ($v === '') return '';
+    if (!preg_match('~^https?://~i', $v)) $v = 'https://' . $v;
+    return filter_var($v, FILTER_VALIDATE_URL) ? $v : '';
+}
+
+function upload_field($v): string
+{
+    $v = str_field($v, 200);
+    return preg_match('~^uploads/[a-f0-9]{16,40}\.(jpg|png|webp|gif)$~', $v) ? $v : '';
+}
+
+function time_field($v): string
+{
+    $v = str_field($v, 5);
+    return preg_match('/^([01]\d|2[0-3]):[0-5]\d$/', $v) ? $v : '00:00';
+}
+
+function list_field($v, callable $map, int $max = 200): array
+{
+    if (!is_array($v)) return [];
+    $out = [];
+    foreach (array_slice(array_values($v), 0, $max) as $item) {
+        if (is_array($item)) $out[] = $map($item);
+    }
+    return $out;
+}
+
+/** Valida e limpa tudo que vem do painel antes de gravar. */
+function sanitize_site(array $in): array
+{
+    $g = $in['geral'] ?? [];
+    $site = [
+        'geral' => [
+            'nome'         => str_field($g['nome'] ?? '', 80) ?: 'FM Sertão Central',
+            'frequencia'   => str_field($g['frequencia'] ?? '', 10),
+            'streamUrl'    => url_field($g['streamUrl'] ?? ''),
+            'whatsapp'     => preg_replace('/\D/', '', (string) ($g['whatsapp'] ?? '')) ?: '',
+            'heroTag'      => str_field($g['heroTag'] ?? '', 40),
+            'heroTitulo'   => str_field($g['heroTitulo'] ?? '', 80),
+            'heroDestaque' => str_field($g['heroDestaque'] ?? '', 80),
+            'heroTexto'    => str_field($g['heroTexto'] ?? '', 400),
+        ],
+        'destaques' => list_field($in['destaques'] ?? [], fn($d) => [
+            'titulo' => str_field($d['titulo'] ?? '', 60),
+            'texto'  => str_field($d['texto'] ?? '', 200),
+        ], 4),
+        'programacao' => [],
+        'locutores' => list_field($in['locutores'] ?? [], fn($l) => [
+            'nome'     => str_field($l['nome'] ?? '', 80),
+            'programa' => str_field($l['programa'] ?? '', 80),
+            'foto'     => upload_field($l['foto'] ?? ''),
+        ], 40),
+        'apoiadores' => list_field($in['apoiadores'] ?? [], fn($a) => [
+            'nome'      => str_field($a['nome'] ?? '', 80),
+            'categoria' => str_field($a['categoria'] ?? '', 40),
+            'descricao' => str_field($a['descricao'] ?? '', 200),
+            'link'      => url_field($a['link'] ?? ''),
+            'logo'      => upload_field($a['logo'] ?? ''),
+            'master'    => !empty($a['master']),
+            'ativo'     => !empty($a['ativo']),
+        ], 300),
+        'apoiadoresTexto' => [
+            'titulo'    => str_field($in['apoiadoresTexto']['titulo'] ?? '', 100),
+            'texto'     => str_field($in['apoiadoresTexto']['texto'] ?? '', 400),
+            'ctaTitulo' => str_field($in['apoiadoresTexto']['ctaTitulo'] ?? '', 100),
+            'ctaTexto'  => str_field($in['apoiadoresTexto']['ctaTexto'] ?? '', 400),
+        ],
+        'contato' => [
+            'telefone'     => str_field($in['contato']['telefone'] ?? '', 40),
+            'email'        => filter_var(str_field($in['contato']['email'] ?? '', 120), FILTER_VALIDATE_EMAIL) ?: '',
+            'endereco'     => str_field($in['contato']['endereco'] ?? '', 200),
+            'textoAnuncio' => str_field($in['contato']['textoAnuncio'] ?? '', 400),
+        ],
+        'redes' => [
+            'instagram' => url_field($in['redes']['instagram'] ?? ''),
+            'facebook'  => url_field($in['redes']['facebook'] ?? ''),
+            'youtube'   => url_field($in['redes']['youtube'] ?? ''),
+        ],
+    ];
+    foreach (['semana', 'sabado', 'domingo'] as $dia) {
+        $site['programacao'][$dia] = list_field($in['programacao'][$dia] ?? [], fn($p) => [
+            'inicio'       => time_field($p['inicio'] ?? ''),
+            'fim'          => time_field($p['fim'] ?? ''),
+            'titulo'       => str_field($p['titulo'] ?? '', 80),
+            'apresentador' => str_field($p['apresentador'] ?? '', 80),
+        ], 48);
+    }
+    $site['locutores']  = array_values(array_filter($site['locutores'], fn($l) => $l['nome'] !== ''));
+    $site['apoiadores'] = array_values(array_filter($site['apoiadores'], fn($a) => $a['nome'] !== ''));
+    return $site;
+}
+
+function save_site(array $site): void
+{
+    // guarda as últimas 20 versões, para desfazer erros
+    if (!is_dir(BACKUP_DIR)) @mkdir(BACKUP_DIR, 0755, true);
+    if (is_file(SITE_FILE) && is_dir(BACKUP_DIR)) {
+        @copy(SITE_FILE, BACKUP_DIR . '/site-' . date('Ymd-His') . '.json');
+        $old = glob(BACKUP_DIR . '/site-*.json') ?: [];
+        sort($old);
+        foreach (array_slice($old, 0, max(0, count($old) - 20)) as $f) @unlink($f);
+    }
+    write_file_atomic(SITE_FILE, json_encode($site, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
+}
+
+/* ---------- Upload de imagens ---------- */
+
+function handle_upload(array $file): string
+{
+    if (($file['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_OK) {
+        $msg = in_array($file['error'] ?? 0, [UPLOAD_ERR_INI_SIZE, UPLOAD_ERR_FORM_SIZE], true)
+            ? 'Imagem muito grande (máximo 3 MB).' : 'Falha no envio da imagem.';
+        json_out(['erro' => $msg], 400);
+    }
+    if ($file['size'] > MAX_UPLOAD) json_out(['erro' => 'Imagem muito grande (máximo 3 MB).'], 400);
+
+    $types = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/webp' => 'webp', 'image/gif' => 'gif'];
+    $mime  = (new finfo(FILEINFO_MIME_TYPE))->file($file['tmp_name']);
+    if (!isset($types[$mime]) || @getimagesize($file['tmp_name']) === false) {
+        json_out(['erro' => 'Formato não aceito. Envie JPG, PNG, WEBP ou GIF.'], 400);
+    }
+    if (!is_dir(UPLOAD_DIR)) @mkdir(UPLOAD_DIR, 0755, true);
+    $name = bin2hex(random_bytes(12)) . '.' . $types[$mime];
+    if (!move_uploaded_file($file['tmp_name'], UPLOAD_DIR . '/' . $name)) {
+        json_out(['erro' => 'Não foi possível salvar a imagem. Verifique as permissões da pasta "uploads".'], 500);
+    }
+    @chmod(UPLOAD_DIR . '/' . $name, 0644);
+    return UPLOAD_URL . $name;
+}

@@ -51,9 +51,9 @@
       </div>
       <div class="container hero__inner">
         <div class="hero__content">
-          <span class="tag"><span class="dot"></span> No ar agora</span>
-          <h1>A rádio que é a <span class="hl">cara do Sertão</span>.</h1>
-          <p class="hero__lead">Música boa, informação de verdade e a companhia de sempre. Sintonize <strong>104,9 FM</strong> ou ouça de qualquer lugar, aqui mesmo no site.</p>
+          <span class="tag"><span class="dot"></span> <span data-c="heroTag">No ar agora</span></span>
+          <h1><span data-c="heroTitulo">A rádio que é a</span> <span class="hl" data-c="heroDestaque">cara do Sertão</span>.</h1>
+          <p class="hero__lead" data-c="heroTexto">Música boa, informação de verdade e a companhia de sempre. Sintonize <strong>104,9 FM</strong> ou ouça de qualquer lugar, aqui mesmo no site.</p>
 
           <div class="player" id="player">
             <button class="player__btn" data-play aria-label="Tocar rádio ao vivo">
@@ -139,7 +139,7 @@
           <span class="eyebrow">Nossa equipe</span>
           <h2>Vozes que fazem companhia</h2>
         </header>
-        <div class="hosts">
+        <div class="hosts" id="hosts">
           <article class="host">
             <div class="host__avatar" style="--c1:#0b5d2e;--c2:#16a34a">JS</div>
             <h3>João Silva</h3>
@@ -206,8 +206,8 @@
       <div class="container">
         <header class="section__head">
           <span class="eyebrow">Apoiadores</span>
-          <h2>Quem faz a 104,9 acontecer</h2>
-          <p>Empresas e parceiros que acreditam no Sertão Central e apoiam a nossa programação. Valorize quem valoriza a nossa rádio!</p>
+          <h2 data-c="apTitulo">Quem faz a 104,9 acontecer</h2>
+          <p data-c="apTexto">Empresas e parceiros que acreditam no Sertão Central e apoiam a nossa programação. Valorize quem valoriza a nossa rádio!</p>
         </header>
 
         <div class="sponsor-filters" id="sponsorFilters" role="tablist" aria-label="Filtrar apoiadores por categoria"></div>
@@ -215,8 +215,8 @@
 
         <div class="sponsor-cta">
           <div>
-            <h3>Sua empresa também pode apoiar a 104,9</h3>
-            <p>Divulgue sua marca para todo o Sertão Central: chamadas na programação, patrocínio de programas e destaque aqui no site.</p>
+            <h3 data-c="apCtaTitulo">Sua empresa também pode apoiar a 104,9</h3>
+            <p data-c="apCtaTexto">Divulgue sua marca para todo o Sertão Central: chamadas na programação, patrocínio de programas e destaque aqui no site.</p>
           </div>
           <a href="#" class="btn btn--primary" id="sponsorCta" target="_blank" rel="noopener">Quero ser apoiador</a>
         </div>
@@ -229,17 +229,17 @@
         <div>
           <span class="eyebrow eyebrow--light">Fale com a gente</span>
           <h2>Contato e anúncios</h2>
-          <p>Quer anunciar na rádio que fala direto com o Sertão Central? Entre em contato com o nosso comercial.</p>
+          <p data-c="textoAnuncio">Quer anunciar na rádio que fala direto com o Sertão Central? Entre em contato com o nosso comercial.</p>
         </div>
         <div class="contact__cards">
-          <a class="contact__card" href="https://wa.me/5500000000000" target="_blank" rel="noopener" data-whatsapp>
-            <span>WhatsApp do estúdio</span><strong>(00) 00000-0000</strong>
+          <a class="contact__card" href="#" target="_blank" rel="noopener" id="ctWhats">
+            <span>WhatsApp do estúdio</span><strong data-c="telefone">(00) 00000-0000</strong>
           </a>
-          <a class="contact__card" href="mailto:contato@fmsertaocentral.com.br">
-            <span>E-mail</span><strong>contato@fmsertaocentral.com.br</strong>
+          <a class="contact__card" href="mailto:contato@fmsertaocentral.com.br" id="ctEmail">
+            <span>E-mail</span><strong data-c="email">contato@fmsertaocentral.com.br</strong>
           </a>
-          <div class="contact__card">
-            <span>Endereço</span><strong>Rua Exemplo, 104 — Centro</strong>
+          <div class="contact__card" id="ctEndereco">
+            <span>Endereço</span><strong data-c="endereco">Rua Exemplo, 104 — Centro</strong>
           </div>
         </div>
       </div>
@@ -253,9 +253,9 @@
         <span class="brand__text"><strong>Sertão Central</strong><small>FM 104,9</small></span>
       </div>
       <div class="social" aria-label="Redes sociais">
-        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM12 2.2c2.7 0 3 0 4 .1 1 0 1.6.2 2 .4.5.2.8.4 1.2.8.4.4.6.7.8 1.2.2.4.3 1 .4 2 0 1 .1 1.3.1 4s0 3-.1 4c0 1-.2 1.6-.4 2-.2.5-.4.8-.8 1.2-.4.4-.7.6-1.2.8-.4.2-1 .3-2 .4-1 0-1.3.1-4 .1s-3 0-4-.1c-1 0-1.6-.2-2-.4a3.3 3.3 0 0 1-1.2-.8 3.3 3.3 0 0 1-.8-1.2c-.2-.4-.3-1-.4-2 0-1-.1-1.3-.1-4s0-3 .1-4c0-1 .2-1.6.4-2 .2-.5.4-.8.8-1.2.4-.4.7-.6 1.2-.8.4-.2 1-.3 2-.4 1 0 1.3-.1 4-.1z"/></svg></a>
-        <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 8V6c0-.8.2-1.3 1.4-1.3H17V1.2C16.7 1.1 15.6 1 14.4 1 11.8 1 10 2.6 10 5.5V8H7v3.5h3V23h4V11.5h3.1l.5-3.5H14z"/></svg></a>
-        <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15V9l5.8 3-5.8 3z"/></svg></a>
+        <a href="#" aria-label="Instagram" data-rede="instagram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM12 2.2c2.7 0 3 0 4 .1 1 0 1.6.2 2 .4.5.2.8.4 1.2.8.4.4.6.7.8 1.2.2.4.3 1 .4 2 0 1 .1 1.3.1 4s0 3-.1 4c0 1-.2 1.6-.4 2-.2.5-.4.8-.8 1.2-.4.4-.7.6-1.2.8-.4.2-1 .3-2 .4-1 0-1.3.1-4 .1s-3 0-4-.1c-1 0-1.6-.2-2-.4a3.3 3.3 0 0 1-1.2-.8 3.3 3.3 0 0 1-.8-1.2c-.2-.4-.3-1-.4-2 0-1-.1-1.3-.1-4s0-3 .1-4c0-1 .2-1.6.4-2 .2-.5.4-.8.8-1.2.4-.4.7-.6 1.2-.8.4-.2 1-.3 2-.4 1 0 1.3-.1 4-.1z"/></svg></a>
+        <a href="#" aria-label="Facebook" data-rede="facebook" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M14 8V6c0-.8.2-1.3 1.4-1.3H17V1.2C16.7 1.1 15.6 1 14.4 1 11.8 1 10 2.6 10 5.5V8H7v3.5h3V23h4V11.5h3.1l.5-3.5H14z"/></svg></a>
+        <a href="#" aria-label="YouTube" data-rede="youtube" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15V9l5.8 3-5.8 3z"/></svg></a>
       </div>
       <p class="footer__copy">© <span id="year"></span> FM Sertão Central 104,9. Todos os direitos reservados.</p>
     </div>
@@ -272,7 +272,6 @@
     </button>
   </div>
 
-  <script src="js/config.js"></script>
-  <script src="js/main.js"></script>
+    <script src="js/main.js"></script>
 </body>
 </html>

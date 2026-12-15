@@ -40,6 +40,7 @@ a { color: inherit; text-decoration: none; }
 h1, h2, h3 { font-family: var(--font-head); line-height: 1.1; margin: 0 0 .5em; }
 p { margin: 0 0 1em; }
 svg { fill: currentColor; }
+[hidden] { display: none !important; }
 
 .container { width: min(1180px, 100% - 2.5rem); margin-inline: auto; }
 
@@ -278,8 +279,9 @@ h2 { font-size: clamp(1.8rem, 3.6vw, 2.7rem); font-weight: 900; letter-spacing: 
   width: 110px; height: 110px; margin: 0 auto 1rem; border-radius: 50%;
   background: linear-gradient(135deg, var(--c1), var(--c2)); color: #fff;
   display: grid; place-items: center; font: 900 2rem var(--font-head);
-  box-shadow: 0 0 0 6px #fff, 0 0 0 8px var(--yellow-500);
+  box-shadow: 0 0 0 6px #fff, 0 0 0 8px var(--yellow-500); overflow: hidden;
 }
+.host__avatar img { width: 100%; height: 100%; object-fit: cover; }
 .host h3 { font-size: 1.1rem; margin-bottom: .2rem; }
 .host p { color: var(--green-600); font-weight: 600; margin: 0; font-size: .92rem; }
 
