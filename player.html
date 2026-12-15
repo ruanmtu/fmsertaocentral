@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ao vivo · FM Sertão Central 104,9</title>
+  <meta name="description" content="Player ao vivo da FM Sertão Central 104,9. Deixe esta janela aberta e continue ouvindo enquanto navega.">
+  <meta name="theme-color" content="#06100a">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=dev">
+  <link rel="stylesheet" href="css/player.css?v=dev">
+</head>
+<body class="pw" data-player="stopped">
+  <main class="pw__box">
+    <header class="pw__top">
+      <img src="assets/img/logo-contorno.webp" alt="FM Sertão Central 104,9" class="pw__logo" width="160" height="56">
+      <span class="pw__live"><span class="live-dot"></span>Ao vivo</span>
+    </header>
+
+    <div class="pw__art" aria-hidden="true">
+      <span class="pw__ring"></span><span class="pw__ring pw__ring--2"></span>
+      <img src="assets/img/icon-512.png" alt="" width="160" height="160">
+    </div>
+
+    <div class="pw__now">
+      <span class="pw__label">No ar agora</span>
+      <strong id="pwShow">Programação ao vivo</strong>
+      <span id="pwHost">FM Sertão Central</span>
+    </div>
+
+    <div class="wave pw__wave" id="pwWave" aria-hidden="true"></div>
+
+    <div class="pw__controls">
+      <button class="play pw__play" id="pwPlay" aria-label="Tocar ou pausar a rádio">
+        <svg class="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>
+        <svg class="i-pause" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+        <span class="spinner"></span>
+      </button>
+    </div>
+    <p class="pw__status" id="pwStatus" role="status" aria-live="polite">Toque para ouvir</p>
+
+    <label class="volume pw__vol">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg>
+      <input type="range" id="pwVolume" min="0" max="1" step="0.01" value="0.8" aria-label="Volume">
+    </label>
+
+    <p class="pw__next" id="pwNext" hidden>A seguir: <strong id="pwNextShow"></strong> <time id="pwNextTime"></time></p>
+
+    <footer class="pw__foot">
+      <p><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-6h2zm0-8h-2V7h2z"/></svg>Deixe esta janela aberta: a rádio continua tocando mesmo se você fechar o site.</p>
+      <a href="./" target="_blank" rel="noopener">Abrir o site da rádio ↗</a>
+    </footer>
+  </main>
+
+  <script src="js/player.js?v=dev"></script>
+</body>
+</html>

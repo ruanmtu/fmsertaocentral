@@ -1,0 +1,51 @@
+/* =========================================================
+   Player em janela separada (player.html)
+   ========================================================= */
+.pw {
+  min-height: 100vh; min-height: 100dvh; display: grid; place-items: center; padding: 1.2rem;
+  background:
+    radial-gradient(80% 60% at 50% 0%, rgba(34, 163, 90, .32), transparent 70%),
+    radial-gradient(60% 50% at 50% 100%, rgba(246, 195, 59, .12), transparent 70%),
+    var(--bg);
+}
+.pw__box { width: 100%; max-width: 380px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: .8rem; }
+.pw__top { width: 100%; display: flex; align-items: center; justify-content: space-between; }
+.pw__logo { height: 52px; width: auto; filter: drop-shadow(0 8px 16px rgba(0, 0, 0, .45)); }
+.pw__live {
+  display: inline-flex; align-items: center; gap: .5rem; padding: .4rem .8rem; border-radius: 999px;
+  border: 1px solid var(--line-2); background: rgba(255, 255, 255, .04);
+  font: 700 .72rem var(--font-head); text-transform: uppercase; letter-spacing: .12em;
+}
+
+.pw__art { position: relative; width: 176px; height: 176px; display: grid; place-items: center; margin: .4rem 0 0; }
+.pw__art img {
+  position: relative; z-index: 1; width: 140px; height: 140px; padding: 13px; border-radius: 50%;
+  background: #fff; box-shadow: 0 24px 50px -18px rgba(0, 0, 0, .8), 0 0 0 6px rgba(246, 195, 59, .25);
+}
+.pw__ring { position: absolute; inset: 14px; border-radius: 50%; border: 2px solid rgba(246, 195, 59, .45); opacity: 0; }
+[data-player="playing"] .pw__ring { animation: pw-ring 2.4s ease-out infinite; }
+[data-player="playing"] .pw__ring--2 { animation-delay: 1.2s; }
+@keyframes pw-ring { 0% { transform: scale(.8); opacity: .9; } 100% { transform: scale(1.25); opacity: 0; } }
+
+.pw__now { display: flex; flex-direction: column; gap: .15rem; }
+.pw__label { font: 700 .7rem var(--font-head); text-transform: uppercase; letter-spacing: .16em; color: var(--gold); }
+.pw__now strong { font: 800 1.45rem/1.2 var(--font-head); letter-spacing: -.02em; }
+.pw__now span:last-child { color: var(--muted); }
+
+.pw__wave { width: 100%; height: 46px; margin: .2rem 0; }
+.pw__play { width: 78px; height: 78px; }
+.pw__play svg { width: 32px; height: 32px; }
+.pw__play .spinner { width: 30px; height: 30px; }
+.pw__status { margin: 0; color: var(--muted); font-size: .92rem; min-height: 1.4em; }
+[data-player="playing"] .pw__status { color: #7ee2a4; }
+.pw .pw__vol { display: flex; width: 100%; max-width: 240px; justify-content: center; }
+.pw__vol input { flex: 1; width: auto; }
+.pw__next { margin: 0; font-size: .85rem; color: var(--muted); }
+.pw__next strong { color: var(--text); font-weight: 600; }
+.pw__next time { color: var(--gold); font-weight: 700; margin-left: .2rem; }
+
+.pw__foot { margin-top: .3rem; padding-top: .9rem; border-top: 1px solid var(--line); width: 100%; display: flex; flex-direction: column; gap: .6rem; align-items: center; }
+.pw__foot p { margin: 0; display: flex; gap: .5rem; align-items: flex-start; text-align: left; font-size: .82rem; color: var(--muted); line-height: 1.5; }
+.pw__foot p svg { width: 16px; height: 16px; flex: none; margin-top: .15rem; fill: var(--gold); }
+.pw__foot a { font: 600 .85rem var(--font-head); color: var(--gold); }
+.pw__foot a:hover { text-decoration: underline; }

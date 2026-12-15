@@ -84,6 +84,7 @@
     var url = site.geral.streamUrl;
     if (!url) { setState("stopped", "Transmissão on-line em breve"); return; }
     setState("loading", "Conectando…");
+    if (canal) canal.postMessage({ t: "tocando", de: "site" });
     // recarrega o stream para tocar sempre "ao vivo", sem atraso
     audio.src = url + (url.indexOf("?") === -1 ? "?" : "&") + "t=" + Date.now();
     audio.volume = parseFloat(volume.value);
@@ -104,7 +105,33 @@
       if (state === "stopped") play(); else stop();
     });
   });
-  volume.addEventListener("input", function () { audio.volume = parseFloat(volume.value); });
+  volume.addEventListener("input", function () {
+    audio.volume = parseFloat(volume.value);
+    try { localStorage.setItem("fm-volume", volume.value); } catch (e) {}
+  });
+  try { var volSalvo = localStorage.getItem("fm-volume"); if (volSalvo !== null) volume.value = volSalvo; } catch (e) {}
+
+  /* ---------- Player em janela separada ----------
+     Uma janelinha só com a rádio: continua tocando mesmo se o ouvinte fechar o site.
+     O canal avisa um ao outro para nunca tocarem os dois ao mesmo tempo. */
+  var canal = "BroadcastChannel" in window ? new BroadcastChannel("fm-sertao-player") : null;
+  if (canal) {
+    canal.onmessage = function (e) {
+      var m = e.data || {};
+      if (m.t === "tocando" && m.de === "janela" && state !== "stopped") {
+        stop();
+        setState("stopped", "Tocando na janela do player");
+      }
+    };
+  }
+  function abrirJanela() {
+    fecharMenu();
+    if (state !== "stopped") stop();
+    var w = window.open("player.html?play=1", "fmSertaoPlayer", "popup,width=400,height=760");
+    if (w) { try { w.focus(); } catch (e) {} setState("stopped", "Tocando na janela do player"); }
+    else location.href = "player.html?play=1";      // bloqueador de pop-up: abre o player nesta aba
+  }
+  $$("[data-popout]").forEach(function (b) { b.addEventListener("click", abrirJanela); });
 
   /* ---------- Textos simples ---------- */
   function texto(chave, valor) {
