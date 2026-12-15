@@ -25,6 +25,7 @@ $v    = '?v=' . (@filemtime(__DIR__ . '/admin.js') ?: 1);
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/locutor.css<?= $v ?>">
+  <link rel="stylesheet" href="../css/apoiador.css<?= $v ?>">
   <link rel="stylesheet" href="admin.css<?= $v ?>">
 </head>
 <body data-modo="<?= $modo ?>">
@@ -307,15 +308,17 @@ $v    = '?v=' . (@filemtime(__DIR__ . '/admin.js') ?: 1);
         <button value="cancel" class="modal__close" aria-label="Fechar" formnovalidate>×</button>
       </header>
       <div class="modal__body">
-        <div class="upload" id="uploadLogo">
-          <div class="upload__preview" id="logoPreview"><span>Sem logo</span></div>
-          <div>
-            <label class="btn btn--soft">Enviar logo
+        <div class="ap-edit" id="uploadLogo">
+          <div class="ap-edit__stage"><div class="ap-edit__card" id="logoPreview"></div></div>
+          <div class="person__tools">
+            <label class="btn btn--soft btn--sm"><svg viewBox="0 0 24 24"><path d="M5 20h14v-2H5zm7-16-5 5h3v6h4V9h3z"/></svg><span id="logoBtnTxt">Enviar logo</span>
               <input type="file" accept="image/png,image/jpeg,image/webp,image/gif" id="logoFile" hidden>
             </label>
+            <button type="button" class="icon-btn" id="logoCentro" title="Voltar ao enquadramento padrão" aria-label="Voltar ao enquadramento padrão"><svg viewBox="0 0 24 24"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM3 11h3v2H3zm15 0h3v2h-3zM11 3h2v3h-2zm0 15h2v3h-2z"/></svg></button>
             <button type="button" class="btn btn--link" id="logoRemover">Remover</button>
-            <small>PNG, JPG ou WEBP até 3 MB. De preferência com fundo transparente ou branco.</small>
           </div>
+          <div class="person__zoom" id="logoZoomBox"><span>Tamanho</span><input type="range" min="30" max="300" step="1" id="logoZoom" aria-label="Tamanho da logo"><b id="logoZoomV"></b></div>
+          <p class="person__dica" id="logoDica">Arraste a logo dentro da caixa para posicionar. A rodinha do mouse também aumenta e diminui. PNG, JPG ou WEBP, de preferência com fundo transparente ou branco.</p>
         </div>
         <label>Nome da empresa * <input name="nome" required maxlength="80"></label>
         <div class="grid-2">

@@ -299,6 +299,27 @@
       '<div class="host__info"><h3>' + esc(l.nome || "Nome do locutor") + "</h3>" + (l.programa ? "<p>" + esc(l.programa) + "</p>" : "") + "</div></article>";
   }
   var palette = [["#0b5d2e", "#1f9d55"], ["#8a5a00", "#f0a31a"], ["#064e3b", "#0f9f6e"], ["#14532d", "#4d7c0f"]];
+  var arrow = '<svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  /* Card do apoiador: mesmo HTML e CSS (css/apoiador.css) do site */
+  function htmlApoiador(s, i, opt) {
+    var c = palette[i % palette.length];
+    var link = opt.link || "";
+    var tag = link ? "a" : "div";
+    var attrs = link ? ' href="' + esc(link) + '" target="_blank" rel="noopener"' : "";
+    var logo = opt.logo
+      ? '<img src="' + esc(opt.logo) + '" alt="' + esc(s.nome) + '" loading="lazy" draggable="false" style="--z:' + num(s.z, 1) + ";--x:" + num(s.x, 0) + ";--y:" + num(s.y, 0) + '">'
+      : '<span class="sponsor__initials" style="--c1:' + c[0] + ";--c2:" + c[1] + '">' + esc(iniciais(s.nome)) + "</span>";
+    return "<" + tag + ' class="sponsor' + (s.master ? " sponsor--master" : "") + '"' + attrs + ">" +
+      '<div class="sponsor__logo">' + logo + "</div>" +
+      '<div class="sponsor__body">' +
+      (s.master ? '<span class="sponsor__badge">★ Apoiador master</span>' : "") +
+      "<h3>" + esc(s.nome || "Nome da empresa") + "</h3>" +
+      (s.categoria ? '<span class="sponsor__cat">' + esc(s.categoria) + "</span>" : "") +
+      (s.descricao && s.master ? "<p>" + esc(s.descricao) + "</p>" : "") + "</div>" +
+      (link ? '<span class="sponsor__arrow">' + arrow + "</span>" : "") +
+      "</" + tag + ">";
+  }
+
   var icoFoto = '<svg viewBox="0 0 24 24"><path d="M9 3 7.2 5H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3.2L15 3zm3 5a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg>';
   var icoCentro = '<svg viewBox="0 0 24 24"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM3 11h3v2H3zm15 0h3v2h-3zM11 3h2v3h-2zm0 15h2v3h-2z"/></svg>';
 
@@ -460,11 +481,61 @@
   var fAp = $("#formApoiador");
   var editando = -1;
   var logoAtual = "";
+  var enq = { z: 1, x: 0, y: 0 };
 
-  function previewLogo() {
-    $("#logoPreview").innerHTML = logoAtual ? '<img src="../' + esc(logoAtual) + '" alt="">' : "<span>Sem logo</span>";
-    $("#logoRemover").hidden = !logoAtual;
+  // prévia do card como no site, com a logo enquadrável
+  function dadosForm() {
+    return {
+      nome: fAp.nome.value.trim(), categoria: fAp.categoria.value.trim(), link: fAp.link.value.trim(),
+      descricao: fAp.descricao.value.trim(), logo: logoAtual, master: fAp.master.checked, ativo: fAp.ativo.checked,
+      z: enq.z, x: enq.x, y: enq.y
+    };
   }
+  function previewLogo() {
+    var d = dadosForm();
+    var box = $("#logoPreview");
+    box.className = "ap-edit__card" + (d.master ? " is-master" : "") + (logoAtual ? " tem-logo" : "");
+    box.innerHTML = htmlApoiador(d, Math.max(0, editando), { logo: logoAtual ? "../" + logoAtual : "", link: "" });
+    $("#logoRemover").hidden = !logoAtual;
+    $("#logoCentro").hidden = !logoAtual;
+    $("#logoZoomBox").hidden = !logoAtual;
+    $("#logoBtnTxt").textContent = logoAtual ? "Trocar logo" : "Enviar logo";
+    $("#logoZoom").value = Math.round(enq.z * 100);
+    $("#logoZoomV").textContent = Math.round(enq.z * 100) + "%";
+  }
+  function aplicarEnq() {
+    var img = $("#logoPreview .sponsor__logo img");
+    if (img) { img.style.setProperty("--z", enq.z); img.style.setProperty("--x", enq.x); img.style.setProperty("--y", enq.y); }
+    $("#logoZoom").value = Math.round(enq.z * 100);
+    $("#logoZoomV").textContent = Math.round(enq.z * 100) + "%";
+  }
+  (function () {
+    var box = $("#logoPreview"), ini = null;
+    box.addEventListener("pointerdown", function (e) {
+      var area = e.target.closest(".sponsor__logo");
+      if (!area || !logoAtual || e.button) return;
+      ini = { px: e.clientX, py: e.clientY, x: enq.x, y: enq.y, w: area.offsetWidth, h: area.offsetHeight };
+      box.setPointerCapture(e.pointerId); box.classList.add("is-arrastando"); e.preventDefault();
+    });
+    box.addEventListener("pointermove", function (e) {
+      if (!ini) return;
+      enq.x = +limitar(ini.x + (e.clientX - ini.px) / ini.w * 100, -100, 100).toFixed(2);
+      enq.y = +limitar(ini.y + (e.clientY - ini.py) / ini.h * 100, -100, 100).toFixed(2);
+      aplicarEnq();
+    });
+    function soltar() { ini = null; box.classList.remove("is-arrastando"); }
+    box.addEventListener("pointerup", soltar); box.addEventListener("pointercancel", soltar);
+    box.addEventListener("wheel", function (e) {
+      if (!logoAtual || !e.target.closest(".sponsor__logo")) return;
+      e.preventDefault();
+      enq.z = +limitar(enq.z * (e.deltaY < 0 ? 1.05 : 1 / 1.05), 0.3, 3).toFixed(3); aplicarEnq();
+    }, { passive: false });
+    $("#logoZoom").addEventListener("input", function () { enq.z = this.value / 100; aplicarEnq(); });
+    $("#logoCentro").addEventListener("click", function () { enq = { z: 1, x: 0, y: 0 }; aplicarEnq(); });
+    ["nome", "categoria", "descricao"].forEach(function (k) { fAp[k].addEventListener("input", previewLogo); });
+    fAp.master.addEventListener("change", previewLogo);
+  })();
+
   function abrirApoiador(i) {
     editando = i;
     var a = i >= 0 ? site.apoiadores[i] : { nome: "", categoria: "", descricao: "", link: "", logo: "", master: false, ativo: true };
@@ -472,6 +543,7 @@
     fAp.nome.value = a.nome; fAp.categoria.value = a.categoria; fAp.link.value = a.link;
     fAp.descricao.value = a.descricao; fAp.ativo.checked = !!a.ativo; fAp.master.checked = !!a.master;
     logoAtual = a.logo || "";
+    enq = { z: num(a.z, 1), x: num(a.x, 0), y: num(a.y, 0) };
     previewLogo();
     $("#btnExcluirApoiador").hidden = i < 0;
     $("#btnOkApoiador").textContent = i >= 0 ? "Confirmar" : "Adicionar";
@@ -483,19 +555,16 @@
   $("#logoFile").addEventListener("change", function (e) {
     var up = $("#uploadLogo");
     up.classList.add("is-loading");
-    enviarImagem(e.target.files[0]).then(function (c) { logoAtual = c; previewLogo(); })
+    enviarImagem(e.target.files[0]).then(function (c) { logoAtual = c; enq = { z: 1, x: 0, y: 0 }; previewLogo(); })
       .catch(function (err) { toast(err.message, true); })
       .then(function () { up.classList.remove("is-loading"); e.target.value = ""; });
   });
-  $("#logoRemover").addEventListener("click", function () { logoAtual = ""; previewLogo(); });
+  $("#logoRemover").addEventListener("click", function () { logoAtual = ""; enq = { z: 1, x: 0, y: 0 }; previewLogo(); });
 
   fAp.addEventListener("submit", function (e) {
     if (e.submitter && e.submitter.value === "cancel") return;
     if (!fAp.nome.value.trim()) { e.preventDefault(); fAp.nome.focus(); return; }
-    var a = {
-      nome: fAp.nome.value.trim(), categoria: fAp.categoria.value.trim(), link: fAp.link.value.trim(),
-      descricao: fAp.descricao.value.trim(), logo: logoAtual, master: fAp.master.checked, ativo: fAp.ativo.checked
-    };
+    var a = dadosForm();
     if (editando >= 0) site.apoiadores[editando] = a; else site.apoiadores.unshift(a);
     marcar(); renderApoiadores();
     toast(editando >= 0 ? "Apoiador atualizado. Lembre de salvar." : "Apoiador adicionado. Lembre de salvar.");

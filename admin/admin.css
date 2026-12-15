@@ -366,6 +366,17 @@ label small { font: 400 .8rem var(--font-body); color: var(--muted); }
 .modal__body { padding: 1.4rem 1.6rem .4rem; overflow-y: auto; }
 .modal__foot { display: flex; align-items: center; gap: .6rem; padding: 1rem 1.6rem; border-top: 1px solid var(--line); background: rgba(0, 0, 0, .2); border-radius: 0 0 26px 26px; }
 .spacer { flex: 1; }
+/* editor da logo do apoiador: prévia igual ao card do site */
+.ap-edit { margin-bottom: 1.2rem; }
+.ap-edit__stage { display: grid; place-items: center; padding: 1.2rem; margin-bottom: .9rem; border-radius: 18px; background: #f5f7f5; }
+.ap-edit__card { width: 270px; max-width: 100%; touch-action: none; }
+.ap-edit__card.is-master { width: 100%; }
+.ap-edit__card .sponsor { pointer-events: none; }
+.ap-edit__card.tem-logo .sponsor { pointer-events: auto; }
+.ap-edit__card.tem-logo .sponsor__logo { cursor: grab; outline: 1.5px dashed rgba(11, 26, 17, .18); outline-offset: -1px; }
+.ap-edit__card.is-arrastando .sponsor__logo { cursor: grabbing; outline-color: var(--gold); }
+.ap-edit__card .sponsor:hover { transform: none; }
+.ap-edit.is-loading .ap-edit__stage { opacity: .5; animation: pulse 1s infinite alternate; }
 .upload { display: flex; align-items: center; gap: 1.2rem; margin-bottom: 1.2rem; }
 .upload .btn { display: inline-flex; margin: 0; }
 .upload small { display: block; color: var(--muted); font-size: .8rem; margin-top: .4rem; }

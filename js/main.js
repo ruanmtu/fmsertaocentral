@@ -321,6 +321,27 @@
     if (sel) render(sel.dataset.day);
   }, 30000);
 
+
+  /* ---------- Card do apoiador (mesmo código no painel) ---------- */
+  function htmlApoiador(s, i, opt) {
+    var c = palette[i % palette.length];
+    var link = opt.link || "";
+    var tag = link ? "a" : "div";
+    var attrs = link ? ' href="' + esc(link) + '" target="_blank" rel="noopener"' : "";
+    var logo = opt.logo
+      ? '<img src="' + esc(opt.logo) + '" alt="' + esc(s.nome) + '" loading="lazy" draggable="false" style="--z:' + num(s.z, 1) + ";--x:" + num(s.x, 0) + ";--y:" + num(s.y, 0) + '">'
+      : '<span class="sponsor__initials" style="--c1:' + c[0] + ";--c2:" + c[1] + '">' + esc(iniciais(s.nome)) + "</span>";
+    return "<" + tag + ' class="sponsor' + (s.master ? " sponsor--master" : "") + '"' + attrs + ">" +
+      '<div class="sponsor__logo">' + logo + "</div>" +
+      '<div class="sponsor__body">' +
+      (s.master ? '<span class="sponsor__badge">★ Apoiador master</span>' : "") +
+      "<h3>" + esc(s.nome || "Nome da empresa") + "</h3>" +
+      (s.categoria ? '<span class="sponsor__cat">' + esc(s.categoria) + "</span>" : "") +
+      (s.descricao && s.master ? "<p>" + esc(s.descricao) + "</p>" : "") + "</div>" +
+      (link ? '<span class="sponsor__arrow">' + arrow + "</span>" : "") +
+      "</" + tag + ">";
+  }
+
   /* ---------- Apoiadores ---------- */
   var sBox = $("#sponsors");
   var sFilters = $("#sponsorFilters");
@@ -350,23 +371,7 @@
       .filter(function (s) { return cat === "Todos" || s.categoria === cat; })
       .sort(function (a, b) { return (b.master ? 1 : 0) - (a.master ? 1 : 0); });
     sBox.innerHTML = list.map(function (s, i) {
-      var c = palette[i % palette.length];
-      var link = safeLink(s.link);
-      var tag = link ? "a" : "div";
-      var attrs = link ? ' href="' + esc(link) + '" target="_blank" rel="noopener"' : "";
-      var img = safeImg(s.logo);
-      var logo = img
-        ? '<img src="' + esc(img) + '" alt="' + esc(s.nome) + '" loading="lazy">'
-        : '<span class="sponsor__initials" style="--c1:' + c[0] + ";--c2:" + c[1] + '">' + esc(iniciais(s.nome)) + "</span>";
-      return "<" + tag + ' class="sponsor' + (s.master ? " sponsor--master" : "") + '"' + attrs + ">" +
-        '<div class="sponsor__logo">' + logo + "</div>" +
-        '<div class="sponsor__body">' +
-        (s.master ? '<span class="sponsor__badge">★ Apoiador master</span>' : "") +
-        "<h3>" + esc(s.nome) + "</h3>" +
-        (s.categoria ? '<span class="sponsor__cat">' + esc(s.categoria) + "</span>" : "") +
-        (s.descricao && s.master ? "<p>" + esc(s.descricao) + "</p>" : "") + "</div>" +
-        (link ? '<span class="sponsor__arrow">' + arrow + "</span>" : "") +
-        "</" + tag + ">";
+      return htmlApoiador(s, i, { logo: safeImg(s.logo), link: safeLink(s.link) });
     }).join("") || '<p class="sponsors__empty">Nenhum apoiador nesta categoria ainda.</p>';
     $$("button", sFilters).forEach(function (b) { b.setAttribute("aria-selected", b.dataset.cat === cat); });
   }
