@@ -1,0 +1,14 @@
+# Sempre busca a versão mais nova do HTML e dos dados do painel.
+# CSS/JS levam ?v=<versão> no link (o deploy atualiza), então podem ficar em cache.
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html?|json|webmanifest)$">
+    Header set Cache-Control "no-cache, must-revalidate"
+  </FilesMatch>
+  <FilesMatch "\.(css|js)$">
+    Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+  <FilesMatch "\.(png|jpe?g|webp|gif|ico|svg)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+</IfModule>
+Options -Indexes

@@ -29,6 +29,9 @@ jobs:
       - name: Baixar o código
         uses: actions/checkout@v4
 
+      - name: Versionar CSS/JS (evita o navegador usar arquivos antigos do cache)
+        run: sed -i "s/?v=[A-Za-z0-9]*/?v=${GITHUB_SHA::8}/g" index.html
+
       - name: Enviar para a Hostinger via FTP
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
