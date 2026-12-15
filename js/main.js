@@ -225,7 +225,7 @@
     return s < e ? m >= s && m < e : m >= s || m < e; // atravessa meia-noite
   }
   function render(key) {
-    var list = (site.programacao || {})[key] || [];
+    var list = ((site.programacao || {})[key] || []).filter(function (it) { return it.titulo; });
     box.innerHTML = list.length ? list.map(function (it) {
       var live = isNow(it, key);
       return '<article class="slot' + (live ? " is-live" : "") + '">' +
@@ -240,7 +240,7 @@
 
   function updateNow() {
     var key = dayKey(new Date());
-    var list = ((site.programacao || {})[key] || []).slice();
+    var list = ((site.programacao || {})[key] || []).filter(function (it) { return it.titulo; });
     var idx = -1;
     list.forEach(function (it, i) { if (idx < 0 && isNow(it, key)) idx = i; });
     var cur = list[idx];

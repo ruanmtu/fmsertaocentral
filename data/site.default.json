@@ -41,138 +41,232 @@
   "programacao": {
     "semana": [
       {
+        "inicio": "01:00",
+        "fim": "05:00",
+        "titulo": "Madrugada Sertaneja",
+        "apresentador": ""
+      },
+      {
         "inicio": "05:00",
         "fim": "07:00",
-        "titulo": "Madrugada Sertaneja",
-        "apresentador": "Programação musical"
+        "titulo": "Café com Luiz Gonzaga",
+        "apresentador": ""
       },
       {
         "inicio": "07:00",
-        "fim": "09:00",
-        "titulo": "Bom Dia Sertão",
-        "apresentador": "João Silva"
+        "fim": "08:00",
+        "titulo": "Sertão Central Notícias",
+        "apresentador": "Newton Castro"
       },
       {
-        "inicio": "09:00",
-        "fim": "12:00",
-        "titulo": "Sertão em Foco",
-        "apresentador": "Maria Clara"
+        "inicio": "08:00",
+        "fim": "10:00",
+        "titulo": "Super Manhã",
+        "apresentador": "Keliane Santos"
       },
       {
-        "inicio": "12:00",
+        "inicio": "10:00",
+        "fim": "11:00",
+        "titulo": "Experiência de Deus",
+        "apresentador": "Pe. Reginaldo Manzotti"
+      },
+      {
+        "inicio": "11:00",
+        "fim": "12:40",
+        "titulo": "Sertão Notícias",
+        "apresentador": "Newton Castro"
+      },
+      {
+        "inicio": "12:40",
         "fim": "13:00",
-        "titulo": "Jornal 104,9",
-        "apresentador": "Equipe de jornalismo"
+        "titulo": "Toque Esportivo",
+        "apresentador": "Henrique Alves"
       },
       {
         "inicio": "13:00",
-        "fim": "17:00",
-        "titulo": "Tarde Show",
-        "apresentador": "Pedro Alves"
+        "fim": "15:00",
+        "titulo": "Super Tarde",
+        "apresentador": "Nath Andrade"
       },
       {
-        "inicio": "17:00",
+        "inicio": "15:00",
+        "fim": "15:30",
+        "titulo": "O Terço das Santas Chagas",
+        "apresentador": "Pe. Reginaldo Manzotti"
+      },
+      {
+        "inicio": "15:30",
+        "fim": "16:00",
+        "titulo": "Programa do Munção",
+        "apresentador": ""
+      },
+      {
+        "inicio": "16:00",
+        "fim": "18:00",
+        "titulo": "Club da Sertão",
+        "apresentador": ""
+      },
+      {
+        "inicio": "18:00",
         "fim": "19:00",
-        "titulo": "Forró da Hora",
-        "apresentador": "Programação musical"
+        "titulo": "O Santo Terço",
+        "apresentador": "Equipe Paroquial"
       },
       {
         "inicio": "19:00",
-        "fim": "22:00",
-        "titulo": "Noite Romântica",
-        "apresentador": "Ana Lúcia"
+        "fim": "20:00",
+        "titulo": "Central dos Esportes",
+        "apresentador": "Newton Castro"
       },
       {
-        "inicio": "22:00",
-        "fim": "05:00",
-        "titulo": "Sertão Madrugada",
-        "apresentador": "Programação musical"
+        "inicio": "20:00",
+        "fim": "01:00",
+        "titulo": "Love Center",
+        "apresentador": ""
       }
     ],
     "sabado": [
       {
-        "inicio": "06:00",
-        "fim": "09:00",
-        "titulo": "Sábado no Campo",
-        "apresentador": "João Silva"
+        "inicio": "01:00",
+        "fim": "05:00",
+        "titulo": "Madrugada Sertaneja",
+        "apresentador": ""
       },
       {
-        "inicio": "09:00",
+        "inicio": "05:00",
+        "fim": "08:00",
+        "titulo": "Café com Luiz Gonzaga",
+        "apresentador": ""
+      },
+      {
+        "inicio": "08:00",
+        "fim": "10:00",
+        "titulo": "O Melhor da Vida",
+        "apresentador": ""
+      },
+      {
+        "inicio": "10:00",
         "fim": "12:00",
-        "titulo": "Top 104,9",
-        "apresentador": "Maria Clara"
+        "titulo": "Experiência de Deus",
+        "apresentador": "Pe. Reginaldo Manzotti"
       },
       {
         "inicio": "12:00",
+        "fim": "14:00",
+        "titulo": "",
+        "apresentador": ""
+      },
+      {
+        "inicio": "14:00",
+        "fim": "16:00",
+        "titulo": "Show do Brega",
+        "apresentador": ""
+      },
+      {
+        "inicio": "16:00",
         "fim": "18:00",
-        "titulo": "Sabadão Forrozeiro",
-        "apresentador": "Pedro Alves"
+        "titulo": "Jornada Esportiva",
+        "apresentador": ""
       },
       {
         "inicio": "18:00",
-        "fim": "23:00",
-        "titulo": "Balada Sertão",
-        "apresentador": "Programação musical"
+        "fim": "20:00",
+        "titulo": "Inconcert",
+        "apresentador": ""
       },
       {
-        "inicio": "23:00",
-        "fim": "06:00",
-        "titulo": "Sertão Madrugada",
-        "apresentador": "Programação musical"
+        "inicio": "20:00",
+        "fim": "01:00",
+        "titulo": "Love Center",
+        "apresentador": ""
       }
     ],
     "domingo": [
       {
-        "inicio": "06:00",
+        "inicio": "01:00",
+        "fim": "05:00",
+        "titulo": "Madrugada Sertaneja",
+        "apresentador": ""
+      },
+      {
+        "inicio": "05:00",
+        "fim": "07:00",
+        "titulo": "Café com Luiz Gonzaga",
+        "apresentador": ""
+      },
+      {
+        "inicio": "07:00",
         "fim": "09:00",
-        "titulo": "Domingo de Fé",
-        "apresentador": "Programação religiosa"
+        "titulo": "Domingo Sertanejo",
+        "apresentador": ""
       },
       {
         "inicio": "09:00",
-        "fim": "12:00",
-        "titulo": "Raízes do Sertão",
-        "apresentador": "João Silva"
+        "fim": "10:00",
+        "titulo": "Santa Missa",
+        "apresentador": ""
       },
       {
-        "inicio": "12:00",
+        "inicio": "10:00",
+        "fim": "13:00",
+        "titulo": "",
+        "apresentador": ""
+      },
+      {
+        "inicio": "13:00",
+        "fim": "16:00",
+        "titulo": "",
+        "apresentador": ""
+      },
+      {
+        "inicio": "16:00",
         "fim": "18:00",
-        "titulo": "Domingão 104,9",
-        "apresentador": "Maria Clara"
+        "titulo": "Jornada Esportiva da Rádio Sertão Central",
+        "apresentador": ""
       },
       {
         "inicio": "18:00",
-        "fim": "22:00",
-        "titulo": "Flashback",
-        "apresentador": "Ana Lúcia"
+        "fim": "20:00",
+        "titulo": "Hits da Central",
+        "apresentador": ""
       },
       {
-        "inicio": "22:00",
-        "fim": "06:00",
-        "titulo": "Sertão Madrugada",
-        "apresentador": "Programação musical"
+        "inicio": "20:00",
+        "fim": "01:00",
+        "titulo": "Love Center",
+        "apresentador": ""
       }
     ]
   },
   "locutores": [
     {
-      "nome": "João Silva",
-      "programa": "Bom Dia Sertão",
+      "nome": "Keliane Santos",
+      "programa": "Super Manhã",
       "foto": ""
     },
     {
-      "nome": "Maria Clara",
-      "programa": "Sertão em Foco",
+      "nome": "Pe. Reginaldo Manzotti",
+      "programa": "Experiência de Deus",
       "foto": ""
     },
     {
-      "nome": "Pedro Alves",
-      "programa": "Tarde Show",
+      "nome": "Newton Castro",
+      "programa": "Sertão Notícias",
       "foto": ""
     },
     {
-      "nome": "Ana Lúcia",
-      "programa": "Noite Romântica",
+      "nome": "Henrique Alves",
+      "programa": "Toque Esportivo",
+      "foto": ""
+    },
+    {
+      "nome": "Nath Andrade",
+      "programa": "Super Tarde",
+      "foto": ""
+    },
+    {
+      "nome": "Equipe Paroquial",
+      "programa": "O Santo Terço",
       "foto": ""
     }
   ],
@@ -284,5 +378,6 @@
     "instagram": "",
     "facebook": "",
     "youtube": ""
-  }
+  },
+  "grade": 2
 }

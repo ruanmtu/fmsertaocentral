@@ -91,7 +91,7 @@
     return s < e ? m >= s && m < e : m >= s || m < e;
   }
   function atualizar() {
-    var lista = (site.programacao || {})[dayKey(new Date())] || [];
+    var lista = ((site.programacao || {})[dayKey(new Date())] || []).filter(function (it) { return it.titulo; });
     var i = -1;
     lista.forEach(function (it, k) { if (i < 0 && noAr(it)) i = k; });
     var cur = lista[i];

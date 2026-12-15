@@ -75,7 +75,12 @@ if (!is_logged()) json_out(['erro' => 'Faça login novamente.'], 401);
 switch ($acao) {
 
     case 'dados':
-        json_out(['site' => read_site(), 'usuario' => $_SESSION['user']]);
+        $site = read_site();
+        if (is_file(SITE_FILE) && precisa_grade($site)) {
+            $site = sanitize_site(aplicar_grade($site));
+            save_site($site); // guarda cópia da versão anterior em data/backups
+        }
+        json_out(['site' => $site, 'usuario' => $_SESSION['user']]);
 
     case 'salvar':
         check_csrf();

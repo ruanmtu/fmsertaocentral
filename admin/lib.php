@@ -142,6 +142,36 @@ function read_site(): array
     return [];
 }
 
+/*
+ * Grade oficial da rádio: quando o site gravado é de uma versão anterior da grade,
+ * troca programação e locutores pelos do modelo (site.default.json) uma única vez.
+ * Fotos já enviadas são mantidas para locutores de mesmo nome.
+ */
+const GRADE_ATUAL = 2;
+
+function precisa_grade(array $site): bool
+{
+    return (int) ($site['grade'] ?? 0) < GRADE_ATUAL;
+}
+
+function aplicar_grade(array $site): array
+{
+    $def = json_decode((string) @file_get_contents(DEFAULT_FILE), true);
+    if (!is_array($def) || empty($def['programacao'])) return $site;
+    $chave = fn($n) => mb_strtolower(preg_replace('/\s+/u', ' ', trim((string) $n)));
+    $fotos = [];
+    foreach ($site['locutores'] ?? [] as $l) {
+        if (!empty($l['foto'])) $fotos[$chave($l['nome'] ?? '')] = $l['foto'];
+    }
+    $site['programacao'] = $def['programacao'];
+    $site['locutores'] = array_map(function ($l) use ($fotos, $chave) {
+        $l['foto'] = $fotos[$chave($l['nome'])] ?? ($l['foto'] ?? '');
+        return $l;
+    }, $def['locutores'] ?? []);
+    $site['grade'] = GRADE_ATUAL;
+    return $site;
+}
+
 function str_field($v, int $max = 500): string
 {
     if (!is_string($v) && !is_numeric($v)) return '';
@@ -198,6 +228,7 @@ function sanitize_site(array $in): array
             'titulo' => str_field($d['titulo'] ?? '', 60),
             'texto'  => str_field($d['texto'] ?? '', 200),
         ], 4),
+        'grade'       => max(0, min(99, (int) ($in['grade'] ?? 0))),
         'programacao' => [],
         'locutores' => list_field($in['locutores'] ?? [], fn($l) => [
             'nome'     => str_field($l['nome'] ?? '', 80),
