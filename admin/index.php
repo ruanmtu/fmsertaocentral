@@ -277,6 +277,8 @@ $v    = '?v=' . (@filemtime(__DIR__ . '/admin.js') ?: 1);
             <p class="muted">Deixe em branco para esconder o ícone.</p>
             <label>Instagram <input data-bind="redes.instagram" type="url" placeholder="https://instagram.com/suaradio"></label>
             <label>Facebook <input data-bind="redes.facebook" type="url" placeholder="https://facebook.com/suaradio"></label>
+            <label>TikTok <input data-bind="redes.tiktok" type="url" placeholder="https://www.tiktok.com/@suaradio"></label>
+            <label>X (Twitter) <input data-bind="redes.x" type="url" placeholder="https://x.com/suaradio"></label>
             <label>YouTube <input data-bind="redes.youtube" type="url" placeholder="https://youtube.com/@suaradio"></label>
           </div>
         </section>

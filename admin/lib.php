@@ -147,7 +147,7 @@ function read_site(): array
  * troca programação e locutores pelos do modelo (site.default.json) uma única vez.
  * Fotos já enviadas são mantidas para locutores de mesmo nome.
  */
-const GRADE_ATUAL = 2;
+const GRADE_ATUAL = 3; // 2 = programação e locutores, 3 = contato e redes
 
 function precisa_grade(array $site): bool
 {
@@ -163,6 +163,13 @@ function aplicar_grade(array $site): array
     foreach ($site['locutores'] ?? [] as $l) {
         if (!empty($l['foto'])) $fotos[$chave($l['nome'] ?? '')] = $l;
     }
+    $versao = (int) ($site['grade'] ?? 0);
+    if ($versao < 3) {
+        $site['geral']['whatsapp'] = $def['geral']['whatsapp'] ?? '';
+        foreach (['telefone', 'email', 'endereco'] as $k) $site['contato'][$k] = $def['contato'][$k] ?? '';
+        $site['redes'] = $def['redes'] ?? [];
+    }
+    if ($versao >= 2) { $site['grade'] = GRADE_ATUAL; return $site; }
     $site['programacao'] = $def['programacao'];
     $site['locutores'] = array_map(function ($l) use ($fotos, $chave) {
         $antigo = $fotos[$chave($l['nome'])] ?? null;
@@ -274,6 +281,8 @@ function sanitize_site(array $in): array
         'redes' => [
             'instagram' => url_field($in['redes']['instagram'] ?? ''),
             'facebook'  => url_field($in['redes']['facebook'] ?? ''),
+            'tiktok'    => url_field($in['redes']['tiktok'] ?? ''),
+            'x'         => url_field($in['redes']['x'] ?? ''),
             'youtube'   => url_field($in['redes']['youtube'] ?? ''),
         ],
     ];

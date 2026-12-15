@@ -425,6 +425,22 @@ a.ccard:hover { border-color: rgba(246, 195, 59, .4); background: var(--surface-
 .ccard__txt { display: flex; flex-direction: column; min-width: 0; }
 .ccard__txt small { color: var(--muted); font-size: .82rem; }
 .ccard__txt strong { font: 700 1.05rem var(--font-head); overflow-wrap: anywhere; }
+/* redes sociais no contato */
+.csocial { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; margin-top: .2rem; }
+.csocial__item {
+  display: flex; align-items: center; gap: .7rem; padding: .7rem .9rem; border-radius: 14px; text-decoration: none; color: var(--text);
+  background: var(--surface); border: 1px solid var(--line); transition: border-color .2s, transform .2s var(--ease), background .2s;
+}
+.csocial__item:hover { transform: translateY(-2px); border-color: rgba(246, 195, 59, .4); background: var(--surface-2); }
+.csocial__item svg { width: 34px; height: 34px; padding: 8px; flex: none; border-radius: 10px; fill: #fff; background: #333; }
+.csocial__item--instagram svg { background: linear-gradient(45deg, #f9ce34, #ee2a7b 50%, #6228d7); }
+.csocial__item--facebook svg { background: #1877f2; }
+.csocial__item--tiktok svg { background: #000; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .15); }
+.csocial__item--x svg { background: #000; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .15); }
+.csocial__item--youtube svg { background: #ff0000; }
+.csocial__item span { display: flex; flex-direction: column; min-width: 0; font: 700 .92rem var(--font-head); }
+.csocial__item b { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.csocial__item small { color: var(--muted); font: 500 .74rem var(--font-body); }
 
 /* ---------- Rodapé ---------- */
 .footer { position: relative; background: radial-gradient(70% 90% at 0% 0%, rgba(34, 163, 90, .14), transparent 60%), #040b07; padding: 4.5rem 0 0; }

@@ -155,6 +155,8 @@
     $("#ctEmail").href = "mailto:" + (c.email || "");
     $("#ctEmail").hidden = !c.email;
     $("#ctEndereco").hidden = !c.endereco;
+    var mapa = c.endereco ? "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(c.endereco) : "#contato";
+    $("#ctEndereco").href = mapa;
 
     // rodapé: "Fale com a rádio"
     var fw = $("#ftWhats");
@@ -164,6 +166,7 @@
     $("#ftEmail").hidden = !c.email;
     $("#ftEmail").href = "mailto:" + (c.email || "");
     $("#ftEndereco").hidden = !c.endereco;
+    $("#ftEndereco").href = mapa;
 
     var algumaRede = false;
     $$("[data-rede]").forEach(function (a) {
@@ -172,6 +175,20 @@
       if (url) { a.href = url; algumaRede = true; }
     });
     $(".social").hidden = !algumaRede;
+
+    // contato: redes com o @ de cada uma
+    var nomesRede = { instagram: "Instagram", facebook: "Facebook", tiktok: "TikTok", x: "X", youtube: "YouTube" };
+    var chips = Object.keys(nomesRede).map(function (k) {
+      var url = safeLink((site.redes || {})[k]);
+      if (!url) return "";
+      var ico = $('.social [data-rede="' + k + '"] svg');
+      var u = url.replace(/[?#].*$/, "").replace(/\/+$/, "").split("/").pop();
+      var arroba = k === "facebook" ? "facebook.com/" + u : "@" + u.replace(/^@/, "");
+      return '<a class="csocial__item csocial__item--' + k + '" href="' + esc(url) + '" target="_blank" rel="noopener">' +
+        (ico ? ico.outerHTML : "") + "<span><small>" + nomesRede[k] + "</small><b>" + esc(arroba) + "</b></span></a>";
+    }).join("");
+    $("#ctRedes").innerHTML = chips;
+    $("#ctRedes").hidden = !chips;
 
     $("#sponsorCta").href = whatsLink("Olá! Tenho interesse em ser apoiador da " + nomeRadio() + " " + (g.frequencia || "") + ".");
 

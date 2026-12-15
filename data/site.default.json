@@ -3,7 +3,7 @@
     "nome": "FM Sertão Central",
     "frequencia": "104,9",
     "streamUrl": "",
-    "whatsapp": "",
+    "whatsapp": "5588994455570",
     "heroTag": "No ar agora",
     "heroTitulo": "A rádio que é a",
     "heroDestaque": "cara do Sertão",
@@ -369,15 +369,17 @@
     "ctaTexto": "Divulgue sua marca para todo o Sertão Central: chamadas na programação, patrocínio de programas e destaque aqui no site."
   },
   "contato": {
-    "telefone": "(00) 00000-0000",
-    "email": "contato@fmsertaocentral.com.br",
-    "endereco": "Rua Exemplo, 104 — Centro",
+    "telefone": "(88) 9.9445-5570",
+    "email": "fmsertaocentral@gmail.com",
+    "endereco": "Avenida Trajano Honorato, 4.263, Lagoa do Mato — Itatira, Ceará",
     "textoAnuncio": "Quer anunciar na rádio que fala direto com o Sertão Central? Entre em contato com o nosso comercial."
   },
   "redes": {
-    "instagram": "",
-    "facebook": "",
+    "instagram": "https://instagram.com/fmsertaocentral",
+    "facebook": "https://facebook.com/fmsertaocentral",
+    "tiktok": "https://www.tiktok.com/@radiosertaocentral",
+    "x": "https://x.com/fmsertaocentral",
     "youtube": ""
   },
-  "grade": 2
+  "grade": 3
 }
