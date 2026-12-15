@@ -47,7 +47,10 @@
     var show = heroPlayer.getBoundingClientRect().bottom < 0;
     mini.classList.toggle("is-visible", show);
     mini.setAttribute("aria-hidden", !show);
+    toTop.classList.toggle("is-visible", window.scrollY > 700);
   }
+  var toTop = $("#toTop");
+  toTop.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 
@@ -125,6 +128,15 @@
     $("#ctEmail").href = "mailto:" + (c.email || "");
     $("#ctEmail").hidden = !c.email;
     $("#ctEndereco").hidden = !c.endereco;
+
+    // rodapé: "Fale com a rádio"
+    var fw = $("#ftWhats");
+    fw.hidden = !g.whatsapp;
+    if (g.whatsapp) fw.href = whatsLink();
+    if (!c.telefone) $("[data-c=telefone]", fw).textContent = "WhatsApp";
+    $("#ftEmail").hidden = !c.email;
+    $("#ftEmail").href = "mailto:" + (c.email || "");
+    $("#ftEndereco").hidden = !c.endereco;
 
     var algumaRede = false;
     $$("[data-rede]").forEach(function (a) {
