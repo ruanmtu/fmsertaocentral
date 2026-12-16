@@ -341,7 +341,7 @@ function nt_card(array $n, string $classe = ''): string
     return '<article class="nt-card ' . $classe . '"><a href="noticia.php?n=' . rawurlencode($n['slug']) . '" class="nt-card__link">' .
         '<div class="nt-card__img">' . $img . ($n['categoria'] !== '' ? '<span class="nt-cat">' . h($n['categoria']) . '</span>' : '') . '</div>' .
         '<div class="nt-card__body"><h3>' . h($n['titulo']) . '</h3>' .
+        // só título e subtítulo; o que não cabe no cartão é cortado com "..." (ver css/noticias.css)
         ($n['subtitulo'] !== '' ? '<p>' . h($n['subtitulo']) . '</p>' : '') .
-        '<span class="nt-meta"><time datetime="' . h($n['criado']) . '">' . h(nt_data_curta($n['criado'])) . '</time>' .
-        ($n['autor'] !== '' ? ' · Por ' . h($n['autor']) : '') . '</span></div></a></article>';
+        '</div></a></article>';
 }
