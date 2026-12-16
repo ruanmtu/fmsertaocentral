@@ -121,6 +121,25 @@ svg { fill: currentColor; }
 }
 .nav .nav__admin:hover { color: var(--gold); border-color: var(--gold); background: rgba(246, 195, 59, .08); }
 .nav__admin svg { width: 17px; height: 17px; fill: currentColor; }
+/* busca no cabeçalho */
+.hsearch {
+  display: flex; align-items: center; gap: .2rem; height: 42px; padding: 0 .3rem 0 1rem; width: 230px; flex: none;
+  border: 1px solid var(--line-2); border-radius: 999px; background: rgba(255, 255, 255, .05);
+  transition: border-color .2s, background .2s;
+}
+.hsearch:focus-within { border-color: rgba(246, 195, 59, .55); background: rgba(255, 255, 255, .08); }
+.hsearch input {
+  flex: 1; min-width: 0; border: 0; outline: 0; background: none; color: var(--text); font: 500 .9rem var(--font-body);
+}
+.hsearch input::placeholder { color: var(--muted); }
+.hsearch input::-webkit-search-cancel-button { filter: invert(.7); }
+.hsearch button {
+  width: 32px; height: 32px; flex: none; display: grid; place-items: center; border: 0; border-radius: 50%; cursor: pointer;
+  background: var(--gold); color: var(--ink); transition: background .2s, transform .2s;
+}
+.hsearch button:hover { background: #ffd257; transform: scale(1.05); }
+.hsearch svg { width: 16px; height: 16px; fill: currentColor; }
+
 .nav__admin span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .menu-toggle { display: none; }
 

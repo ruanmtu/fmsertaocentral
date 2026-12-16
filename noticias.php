@@ -23,12 +23,21 @@ foreach ($todas as $n) if ($n['categoria'] !== '') $cats[$n['categoria']] = ($ca
 arsort($cats);
 $cat = trim((string) ($_GET['cat'] ?? ''));
 $lista = $cat !== '' ? array_values(array_filter($todas, fn($n) => $n['categoria'] === $cat)) : $todas;
+$busca = trim((string) ($_GET['q'] ?? ''));
+if ($busca !== '') {
+    $buscaLow = function_exists('mb_strtolower') ? mb_strtolower($busca) : strtolower($busca);
+    $lista = array_values(array_filter($lista, function ($n) use ($buscaLow) {
+        $alvo = ($n['titulo'] ?? '') . ' ' . ($n['subtitulo'] ?? '') . ' ' . strip_tags((string) ($n['texto'] ?? ''));
+        $alvo = function_exists('mb_strtolower') ? mb_strtolower($alvo) : strtolower($alvo);
+        return str_contains($alvo, $buscaLow);
+    }));
+}
 
 $porPag = 12;
 $pags = max(1, (int) ceil(count($lista) / $porPag));
 $pag  = max(1, min($pags, (int) ($_GET['p'] ?? 1)));
 $itens = array_slice($lista, ($pag - 1) * $porPag, $porPag);
-$link = fn(int $p) => 'noticias.php?' . http_build_query(array_filter(['cat' => $cat, 'p' => $p > 1 ? $p : null]));
+$link = fn(int $p) => 'noticias.php?' . http_build_query(array_filter(['cat' => $cat, 'q' => $busca, 'p' => $p > 1 ? $p : null]));
 
 $nomeRadio = $site['geral']['nome'] ?? 'FM Sertão Central';
 nt_cabecalho([
@@ -42,7 +51,7 @@ nt_cabecalho([
       <a href="./" class="nt-voltar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 4 12l7 7 1.4-1.4L7.8 13H20v-2H7.8l4.6-4.6z"/></svg>Voltar para o site</a>
       <header class="nt-lista__head">
         <span class="eyebrow">Jornalismo <?= h($nomeRadio) ?></span>
-        <h1><?= $cat !== '' ? h($cat) : 'Notícias' ?></h1>
+        <h1><?= $busca !== '' ? 'Resultados para “' . h($busca) . '”' : ($cat !== '' ? h($cat) : 'Notícias') ?></h1>
         <p>As notícias da nossa região, com a credibilidade de quem está no ar todos os dias.</p>
       </header>
 <?php if ($cats): ?>

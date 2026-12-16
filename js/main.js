@@ -527,7 +527,7 @@
     if (fxLigado) return atualizarSetas();
     fxLigado = true;
     // "Ouvir" no card: toca a rádio pelo player do site
-    F.ligar(track, function () { if (state === "stopped") $(".header__live").click(); });
+    F.ligar(track, function () { var pl = $("[data-play]"); if (state === "stopped" && pl) pl.click(); });
     function passo() { var c = track.firstElementChild; return c ? c.offsetWidth + 16 : 260; }
     $("#fxAnt").addEventListener("click", function () { track.scrollBy({ left: -passo() * 2, behavior: "smooth" }); });
     $("#fxProx").addEventListener("click", function () { track.scrollBy({ left: passo() * 2, behavior: "smooth" }); });
