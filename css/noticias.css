@@ -197,8 +197,10 @@
 
 /* Capa enquadrada no painel: preenche o quadro 16:9; o painel guarda tamanho (--z) e posição (--x/--y) */
 img.nt-enq {
-  position: absolute; left: calc(50% + var(--x, 0) * 1%); top: calc(50% + var(--y, 0) * 1%);
-  width: 100%; height: 100%; max-width: none; max-height: none; object-fit: cover;
-  transform: translate(-50%, -50%) scale(var(--z, 1)); border-radius: 0;
+  position: absolute; inset: auto; left: calc(50% + var(--x, 0) * 1%); top: calc(50% + var(--y, 0) * 1%);
+  width: max(100cqw, 100cqh * var(--r, 1.7778)); height: auto; aspect-ratio: var(--r, 1.7778);
+  max-width: none; max-height: none; object-fit: fill; border-radius: 0;
+  transform: translate(-50%, -50%) scale(var(--z, 1)); user-select: none; -webkit-user-drag: none;
 }
+.nt-card__img, .nt-capa__quadro { container-type: size; }
 .nt-capa__quadro { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: var(--radius); background: var(--surface-2); }

@@ -934,6 +934,13 @@
     atualizarResumo();
   }
 
+  // capa das notícias: usa a proporção real da imagem (ela cobre o quadro sem ser cortada antes)
+  document.addEventListener("load", function (e) {
+    var im = e.target;
+    if (im && im.classList && im.classList.contains("nt-enq") && im.naturalWidth && im.naturalHeight) {
+      im.style.setProperty("--r", (im.naturalWidth / im.naturalHeight).toFixed(4));
+    }
+  }, true);
   /* ---------- Notícias ---------- */
   var nt = { lista: [], carregada: false, filtro: "todas", ed: null, sujo: false };
   var CATS_PADRAO = ["Cidade", "Região", "Política", "Esporte", "Saúde", "Educação", "Polícia", "Economia", "Cultura", "Eventos", "Agronegócio", "Utilidade pública"];

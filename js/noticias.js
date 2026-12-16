@@ -2,6 +2,13 @@
 (function () {
   "use strict";
   var $ = function (s) { return document.querySelector(s); };
+  // capa das notícias: usa a proporção real da imagem (ela cobre o quadro sem ser cortada antes)
+  document.addEventListener("load", function (e) {
+    var im = e.target;
+    if (im && im.classList && im.classList.contains("nt-enq") && im.naturalWidth && im.naturalHeight) {
+      im.style.setProperty("--r", (im.naturalWidth / im.naturalHeight).toFixed(4));
+    }
+  }, true);
   var tog = $("#menuToggle");
   if (tog) tog.addEventListener("click", function () {
     var open = document.body.classList.toggle("menu-open");

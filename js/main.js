@@ -560,6 +560,13 @@
     atualizarSetas();
   }
 
+  // capa das notícias: usa a proporção real da imagem (ela cobre o quadro sem ser cortada antes)
+  document.addEventListener("load", function (e) {
+    var im = e.target;
+    if (im && im.classList && im.classList.contains("nt-enq") && im.naturalWidth && im.naturalHeight) {
+      im.style.setProperty("--r", (im.naturalWidth / im.naturalHeight).toFixed(4));
+    }
+  }, true);
   /* ---------- Notícias (últimas 4) e Mais tocadas ---------- */
   var ntLista = [];
   function dataCurta(iso) {
@@ -573,7 +580,7 @@
   }
   function cardNoticia(n) {
     var img = safeImg(n.imagem)
-      ? '<img class="nt-enq" src="' + esc(n.imagem) + '" alt="" loading="lazy" style="--z:' + num(n.z, 1) + ";--x:" + num(n.x, 0) + ";--y:" + num(n.y, 0) + '">'
+      ? '<img class="nt-enq" src="' + esc(n.imagem) + '" alt="" loading="lazy" style="--z:' + num(n.z, 1) + ";--x:" + num(n.x, 0) + ";--y:" + num(n.y, 0) + ";--r:" + num(n.r, 1.7778) + '">'
       : '<span class="nt-card__semimg" aria-hidden="true"><img src="assets/img/icon-192.png" alt=""></span>';
     return '<article class="nt-card"><a href="noticia.php?n=' + encodeURIComponent(n.slug) + '" class="nt-card__link">' +
       '<div class="nt-card__img">' + img + (n.categoria ? '<span class="nt-cat">' + esc(n.categoria) + "</span>" : "") + "</div>" +

@@ -118,7 +118,7 @@ function nt_resumo(array $n): array
 {
     return [
         'slug' => $n['slug'], 'titulo' => $n['titulo'], 'subtitulo' => $n['subtitulo'], 'categoria' => $n['categoria'],
-        'imagem' => $n['imagem'], 'z' => $n['z'] ?? 1, 'x' => $n['x'] ?? 0, 'y' => $n['y'] ?? 0, 'autor' => $n['autor'], 'criado' => $n['criado'], 'atualizado' => $n['atualizado'] ?? '',
+        'imagem' => $n['imagem'], 'r' => nt_proporcao($n['imagem'] ?? ''), 'z' => $n['z'] ?? 1, 'x' => $n['x'] ?? 0, 'y' => $n['y'] ?? 0, 'autor' => $n['autor'], 'criado' => $n['criado'], 'atualizado' => $n['atualizado'] ?? '',
         'leitura' => nt_leitura($n['texto'] ?? ''), 'quando' => nt_data_curta($n['criado']),
     ];
 }
@@ -275,7 +275,19 @@ function nt_rodape(array $site): void
 /** Enquadramento da capa (tamanho e posição escolhidos no painel). */
 function nt_enq(array $n): string
 {
-    return '--z:' . (float) ($n['z'] ?? 1) . ';--x:' . (float) ($n['x'] ?? 0) . ';--y:' . (float) ($n['y'] ?? 0);
+    return '--z:' . (float) ($n['z'] ?? 1) . ';--x:' . (float) ($n['x'] ?? 0) . ';--y:' . (float) ($n['y'] ?? 0) . ';--r:' . nt_proporcao($n['imagem'] ?? '');
+}
+
+/** Largura ÷ altura da imagem (para ela cobrir o quadro sem ser cortada antes do enquadramento). */
+function nt_proporcao(string $img): float
+{
+    static $cache = [];
+    if ($img === '') return 1.7778;
+    if (!isset($cache[$img])) {
+        $t = @getimagesize(__DIR__ . '/../' . $img);
+        $cache[$img] = ($t && $t[0] > 0 && $t[1] > 0) ? round($t[0] / $t[1], 4) : 1.7778;
+    }
+    return $cache[$img];
 }
 
 function nt_card(array $n, string $classe = ''): string
