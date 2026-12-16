@@ -196,3 +196,11 @@ img.nt-enq {
 }
 .nt-card__img, .nt-capa__quadro { container-type: size; }
 .nt-capa__quadro { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: var(--radius); background: var(--surface-2); }
+
+/* Notícias/Mais tocadas mais próximas da Programação */
+.section.section--nt { padding-bottom: 1.5rem; }
+.section.section--nt:not([hidden]) + .section { padding-top: 3rem; }
+@media (max-width: 600px) {
+  .section.section--nt { padding-bottom: 1rem; }
+  .section.section--nt:not([hidden]) + .section { padding-top: 2.2rem; }
+}
