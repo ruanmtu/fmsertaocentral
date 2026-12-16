@@ -84,14 +84,29 @@ function vis_fonte(string $ref, string $utm, string $ua, string $host): array
 
 function vis_pagina(string $p): string
 {
+    $q = (string) parse_url($p, PHP_URL_QUERY);
     $p = '/' . ltrim(strtolower((string) parse_url($p, PHP_URL_PATH)), '/');
     $p = preg_replace('~/index\.html?$~', '/', $p);
-    return mb_substr($p, 0, 80);
+    // notícia: guarda qual foi lida (só o código da notícia)
+    if (str_ends_with($p, '/noticia.php') && preg_match('~(?:^|&)n=([a-z0-9-]{1,90})~', $q, $m)) $p .= '?n=' . $m[1];
+    return mb_substr($p, 0, 120);
 }
 
 function vis_nome_pagina(string $p): string
 {
-    return ['/' => 'Página inicial', '/jogos.html' => 'Futebol (jogos)', '/player.html' => 'Player em janela'][$p] ?? $p;
+    static $titulos = null;
+    if (preg_match('~/noticia\.php\?n=([a-z0-9-]+)$~', $p, $m)) {
+        if ($titulos === null) {
+            $titulos = [];
+            $j = @json_decode((string) @file_get_contents(__DIR__ . '/../data/noticias.json'), true);
+            foreach ((array) ($j['lista'] ?? []) as $n) $titulos[$n['slug'] ?? ''] = $n['titulo'] ?? '';
+        }
+        return 'Notícia: ' . (($titulos[$m[1]] ?? '') !== '' ? $titulos[$m[1]] : $m[1]);
+    }
+    return [
+        '/' => 'Página inicial', '/jogos.html' => 'Futebol (jogos)', '/player.html' => 'Player em janela',
+        '/noticias.php' => 'Notícias (todas)', '/noticia.php' => 'Notícia',
+    ][$p] ?? $p;
 }
 
 /* ---------- Localização aproximada pelo IP (o IP não é guardado) ---------- */

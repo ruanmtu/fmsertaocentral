@@ -6,6 +6,7 @@
 declare(strict_types=1);
 require __DIR__ . '/lib.php';
 require __DIR__ . '/visitas.php';
+require __DIR__ . '/noticias.php';
 
 start_session();
 header('X-Content-Type-Options: nosniff');
@@ -26,7 +27,7 @@ function valid_password(string $p): ?string
     return null;
 }
 
-if ($metodo !== 'POST' && !in_array($acao, ['dados', 'visitas', 'visitas-csv'], true)) json_out(['erro' => 'Método não permitido.'], 405);
+if ($metodo !== 'POST' && !in_array($acao, ['dados', 'visitas', 'visitas-csv', 'noticias'], true)) json_out(['erro' => 'Método não permitido.'], 405);
 
 switch ($acao) {
 
@@ -118,6 +119,36 @@ switch ($acao) {
         $_SESSION['user'] = $user;
         session_regenerate_id(true);
         json_out(['ok' => true, 'usuario' => $user, 'nome' => $nome]);
+
+    case 'upload-audio':
+        check_csrf();
+        json_out(['ok' => true, 'caminho' => handle_audio_upload($_FILES['audio'] ?? null), 'limite' => limite_audio()]);
+
+    /* Notícias: publicadas na hora (não dependem do "Salvar alterações"). */
+    case 'noticias':
+        json_out(['lista' => nt_ler(), 'limiteAudio' => limite_audio()]);
+
+    case 'noticia-salvar':
+        check_csrf();
+        $auth  = read_auth();
+        $autor = trim((string) ($auth['nome'] ?? '')) ?: (string) $_SESSION['user'];
+        try {
+            json_out(['ok' => true, 'noticia' => nt_salvar(body(), $autor), 'lista' => nt_ler()]);
+        } catch (InvalidArgumentException $e) {
+            json_out(['erro' => $e->getMessage()], 400);
+        } catch (RuntimeException $e) {
+            json_out(['erro' => $e->getMessage()], 500);
+        }
+
+    case 'noticia-excluir':
+        check_csrf();
+        $id = preg_replace('~[^a-f0-9]~', '', (string) (body()['id'] ?? ''));
+        try {
+            if (!nt_excluir($id)) json_out(['erro' => 'Notícia não encontrada.'], 404);
+        } catch (RuntimeException $e) {
+            json_out(['erro' => $e->getMessage()], 500);
+        }
+        json_out(['ok' => true, 'lista' => nt_ler()]);
 
     /* Visitas ao site: resumo do período, planilha e limpeza. */
     case 'visitas':

@@ -130,6 +130,8 @@ $v    = '?v=' . (@filemtime(__DIR__ . '/admin.js') ?: 1);
         </div>
         <div class="rail__sec">
           <p class="rail__grupo"><span>Conteúdo</span></p>
+          <a href="#noticias" data-tab="noticias" data-busca="notícias noticias jornalismo matérias publicar postar reportagem" title="Notícias"><span class="rail__ico"><svg viewBox="0 0 24 24"><path d="M5 4h11a2 2 0 0 1 2 2v1h1a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a3 3 0 0 1-3-3V6a2 2 0 0 1 2-2zm13 5v9a1 1 0 0 0 1-1V9h-1zM6 7v3h5V7H6zm0 5v1.5h10V12H6zm0 3.5V17h10v-1.5H6zM13 7v1.5h3V7h-3z"/></svg><span class="count" id="countNoticias"></span></span><span class="rail__txt">Notícias</span></a>
+          <a href="#tocadas" data-tab="tocadas" data-busca="mais tocadas músicas ranking top parada sucesso cantor play" title="Mais tocadas"><span class="rail__ico"><svg viewBox="0 0 24 24"><path d="M7 3h10v2h4v3a5 5 0 0 1-4.6 5A5.6 5.6 0 0 1 13 16.6V19h3v2H8v-2h3v-2.4A5.6 5.6 0 0 1 7.6 13 5 5 0 0 1 3 8V5h4zm10 4v3.8A3 3 0 0 0 19 8V7zM5 7v1a3 3 0 0 0 2 2.8V7z"/></svg></span><span class="rail__txt">Mais tocadas</span></a>
           <a href="#programacao" data-tab="programacao" data-busca="programação grade horários programas" title="Programação"><span class="rail__ico"><svg viewBox="0 0 24 24"><path d="M7 2v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2zm-2 8h14v10H5z"/></svg></span><span class="rail__txt">Programação</span></a>
           <a href="#locutores" data-tab="locutores" data-busca="locutores apresentadores fotos" title="Locutores"><span class="rail__ico"><svg viewBox="0 0 24 24"><path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0 2c-4 0-9 2-9 5v3h18v-3c0-3-5-5-9-5z"/></svg></span><span class="rail__txt">Locutores</span></a>
           <a href="#futebol" data-tab="futebol" data-busca="futebol jogos placar campeonato" title="Futebol: jogos"><span class="rail__ico"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 3.3 2.6 1.9-1 3h-3.2l-1-3zM5.6 8.5l2 .4 1 3.1-1.5 2.3-2.4-.3A8 8 0 0 1 5.6 8.5zm12.8 0a8 8 0 0 1 .9 5.5l-2.4.3-1.5-2.3 1-3.1zM9.8 15.6h4.4l1.3 2.2a8 8 0 0 1-7 0z"/></svg><span class="count" id="countJogos"></span></span><span class="rail__txt">Futebol</span></a>
@@ -251,6 +253,98 @@ $v    = '?v=' . (@filemtime(__DIR__ . '/admin.js') ?: 1);
               </div>
             </div>
             <p class="vis-nota">O contador é do próprio site: não usa Google Analytics. O endereço IP não é guardado; a cidade é aproximada (pela rede de internet) e pode aparecer a cidade do provedor. Robôs de busca e prévias de link não entram na conta. O histórico fica guardado por 400 dias.</p>
+          </div>
+        </section>
+
+        <!-- Notícias -->
+        <section class="tab" data-tab="noticias" hidden>
+          <div id="ntListaView">
+            <div class="card">
+              <div class="card__head">
+                <div>
+                  <h2>Notícias</h2>
+                  <p class="muted">Cada notícia ganha uma página própria no site. A data, a hora e o autor (o seu nome em <a href="#conta">Minha conta</a>) entram sozinhos ao publicar.</p>
+                </div>
+                <button type="button" class="btn btn--primary" id="ntNova">+ Nova notícia</button>
+              </div>
+              <div class="ntl-filtros">
+                <div class="seg" id="ntFiltro">
+                  <button type="button" data-f="todas" class="is-on">Todas</button>
+                  <button type="button" data-f="pub">Publicadas</button>
+                  <button type="button" data-f="rasc">Rascunhos</button>
+                </div>
+                <input type="search" id="ntBusca" placeholder="Procurar notícia…" aria-label="Procurar notícia">
+              </div>
+              <div class="ntl" id="ntAdminLista"></div>
+            </div>
+          </div>
+
+          <div id="ntEditor" hidden>
+            <div class="nted__topo">
+              <button type="button" class="btn btn--ghost btn--sm" id="ntVoltar">← Voltar para a lista</button>
+              <span class="nted__estado" id="ntEstado"></span>
+            </div>
+            <div class="nted">
+              <div class="card nted__main">
+                <label>Título <small id="ntTituloConta">0/160</small>
+                  <textarea id="ntTitulo" rows="2" maxlength="160" placeholder="Ex.: Feira da agricultura familiar movimenta o centro neste sábado"></textarea></label>
+                <label>Subtítulo <small>(a "linha fina" que aparece abaixo do título)</small>
+                  <textarea id="ntSub" rows="2" maxlength="300" placeholder="Resumo em uma ou duas frases"></textarea></label>
+                <div class="nted__texto">
+                  <div class="nted__barra" role="toolbar" aria-label="Formatação">
+                    <span>Texto da notícia</span>
+                    <button type="button" data-fmt="negrito" title="Negrito (**texto**)"><b>N</b> Negrito</button>
+                    <button type="button" data-fmt="intertitulo" title="Intertítulo (## Título)">T Intertítulo</button>
+                    <button type="button" data-fmt="citacao" title="Citação (> fala)">❝ Citação</button>
+                  </div>
+                  <textarea id="ntTexto" rows="18" maxlength="30000" placeholder="Escreva a notícia aqui. Deixe uma linha em branco entre os parágrafos."></textarea>
+                  <p class="nted__dica">Deixe uma <strong>linha em branco</strong> entre os parágrafos. Links (https://…) viram clicáveis.</p>
+                </div>
+              </div>
+              <aside class="nted__side">
+                <div class="card">
+                  <h3>Publicação</h3>
+                  <ul class="nted__info" id="ntInfo"></ul>
+                  <div class="nted__acoes">
+                    <button type="button" class="btn btn--primary btn--block" id="ntPublicar">Publicar agora</button>
+                    <button type="button" class="btn btn--soft btn--block" id="ntRascunho">Salvar como rascunho</button>
+                    <a class="btn btn--ghost btn--block" id="ntVer" href="#" target="_blank" rel="noopener" hidden>Ver no site ↗</a>
+                    <button type="button" class="btn btn--link" id="ntExcluir" hidden>Excluir notícia</button>
+                  </div>
+                </div>
+                <div class="card">
+                  <h3>Imagem de capa</h3>
+                  <label class="nted__capa" id="ntCapa" title="Enviar imagem">
+                    <span class="nted__capa-vazia"><svg viewBox="0 0 24 24"><path d="M9 3 7.2 5H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3.2L15 3zm3 5a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg>Clique para enviar<br><small>JPG, PNG ou WEBP · horizontal (16:9)</small></span>
+                    <img alt="" hidden>
+                    <input type="file" accept="image/png,image/jpeg,image/webp" hidden>
+                  </label>
+                  <button type="button" class="btn btn--link" id="ntSemCapa" hidden>Remover imagem</button>
+                  <label>Legenda / crédito da foto <input id="ntLegenda" maxlength="200" placeholder="Ex.: Foto: Assessoria / Prefeitura"></label>
+                </div>
+                <div class="card">
+                  <h3>Categoria</h3>
+                  <input id="ntCat" maxlength="30" list="ntCats" placeholder="Ex.: Cidade" aria-label="Categoria">
+                  <datalist id="ntCats"></datalist>
+                  <div class="nted__cats" id="ntCatsSug"></div>
+                </div>
+              </aside>
+            </div>
+          </div>
+        </section>
+
+        <!-- Mais tocadas -->
+        <section class="tab" data-tab="tocadas" hidden>
+          <div class="card">
+            <div class="card__head">
+              <div>
+                <h2>Mais tocadas</h2>
+                <p class="muted">As 5 músicas do ranking da rádio. Coloque a foto do cantor, o nome da música e um trecho em áudio (MP3) para o ouvinte dar o play no site. Depois clique em <strong>Salvar alterações</strong>.</p>
+              </div>
+              <button type="button" class="btn btn--primary" id="addTocada">+ Adicionar música</button>
+            </div>
+            <div class="tcl" id="listaTocadas"></div>
+            <p class="tcl__dica" id="tclDica"></p>
           </div>
         </section>
 

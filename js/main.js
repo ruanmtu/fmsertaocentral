@@ -70,6 +70,8 @@
   /* ---------- Player ---------- */
   var audio = new Audio();
   audio.preload = "none";
+  audio.hidden = true;
+  document.body.appendChild(audio); // no documento, para o contador de visitas ver o play
   var status = $("#playerStatus");
   var volume = $("#volume");
   var state = "stopped"; // stopped | loading | playing
@@ -81,6 +83,7 @@
     $$(".play-label").forEach(function (el) { el.textContent = s === "stopped" ? "Ouvir ao vivo" : "Pausar"; });
   }
   function play() {
+    pararMusica();
     var url = site.geral.streamUrl;
     if (!url) { setState("stopped", "Transmissão on-line em breve"); return; }
     setState("loading", "Conectando…");
@@ -118,6 +121,7 @@
   if (canal) {
     canal.onmessage = function (e) {
       var m = e.data || {};
+      if (m.t === "tocando" && m.de === "janela") pararMusica();
       if (m.t === "tocando" && m.de === "janela" && state !== "stopped") {
         stop();
         setState("stopped", "Tocando na janela do player");
@@ -556,6 +560,115 @@
     atualizarSetas();
   }
 
+  /* ---------- Notícias (últimas 4) e Mais tocadas ---------- */
+  var ntLista = [];
+  function dataCurta(iso) {
+    var d = new Date(iso);
+    if (isNaN(d)) return "";
+    var hoje = new Date(); hoje.setHours(0, 0, 0, 0);
+    var hora = String(d.getHours()).padStart(2, "0") + "h" + String(d.getMinutes()).padStart(2, "0");
+    if (d >= hoje) return "Hoje, " + hora;
+    if (d >= hoje - 864e5) return "Ontem, " + hora;
+    return d.toLocaleDateString("pt-BR") + " · " + hora;
+  }
+  function cardNoticia(n) {
+    var img = safeImg(n.imagem)
+      ? '<img src="' + esc(n.imagem) + '" alt="" loading="lazy">'
+      : '<span class="nt-card__semimg" aria-hidden="true"><img src="assets/img/icon-192.png" alt=""></span>';
+    return '<article class="nt-card"><a href="noticia.php?n=' + encodeURIComponent(n.slug) + '" class="nt-card__link">' +
+      '<div class="nt-card__img">' + img + (n.categoria ? '<span class="nt-cat">' + esc(n.categoria) + "</span>" : "") + "</div>" +
+      '<div class="nt-card__body"><h3>' + esc(n.titulo) + "</h3>" + (n.subtitulo ? "<p>" + esc(n.subtitulo) + "</p>" : "") +
+      '<span class="nt-meta"><time datetime="' + esc(n.criado) + '">' + esc(n.quando || dataCurta(n.criado)) + "</time>" +
+      (n.autor ? " · Por " + esc(n.autor) : "") + "</span></div></a></article>";
+  }
+  function renderNoticiasHome() {
+    var bloco = $("#ntBloco"), grade = $("#ntGrade");
+    bloco.hidden = !ntLista.length;
+    grade.classList.toggle("is-um", ntLista.length === 1);
+    grade.innerHTML = ntLista.map(cardNoticia).join("");
+    layoutNt();
+  }
+  function layoutNt() {
+    var temNt = !$("#ntBloco").hidden, temTop = !$("#mais-tocadas").hidden;
+    $("#noticias").hidden = !temNt && !temTop;
+    $("#homeNt").classList.toggle("is-so-noticias", temNt && !temTop);
+    $("#homeNt").classList.toggle("is-so-tocadas", !temNt && temTop);
+  }
+  function carregarNoticias() {
+    fetch("noticias.php?formato=json&limite=4&t=" + Date.now(), { cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (j) { ntLista = (j && j.lista) || []; renderNoticiasHome(); })
+      .catch(function () { ntLista = []; renderNoticiasHome(); });
+  }
+
+  // Mais tocadas: um trecho de cada música; nunca toca junto com a rádio ao vivo.
+  var musica = new Audio(), musicaAtual = -1;
+  musica.preload = "none";
+  function safeAudio(src) {
+    return /^uploads\/[a-f0-9]+\.(mp3|m4a|aac|ogg|oga|wav)$/.test(src || "") || /^https:\/\/[^\s"'<>]+$/i.test(src || "") ? src : "";
+  }
+  var icoPlay = '<svg class="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>';
+  var icoPausa = '<svg class="i-pausa" viewBox="0 0 24 24"><path d="M6 4h4v16H6zm8 0h4v16h-4z"/></svg>';
+  var icoNota = '<svg viewBox="0 0 24 24"><path d="M19 3v12.5a3.5 3.5 0 1 1-2-3.16V7l-8 1.6v8.9a3.5 3.5 0 1 1-2-3.16V5.4z"/></svg>';
+  function tocadas() {
+    return (site.maisTocadas || []).filter(function (m) { return m && (m.musica || m.artista); }).slice(0, 5);
+  }
+  function renderTocadas() {
+    var lista = tocadas(), box = $("#topLista");
+    pararMusica();
+    $("#mais-tocadas").hidden = !lista.length;
+    box.innerHTML = lista.map(function (m, i) {
+      var foto = safeImg(m.foto)
+        ? '<img class="top__foto" src="' + esc(m.foto) + '" alt="' + esc(m.artista) + '" loading="lazy">'
+        : '<span class="top__foto top__foto--vazia">' + icoNota + "</span>";
+      var tem = !!safeAudio(m.audio);
+      return '<li class="top__item" data-i="' + i + '"><span class="top__pos">' + (i + 1) + "</span>" + foto +
+        '<div class="top__txt"><strong>' + esc(m.musica || "Música") + "</strong><span>" + esc(m.artista || "") + '</span><span class="top__barra"><i></i></span></div>' +
+        '<button type="button" class="top__play"' + (tem ? "" : " disabled") + ' aria-label="' + (tem ? "Ouvir " : "Sem áudio: ") + esc(m.musica) + '">' + icoPlay + icoPausa + "</button></li>";
+    }).join("");
+    $$(".top__play", box).forEach(function (b) {
+      b.addEventListener("click", function () { tocarMusica(+b.closest(".top__item").dataset.i); });
+    });
+    layoutNt();
+  }
+  function marcarTocando() {
+    $$("#topLista .top__item").forEach(function (li) {
+      var on = +li.dataset.i === musicaAtual;
+      li.classList.toggle("is-tocando", on && !musica.paused);
+      li.classList.toggle("is-carregando", on && musica.dataset.carregando === "1");
+      var b = $(".top__play", li);
+      if (b && !b.disabled) b.setAttribute("aria-label", (on && !musica.paused ? "Pausar " : "Ouvir ") + ($("strong", li).textContent));
+    });
+  }
+  function pararMusica() {
+    if (musicaAtual === -1) return;
+    musica.pause();
+    musicaAtual = -1;
+    musica.dataset.carregando = "";
+    marcarTocando();
+  }
+  function tocarMusica(i) {
+    var m = tocadas()[i];
+    if (!m) return;
+    if (i === musicaAtual && !musica.paused) { pararMusica(); return; }
+    if (state !== "stopped") stop();                       // pausa a rádio ao vivo
+    if (canal) canal.postMessage({ t: "tocando", de: "site" }); // e a janela do player
+    if (i !== musicaAtual) { musica.src = safeAudio(m.audio); }
+    musicaAtual = i;
+    musica.volume = parseFloat(volume.value) || 1;
+    musica.dataset.carregando = "1";
+    marcarTocando();
+    musica.play().catch(function () { musica.dataset.carregando = ""; pararMusica(); });
+  }
+  musica.addEventListener("playing", function () { musica.dataset.carregando = ""; marcarTocando(); });
+  musica.addEventListener("pause", marcarTocando);
+  musica.addEventListener("ended", function () { pararMusica(); });
+  musica.addEventListener("error", function () { if (musicaAtual !== -1) pararMusica(); });
+  musica.addEventListener("timeupdate", function () {
+    var li = $('#topLista .top__item[data-i="' + musicaAtual + '"] .top__barra i');
+    if (li && musica.duration) li.style.width = (musica.currentTime / musica.duration) * 100 + "%";
+  });
+
   /* ---------- Carregar conteúdo do painel ---------- */
   function aplicar(d) {
     if (d && typeof d === "object") {
@@ -569,6 +682,7 @@
     renderTicker();
     renderAnuncios();
     renderFutebol();
+    renderTocadas();
     initSponsors();
     animar();
   }
@@ -578,6 +692,7 @@
       return r.json();
     });
   }
+  carregarNoticias();
   buscar("data/site.json")
     .catch(function () { return buscar("data/site.default.json"); })
     .then(aplicar)

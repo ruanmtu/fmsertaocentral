@@ -23,6 +23,8 @@
 
   /* ---------- áudio ---------- */
   var audio = new Audio();
+  audio.hidden = true;
+  document.body.appendChild(audio); // no documento, para o contador de visitas ver o play
   audio.preload = "none";
   var state = "stopped";
   var vol = $("#pwVolume");

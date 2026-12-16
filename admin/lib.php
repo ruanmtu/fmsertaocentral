@@ -253,6 +253,14 @@ function upload_field($v): string
     return preg_match('~^uploads/[a-f0-9]{16,40}\.(jpg|png|webp|gif)$~', $v) ? $v : '';
 }
 
+/** Áudio das "mais tocadas": arquivo enviado pelo painel ou link https direto. */
+function audio_field($v): string
+{
+    $v = str_field($v, 500);
+    if (preg_match('~^uploads/[a-f0-9]{16,40}\.(mp3|m4a|aac|ogg|oga|wav)$~', $v)) return $v;
+    return preg_match('~^https://[^\s"\'<>]+$~i', $v) && filter_var($v, FILTER_VALIDATE_URL) ? $v : '';
+}
+
 function date_field($v): string
 {
     $v = str_field($v, 10);
@@ -344,6 +352,12 @@ function sanitize_site(array $in): array
             'ctaTitulo' => str_field($in['apoiadoresTexto']['ctaTitulo'] ?? '', 100),
             'ctaTexto'  => str_field($in['apoiadoresTexto']['ctaTexto'] ?? '', 400),
         ],
+        'maisTocadas' => list_field($in['maisTocadas'] ?? [], fn($m) => [
+            'musica'  => str_field($m['musica'] ?? '', 80),
+            'artista' => str_field($m['artista'] ?? '', 80),
+            'foto'    => upload_field($m['foto'] ?? ''),
+            'audio'   => audio_field($m['audio'] ?? ''),
+        ], 10),
         'contato' => [
             'telefone'     => str_field($in['contato']['telefone'] ?? '', 40),
             'email'        => filter_var(str_field($in['contato']['email'] ?? '', 120), FILTER_VALIDATE_EMAIL) ?: '',
@@ -378,6 +392,7 @@ function sanitize_site(array $in): array
         'radio'      => !empty($j['radio']),
     ], 300), fn($j) => $j['data'] !== '' && ($j['casa']['nome'] !== '' || $j['fora']['nome'] !== '')));
     $site['anuncios']   = array_values(array_filter($site['anuncios'], fn($a) => $a['titulo'] !== '' || $a['imagem'] !== ''));
+    $site['maisTocadas'] = array_values(array_filter($site['maisTocadas'], fn($m) => $m['musica'] !== '' || $m['artista'] !== ''));
     return $site;
 }
 
@@ -421,6 +436,55 @@ function handle_upload(array $file): string
     $name = bin2hex(random_bytes(12)) . '.' . $types[$mime];
     if (!move_uploaded_file($file['tmp_name'], UPLOAD_DIR . '/' . $name)) {
         json_out(['erro' => 'Não foi possível salvar a imagem. Verifique as permissões da pasta "uploads".'], 500);
+    }
+    @chmod(UPLOAD_DIR . '/' . $name, 0644);
+    return UPLOAD_URL . $name;
+}
+
+/* ---------- Upload de áudio (mais tocadas) ---------- */
+
+const MAX_AUDIO = 15 * 1024 * 1024; // 15 MB
+
+function ini_bytes(string $k): int
+{
+    $v = trim((string) ini_get($k));
+    if ($v === '') return 0;
+    $n = (int) $v;
+    return match (strtolower(substr($v, -1))) { 'g' => $n * 1073741824, 'm' => $n * 1048576, 'k' => $n * 1024, default => $n };
+}
+
+function limite_audio(): int
+{
+    $l = MAX_AUDIO;
+    foreach (['upload_max_filesize', 'post_max_size'] as $k) { $b = ini_bytes($k); if ($b > 0) $l = min($l, $b); }
+    return $l;
+}
+
+function handle_audio_upload(?array $file): string
+{
+    $mb = round(limite_audio() / 1048576, 1);
+    if (!$file || ($file['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_OK) {
+        $grande = !$file || in_array($file['error'] ?? 0, [UPLOAD_ERR_INI_SIZE, UPLOAD_ERR_FORM_SIZE], true);
+        json_out(['erro' => $grande ? "Arquivo de áudio muito grande (máximo {$mb} MB). Use um trecho menor da música." : 'Falha no envio do áudio.'], 400);
+    }
+    if ($file['size'] > limite_audio()) json_out(['erro' => "Arquivo de áudio muito grande (máximo {$mb} MB). Use um trecho menor da música."], 400);
+    $types = [
+        'audio/mpeg' => 'mp3', 'audio/mp3' => 'mp3', 'audio/x-mpeg' => 'mp3', 'audio/mp4' => 'm4a', 'audio/x-m4a' => 'm4a',
+        'audio/aac' => 'aac', 'audio/x-hx-aac-adts' => 'aac', 'audio/ogg' => 'ogg', 'audio/wav' => 'wav', 'audio/x-wav' => 'wav',
+        'video/mp4' => 'm4a', 'application/octet-stream' => '',
+    ];
+    $mime = (new finfo(FILEINFO_MIME_TYPE))->file($file['tmp_name']);
+    $ext  = $types[$mime] ?? null;
+    if ($ext === '') {
+        // alguns MP3 sem cabeçalho ID3 são lidos como "octet-stream": confere a assinatura do arquivo
+        $ini = (string) file_get_contents($file['tmp_name'], false, null, 0, 4);
+        $ext = (str_starts_with($ini, 'ID3') || (strlen($ini) > 1 && ord($ini[0]) === 0xFF && (ord($ini[1]) & 0xE0) === 0xE0)) ? 'mp3' : null;
+    }
+    if (!$ext) json_out(['erro' => 'Formato de áudio não aceito. Envie MP3, M4A, OGG ou WAV.'], 400);
+    if (!is_dir(UPLOAD_DIR)) @mkdir(UPLOAD_DIR, 0755, true);
+    $name = bin2hex(random_bytes(12)) . '.' . $ext;
+    if (!move_uploaded_file($file['tmp_name'], UPLOAD_DIR . '/' . $name)) {
+        json_out(['erro' => 'Não foi possível salvar o áudio. Verifique as permissões da pasta "uploads".'], 500);
     }
     @chmod(UPLOAD_DIR . '/' . $name, 0644);
     return UPLOAD_URL . $name;

@@ -28,13 +28,13 @@
   var utm = "";
   try { utm = new URLSearchParams(location.search).get("utm_source") || ""; } catch (e) {}
 
-  enviar({ k: "v", id: id, vi: vi, n: novo, p: location.pathname, r: document.referrer || "", u: utm });
+  enviar({ k: "v", id: id, vi: vi, n: novo, p: location.pathname + (/noticia\.php$/.test(location.pathname) && new URLSearchParams(location.search).get("n") ? "?n=" + new URLSearchParams(location.search).get("n") : ""), r: document.referrer || "", u: utm });
 
   /* Tempo ouvindo a rádio (qualquer <audio> da página). */
   var ouvindo = 0, desde = 0, avisouPlay = false;
   function parar() { if (desde) { ouvindo += Date.now() - desde; desde = 0; } }
   document.addEventListener("playing", function (e) {
-    if (!e.target || e.target.tagName !== "AUDIO") return;
+    if (!e.target || e.target.tagName !== "AUDIO" || e.target.hasAttribute("data-previa")) return;
     if (!desde) desde = Date.now();
     if (!avisouPlay) { avisouPlay = true; enviar({ k: "p", id: id }); }
   }, true);
