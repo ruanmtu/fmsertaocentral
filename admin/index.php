@@ -39,7 +39,7 @@ $v    = '?v=' . (@filemtime(__DIR__ . '/admin.js') ?: 1);
     <div class="auth__shell">
       <!-- Vitrine da marca (só no computador) -->
       <section class="auth__hero">
-        <img src="../assets/img/logo-contorno.webp" alt="FM Sertão Central 104,9" class="auth__hero-logo" width="200" height="70">
+        <img src="../assets/img/logo-contorno.webp?v=2" alt="FM Sertão Central 104,9" class="auth__hero-logo" width="200" height="70">
         <div class="auth__art" aria-hidden="true">
           <span class="auth__ring"></span><span class="auth__ring auth__ring--2"></span><span class="auth__ring auth__ring--3"></span>
           <img src="../assets/img/icon-512.png" alt="" width="150" height="150">
@@ -56,7 +56,7 @@ $v    = '?v=' . (@filemtime(__DIR__ . '/admin.js') ?: 1);
 
       <!-- Formulário -->
       <form class="auth__card" id="authForm" data-acao="<?= $modo === 'criar' ? 'criar-conta' : 'login' ?>">
-        <img src="../assets/img/logo-contorno.webp" alt="FM Sertão Central 104,9" class="auth__logo" width="240" height="84">
+        <img src="../assets/img/logo-contorno.webp?v=2" alt="FM Sertão Central 104,9" class="auth__logo" width="240" height="84">
         <span class="auth__kicker"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1 3 5v6c0 5.5 3.8 10.7 9 12 5.2-1.3 9-6.5 9-12V5z"/></svg>Área restrita</span>
         <?php if ($modo === 'criar'): ?>
           <h1>Bem-vindo ao painel</h1>
@@ -130,7 +130,7 @@ $v    = '?v=' . (@filemtime(__DIR__ . '/admin.js') ?: 1);
 
     <div class="main">
       <header class="topbar">
-        <a href="../" target="_blank" rel="noopener" class="topbar__logo" title="Abrir o site"><img src="../assets/img/logo-contorno.webp" alt="FM Sertão Central 104,9" width="137" height="48"></a>
+        <a href="../" target="_blank" rel="noopener" class="topbar__logo" title="Abrir o site"><img src="../assets/img/logo-contorno.webp?v=2" alt="FM Sertão Central 104,9" width="137" height="48"></a>
         <div class="topbar__title"><small>Painel de gestão</small><h1 id="pageTitle">Início</h1></div>
         <span class="status" id="saveStatus"></span>
         <button class="btn btn--primary" id="btnSalvar" disabled>Salvar alterações</button>
