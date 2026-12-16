@@ -198,7 +198,14 @@
       var card = $$(".feature")[i];
       if (!card) return;
       if (d.titulo) $("h3", card).textContent = d.titulo;
-      if (d.texto) $("p", card).textContent = d.texto;
+      // textos antigos (padrão) aparecem na versão curta
+      var curtos = {
+        "Programação sem parar, do amanhecer à madrugada.": "Programação sem parar, de dia e de noite.",
+        "As notícias que importam para a nossa gente, em primeira mão.": "As notícias da nossa região em primeira mão.",
+        "Mande seu recado e peça aquela música que marca o seu dia.": "Mande seu recado e peça a sua música.",
+        "No rádio, no celular ou no computador — sempre com você.": "No rádio, no celular ou no computador."
+      };
+      if (d.texto) $("p", card).textContent = curtos[d.texto] || d.texto;
     });
 
     if ("mediaSession" in navigator) {

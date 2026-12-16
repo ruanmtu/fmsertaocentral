@@ -12,19 +12,19 @@
   "destaques": [
     {
       "titulo": "24 horas no ar",
-      "texto": "Programação sem parar, do amanhecer à madrugada."
+      "texto": "Programação sem parar, de dia e de noite."
     },
     {
       "titulo": "Jornalismo regional",
-      "texto": "As notícias que importam para a nossa gente, em primeira mão."
+      "texto": "As notícias da nossa região em primeira mão."
     },
     {
       "titulo": "Sua música, seu pedido",
-      "texto": "Mande seu recado e peça aquela música que marca o seu dia."
+      "texto": "Mande seu recado e peça a sua música."
     },
     {
       "titulo": "Ouça onde estiver",
-      "texto": "No rádio, no celular ou no computador — sempre com você."
+      "texto": "No rádio, no celular ou no computador."
     }
   ],
   "anuncios": [
@@ -381,5 +381,5 @@
     "x": "https://x.com/fmsertaocentral",
     "youtube": ""
   },
-  "grade": 7
+  "grade": 8
 }

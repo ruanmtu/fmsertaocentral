@@ -147,7 +147,7 @@ function read_site(): array
  * troca programação e locutores pelos do modelo (site.default.json) uma única vez.
  * Fotos já enviadas são mantidas para locutores de mesmo nome.
  */
-const GRADE_ATUAL = 7; // 2 = programação e locutores, 3 = contato e redes, 4 = logos 16:9 e destaque, 5 = slogan, 6 = Refis, 7 = chamada do Refis
+const GRADE_ATUAL = 8; // 8 = textos curtos dos destaques, 2 = programação e locutores, 3 = contato e redes, 4 = logos 16:9 e destaque, 5 = slogan, 6 = Refis, 7 = chamada do Refis
 
 function precisa_grade(array $site): bool
 {
@@ -201,6 +201,19 @@ function aplicar_grade(array $site): array
         foreach ($site['anuncios'] ?? [] as $i => $a) {
             $ehRefis = ($a['imagem'] ?? '') === 'uploads/5aef3f5390b1ae3834b788b0.webp' || stripos((string) ($a['titulo'] ?? ''), 'refis') !== false;
             if ($ehRefis && ($a['etiqueta'] ?? '') === '') $site['anuncios'][$i]['etiqueta'] = 'Oportunidade';
+        }
+    }
+    if ($versao < 8) {
+        // textos dos destaques mais curtos (só troca se ainda estiver o texto padrão antigo)
+        $curtos = [
+            'Programação sem parar, do amanhecer à madrugada.' => 'Programação sem parar, de dia e de noite.',
+            'As notícias que importam para a nossa gente, em primeira mão.' => 'As notícias da nossa região em primeira mão.',
+            'Mande seu recado e peça aquela música que marca o seu dia.' => 'Mande seu recado e peça a sua música.',
+            'No rádio, no celular ou no computador — sempre com você.' => 'No rádio, no celular ou no computador.',
+        ];
+        foreach ($site['destaques'] ?? [] as $i => $d) {
+            $t = (string) ($d['texto'] ?? '');
+            if (isset($curtos[$t])) $site['destaques'][$i]['texto'] = $curtos[$t];
         }
     }
     if ($versao >= 2) { $site['grade'] = GRADE_ATUAL; return $site; }
