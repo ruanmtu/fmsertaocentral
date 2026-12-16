@@ -1005,7 +1005,7 @@ section[data-tab=contato] .footer { margin-top: .6rem; border-radius: 22px; over
     width: 100%; min-height: 100vh; min-height: 100dvh; border-radius: 0; border: 0; box-shadow: none; background: none;
     backdrop-filter: none; -webkit-backdrop-filter: none; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
   }
-  .auth__hero { padding: 3.6rem 4.2rem 0; min-height: 100vh; min-height: 100dvh; }
+  .auth__hero { padding: 2.4rem 4.2rem 0; min-height: 100vh; min-height: 100dvh; }
   .auth__card { padding: 3rem clamp(3rem, 7vw, 7.5rem); min-height: 100vh; min-height: 100dvh; justify-content: center; }
   .auth__card h1 { font-size: 2.3rem; }
   .auth__card .muted { font-size: 1.02rem; }
@@ -1035,7 +1035,7 @@ section[data-tab=contato] .footer { margin-top: .6rem; border-radius: 22px; over
   .auth__feats li:hover { transform: translateX(6px); border-color: rgba(246, 195, 59, .4); background: rgba(246, 195, 59, .06); }
   .auth__feats svg { width: 40px; height: 40px; padding: 10px; border-radius: 13px; }
   .auth__eq { height: 110px; opacity: .55; padding-top: 0; }
-  .auth__art { width: 380px; height: 380px; right: 2.4rem; top: 2rem; }
+  .auth__art { width: 340px; height: 340px; right: 2.4rem; top: 1rem; }
   .auth__art img { width: 170px; height: 170px; }
-  .auth__hero-logo { width: 220px; }
+  .auth__hero-logo { width: 200px; }
 }
