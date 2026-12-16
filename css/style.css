@@ -191,11 +191,20 @@ svg { fill: currentColor; }
 .hero__content { padding-top: 0; margin-top: -1.5rem; }
 .hero h1 { position: relative; isolation: isolate; width: fit-content; max-width: 100%; }
 .hero h1 > span, .hero h1 > em { position: relative; z-index: 1; }
+/* Símbolo da marca como emblema flutuante no canto do título (sem o nome da rádio) */
 .hero__marca {
-  position: absolute; z-index: 0; right: 3%; top: -.62em;
-  width: clamp(62px, 1.55em, 96px); height: auto; opacity: .3;
-  pointer-events: none; user-select: none; transform: rotate(-6deg);
+  position: absolute; z-index: 0; right: -.1em; top: -.95em;
+  width: clamp(92px, 9.5vw, 150px); height: auto; opacity: .95;
+  pointer-events: none; user-select: none;
+  transform: rotate(-8deg);
+  filter: drop-shadow(0 18px 28px rgba(34, 163, 90, .35)) drop-shadow(0 0 40px rgba(246, 195, 59, .18));
+  animation: marca-float 7s ease-in-out infinite;
 }
+@keyframes marca-float {
+  0%, 100% { transform: rotate(-8deg) translateY(0); }
+  50% { transform: rotate(-5deg) translateY(-10px); }
+}
+@media (prefers-reduced-motion: reduce) { .hero__marca { animation: none; } }
 .hero__actions { display: flex; flex-wrap: wrap; gap: .8rem; }
 .hero__actions .i-play, .hero__actions .i-pause { width: 20px; height: 20px; }
 
