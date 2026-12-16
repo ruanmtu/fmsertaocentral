@@ -624,6 +624,8 @@ a.tick:hover img { transform: translateY(-3px) scale(1.04); }
 #apoiadores .sponsor:not(.sponsor--master) .sponsor__cat { color: var(--gold); }
 #apoiadores .sponsor:not(.sponsor--master) .sponsor__body p { color: rgba(255, 255, 255, .7); }
 #apoiadores .sponsor:not(.sponsor--master) .sponsor__body::before { background: linear-gradient(90deg, var(--gold), var(--gold-2)); }
+/* um toque de degradê dourado no canto da área de texto */
+#apoiadores .sponsor:not(.sponsor--master) .sponsor__body { background: linear-gradient(135deg, rgba(246, 195, 59, .16), transparent 70%); }
 #apoiadores .sponsor__logo { background: #0b2416; }
 #apoiadores .sponsor__logo img { width: calc(100% + 2px); height: calc(100% + 2px); }
 #apoiadores .sponsor:hover { box-shadow: 0 26px 50px -22px rgba(34, 163, 90, .45); border-color: rgba(34, 163, 90, .4); }
