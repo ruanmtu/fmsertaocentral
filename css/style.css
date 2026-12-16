@@ -144,7 +144,8 @@ svg { fill: currentColor; }
   .hsearch { width: 42px; height: 42px; padding: 0; justify-content: flex-end; flex: none; margin-left: auto; border-color: transparent; background: none; }
   .hsearch input { width: 0; flex: 0 0 0; padding: 0; opacity: 0; transition: width .25s var(--ease), opacity .2s; }
   .hsearch button { width: 40px; height: 40px; }
-  .hsearch:focus-within, .hsearch:has(input:not(:placeholder-shown)) { width: min(220px, 56vw); padding: 0 .2rem 0 1rem; border-color: var(--line-2); background: rgba(255, 255, 255, .05); }
+  /* aberta: ocupa só o espaço que sobra ao lado da logo, sem passar da borda da tela */
+  .hsearch:focus-within, .hsearch:has(input:not(:placeholder-shown)) { width: auto; flex: 1 1 0; min-width: 0; max-width: 240px; padding: 0 .2rem 0 1rem; border-color: var(--line-2); background: rgba(255, 255, 255, .05); }
   .hsearch:focus-within input { width: auto; flex: 1; opacity: 1; }
 }
 
