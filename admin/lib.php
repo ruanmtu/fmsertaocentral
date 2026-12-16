@@ -179,7 +179,8 @@ function aplicar_grade(array $site): array
         $refis = 'uploads/5aef3f5390b1ae3834b788b0.webp';
         $tem = false;
         foreach ($site['anuncios'] ?? [] as $i => $a) {
-            if (($a['imagem'] ?? '') === $refis) $tem = true;
+            // já existe um Refis cadastrado no painel (ou qualquer destaque com arte): não duplica
+            if (($a['imagem'] ?? '') === $refis || stripos((string) ($a['titulo'] ?? ''), 'refis') !== false) $tem = true;
             if (($a['imagem'] ?? '') === '' && ($a['titulo'] ?? '') === 'Sua marca em destaque para todo o Sertão Central') $site['anuncios'][$i]['ativo'] = false;
         }
         if (!$tem) {
@@ -198,7 +199,8 @@ function aplicar_grade(array $site): array
     }
     if ($versao < 7) {
         foreach ($site['anuncios'] ?? [] as $i => $a) {
-            if (($a['imagem'] ?? '') === 'uploads/5aef3f5390b1ae3834b788b0.webp' && ($a['etiqueta'] ?? '') === '') $site['anuncios'][$i]['etiqueta'] = 'Oportunidade';
+            $ehRefis = ($a['imagem'] ?? '') === 'uploads/5aef3f5390b1ae3834b788b0.webp' || stripos((string) ($a['titulo'] ?? ''), 'refis') !== false;
+            if ($ehRefis && ($a['etiqueta'] ?? '') === '') $site['anuncios'][$i]['etiqueta'] = 'Oportunidade';
         }
     }
     if ($versao >= 2) { $site['grade'] = GRADE_ATUAL; return $site; }
