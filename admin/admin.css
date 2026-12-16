@@ -970,3 +970,23 @@ section[data-tab=contato] .footer { margin-top: .6rem; border-radius: 22px; over
   .rail:hover .rail__busca input, .rail:focus-within .rail__busca input, .rail.is-aberto .rail__busca input { display: block; }
   .rail:hover .rail__busca svg, .rail:focus-within .rail__busca svg, .rail.is-aberto .rail__busca svg { margin: 0 17px; }
 }
+
+/* reprodutor próprio do trecho (no lugar do controle branco do navegador) */
+.tcl__audio--pronto { display: flex; align-items: center; gap: .8rem; padding: .55rem .6rem .55rem .55rem; border-radius: 18px; background: rgba(0, 0, 0, .3); border: 1px solid var(--line-2); flex-wrap: nowrap; }
+.tcl__audio--pronto audio { display: none; }
+.tcl__play {
+  width: 44px; height: 44px; flex: none; border-radius: 50%; border: 0; cursor: pointer; display: grid; place-items: center;
+  background: var(--gold); color: var(--ink); box-shadow: var(--glow-gold); transition: transform .2s var(--ease), background .2s;
+}
+.tcl__play:hover { transform: scale(1.06); background: #ffd257; }
+.tcl__play svg { width: 18px; height: 18px; fill: currentColor; margin-left: 2px; }
+.tcl__play.is-tocando svg { margin-left: 0; }
+.tcl__faixa { flex: 1; min-width: 0; display: grid; gap: .45rem; }
+.tcl__progresso { position: relative; height: 8px; border-radius: 999px; background: rgba(255, 255, 255, .1); cursor: pointer; overflow: hidden; }
+.tcl__progresso i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 999px; background: linear-gradient(90deg, var(--green), var(--gold)); transition: width .15s linear; }
+.tcl__progresso:hover { height: 10px; }
+.tcl__tempo { display: flex; align-items: center; justify-content: space-between; gap: .6rem; font: 700 .74rem var(--font-head); color: var(--muted); font-variant-numeric: tabular-nums; }
+.tcl__tempo .tcl__arq { color: var(--muted); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.tcl__lixeira { width: 38px; height: 38px; border-radius: 12px; flex: none; }
+.tcl__lixeira svg { width: 17px; height: 17px; }
+.tcl__lixeira:hover { color: var(--red); border-color: rgba(255, 107, 107, .45); background: rgba(255, 107, 107, .08); }

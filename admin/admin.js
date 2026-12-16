@@ -901,6 +901,8 @@
   });
 
   var icoLixo = '<svg viewBox="0 0 24 24"><path d="M9 3h6l1 2h4v2H4V5h4zm-3 6h12l-1 12H7z"/></svg>';
+  var icoPlay = '<svg viewBox="0 0 24 24"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>';
+  var icoPausa = '<svg viewBox="0 0 24 24"><path d="M7 5h4v14H7zm6 0h4v14h-4z"/></svg>';
 
   function renderTudo() {
     preencherCampos();
@@ -1148,8 +1150,12 @@
     box.innerHTML = lista.length ? lista.map(function (m, i) {
       var foto = m.foto ? '<img src="../' + esc(m.foto) + '" alt="">' : '<span>' + icoFoto + "<small>Foto</small></span>";
       var audio = m.audio
-        ? '<div class="tcl__audio"><audio controls preload="none" src="' + esc(/^uploads\//.test(m.audio) ? "../" + m.audio : m.audio) + '"></audio>' +
-          '<span class="tcl__arq">' + esc(nomeArquivo(m.audio)) + '</span><button type="button" class="btn btn--link" data-sem-audio>Remover áudio</button></div>'
+        ? '<div class="tcl__audio tcl__audio--pronto">' +
+          '<audio preload="metadata" src="' + esc(/^uploads\//.test(m.audio) ? "../" + m.audio : m.audio) + '"></audio>' +
+          '<button type="button" class="tcl__play" data-play aria-label="Ouvir trecho" title="Ouvir trecho">' + icoPlay + '</button>' +
+          '<div class="tcl__faixa"><div class="tcl__progresso" data-progresso><i></i></div>' +
+          '<div class="tcl__tempo"><span class="tcl__arq">' + esc(nomeArquivo(m.audio)) + '</span><span data-tempo>0:00</span></div></div>' +
+          '<button type="button" class="icon-btn tcl__lixeira" data-sem-audio title="Remover áudio" aria-label="Remover áudio">' + icoLixo + '</button></div>'
         : '<div class="tcl__audio tcl__audio--vazio"><label class="btn btn--soft btn--sm">♪ Enviar áudio (MP3)<input type="file" accept="audio/mpeg,audio/mp3,audio/mp4,audio/x-m4a,audio/aac,audio/ogg,.mp3,.m4a,.ogg" hidden data-audio></label>' +
           '<span class="tcl__ou">ou</span><input data-link placeholder="cole o link https de um arquivo MP3" aria-label="Link do áudio"></div>';
       var checo = function (ok, txt) { return '<span class="tcl__chk' + (ok ? " is-ok" : "") + '">' + (ok ? "✓" : "•") + " " + txt + "</span>"; };
@@ -1189,6 +1195,26 @@
         if (!/^https:\/\/\S+$/i.test(v)) { toast("O link precisa começar com https://", true); return; }
         m.audio = v; marcar(); renderTocadas();
       });
+      var au = $("audio", el), pl = $("[data-play]", el), pg = $("[data-progresso]", el);
+      if (au && pl) {
+        var fmt = function (t) { t = Math.max(0, Math.floor(t || 0)); return Math.floor(t / 60) + ":" + String(t % 60).padStart(2, "0"); };
+        var tempo = $("[data-tempo]", el), barra = $("i", pg);
+        pl.addEventListener("click", function () {
+          if (au.paused) { $$("#listaTocadas audio").forEach(function (o) { if (o !== au) o.pause(); }); au.play(); } else au.pause();
+        });
+        au.addEventListener("play", function () { pl.innerHTML = icoPausa; pl.classList.add("is-tocando"); });
+        au.addEventListener("pause", function () { pl.innerHTML = icoPlay; pl.classList.remove("is-tocando"); });
+        au.addEventListener("ended", function () { pl.innerHTML = icoPlay; pl.classList.remove("is-tocando"); });
+        au.addEventListener("timeupdate", function () {
+          var f = au.duration ? au.currentTime / au.duration : 0;
+          barra.style.width = (f * 100) + "%"; tempo.textContent = fmt(au.currentTime);
+        });
+        au.addEventListener("loadedmetadata", function () { tempo.textContent = fmt(au.duration); });
+        pg.addEventListener("click", function (e) {
+          if (!au.duration) return;
+          var r = pg.getBoundingClientRect(); au.currentTime = au.duration * Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+        });
+      }
       var sa = $("[data-sem-audio]", el);
       if (sa) sa.addEventListener("click", function () { m.audio = ""; marcar(); renderTocadas(); });
       $("[data-up]", el).addEventListener("click", function () { moverTocada(i, -1); });
