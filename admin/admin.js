@@ -126,6 +126,7 @@
       a.classList.toggle("is-achado", !!q && ok && achou === 0);
       if (ok) achou++;
     });
+    $$(".rail__sec").forEach(function (sec) { sec.hidden = !$(".rail [data-busca]:not([hidden])", sec) && !$$("[data-busca]", sec).some(function (a) { return !a.hidden; }); });
     $("#railVazio").hidden = !q || achou > 0;
   }
   if (busca) {
@@ -893,7 +894,10 @@
     $("#contaNome").textContent = exibido;
     $("#contaUsuario").textContent = usuario;
     var p = String(exibido || "?").trim().split(/\s+/);
-    $("#contaAvatar").textContent = ((p[0] || "?")[0] + (p.length > 1 ? p[p.length - 1][0] : "")).toUpperCase();
+    var ini = ((p[0] || "?")[0] + (p.length > 1 ? p[p.length - 1][0] : "")).toUpperCase();
+    $("#contaAvatar").textContent = ini;
+    $("#railAvatar").textContent = ini;
+    $("#railNome").textContent = exibido;
   }
   fS.addEventListener("submit", function (e) {
     e.preventDefault();

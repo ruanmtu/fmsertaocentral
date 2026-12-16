@@ -107,30 +107,39 @@ $v    = '?v=' . (@filemtime(__DIR__ . '/admin.js') ?: 1);
   <!-- ===== Painel ===== -->
   <div class="layout">
     <aside class="rail" id="side" aria-label="Menu do painel">
-      <a href="#inicio" class="rail__brand" title="Início do painel">
-        <img src="../assets/img/favicon.png" alt="FM Sertão Central" width="44" height="44">
-        <span class="rail__marca"><b>FM Sertão Central</b><small>Painel de gestão</small></span>
+      <a href="#conta" class="rail__perfil" title="Minha conta">
+        <span class="rail__avatar" id="railAvatar">FM</span>
+        <span class="rail__marca"><b id="railNome">Administrador</b><small>Administrador do painel</small></span>
       </a>
       <label class="rail__busca" title="Buscar no menu">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 0 1 5.96 12.06l4.24 4.24-1.4 1.4-4.24-4.24A7.5 7.5 0 1 1 10.5 3zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11z"/></svg>
-        <input type="search" id="railBusca" placeholder="Buscar opção…" autocomplete="off" aria-label="Buscar opção do menu">
+        <input type="search" id="railBusca" placeholder="Procurar no menu…" autocomplete="off" aria-label="Buscar opção do menu">
       </label>
       <nav class="rail__nav side__nav" id="sideNav">
-        <a href="#inicio" data-tab="inicio" data-busca="início painel resumo" title="Início"><span class="rail__ico"><svg viewBox="0 0 24 24"><path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z"/></svg></span><span class="rail__txt">Início</span></a>
-        <a href="#geral" data-tab="geral" data-busca="rádio topo streaming whatsapp nome frequência slogan" title="Rádio e topo"><span class="rail__ico"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-9 9v7a2 2 0 0 0 2 2h2v-8H5v-1a7 7 0 0 1 14 0v1h-2v8h2a2 2 0 0 0 2-2v-7a9 9 0 0 0-9-9z"/></svg></span><span class="rail__txt">Rádio</span></a>
-        <a href="#destaques" data-tab="destaques" data-busca="destaques cartões cards" title="Destaques"><span class="rail__ico"><svg viewBox="0 0 24 24"><path d="M12 2 15 9l7 .6-5.3 4.6L18.3 21 12 17.3 5.7 21l1.6-6.8L2 9.6 9 9z"/></svg></span><span class="rail__txt">Destaques</span></a>
-        <a href="#publicidade" data-tab="publicidade" data-busca="em destaque anúncio publicidade refis arte banner" title="Em destaque"><span class="rail__ico"><svg viewBox="0 0 24 24"><path d="M3 10v4a1 1 0 0 0 1 1h2l4 5h2V4h-2L6 9H4a1 1 0 0 0-1 1zm13.5 2A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg><span class="count" id="countAnuncios"></span></span><span class="rail__txt">Em destaque</span></a>
-        <a href="#programacao" data-tab="programacao" data-busca="programação grade horários programas" title="Programação"><span class="rail__ico"><svg viewBox="0 0 24 24"><path d="M7 2v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2zm-2 8h14v10H5z"/></svg></span><span class="rail__txt">Programação</span></a>
-        <a href="#locutores" data-tab="locutores" data-busca="locutores apresentadores fotos" title="Locutores"><span class="rail__ico"><svg viewBox="0 0 24 24"><path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0 2c-4 0-9 2-9 5v3h18v-3c0-3-5-5-9-5z"/></svg></span><span class="rail__txt">Locutores</span></a>
-        <a href="#futebol" data-tab="futebol" data-busca="futebol jogos placar campeonato" title="Futebol: jogos"><span class="rail__ico"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 3.3 2.6 1.9-1 3h-3.2l-1-3zM5.6 8.5l2 .4 1 3.1-1.5 2.3-2.4-.3A8 8 0 0 1 5.6 8.5zm12.8 0a8 8 0 0 1 .9 5.5l-2.4.3-1.5-2.3 1-3.1zM9.8 15.6h4.4l1.3 2.2a8 8 0 0 1-7 0z"/></svg><span class="count" id="countJogos"></span></span><span class="rail__txt">Futebol</span></a>
-        <a href="#apoiadores" data-tab="apoiadores" data-busca="apoiadores patrocinadores logos empresas" title="Apoiadores"><span class="rail__ico"><svg viewBox="0 0 24 24"><path d="M12 21 3.5 12.5A5 5 0 0 1 12 5.6a5 5 0 0 1 8.5 6.9z"/></svg><span class="count" id="countApoiadores"></span></span><span class="rail__txt">Apoiadores</span></a>
-        <a href="#contato" data-tab="contato" data-busca="contato redes instagram telefone email endereço" title="Contato e redes"><span class="rail__ico"><svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5z"/></svg></span><span class="rail__txt">Contato</span></a>
+        <div class="rail__sec">
+          <p class="rail__grupo"><span>Visão geral</span></p>
+          <a href="#inicio" data-tab="inicio" data-busca="início painel resumo" title="Início"><span class="rail__ico"><svg viewBox="0 0 24 24"><path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z"/></svg></span><span class="rail__txt">Início</span></a>
+        </div>
+        <div class="rail__sec">
+          <p class="rail__grupo"><span>Site</span></p>
+          <a href="#geral" data-tab="geral" data-busca="rádio topo streaming whatsapp nome frequência slogan" title="Rádio e topo"><span class="rail__ico"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-9 9v7a2 2 0 0 0 2 2h2v-8H5v-1a7 7 0 0 1 14 0v1h-2v8h2a2 2 0 0 0 2-2v-7a9 9 0 0 0-9-9z"/></svg></span><span class="rail__txt">Rádio</span></a>
+          <a href="#destaques" data-tab="destaques" data-busca="destaques cartões cards" title="Destaques"><span class="rail__ico"><svg viewBox="0 0 24 24"><path d="M12 2 15 9l7 .6-5.3 4.6L18.3 21 12 17.3 5.7 21l1.6-6.8L2 9.6 9 9z"/></svg></span><span class="rail__txt">Destaques</span></a>
+          <a href="#publicidade" data-tab="publicidade" data-busca="em destaque anúncio publicidade refis arte banner" title="Em destaque"><span class="rail__ico"><svg viewBox="0 0 24 24"><path d="M3 10v4a1 1 0 0 0 1 1h2l4 5h2V4h-2L6 9H4a1 1 0 0 0-1 1zm13.5 2A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg><span class="count" id="countAnuncios"></span></span><span class="rail__txt">Em destaque</span></a>
+          <a href="#contato" data-tab="contato" data-busca="contato redes instagram telefone email endereço" title="Contato e redes"><span class="rail__ico"><svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5z"/></svg></span><span class="rail__txt">Contato</span></a>
+        </div>
+        <div class="rail__sec">
+          <p class="rail__grupo"><span>Conteúdo</span></p>
+          <a href="#programacao" data-tab="programacao" data-busca="programação grade horários programas" title="Programação"><span class="rail__ico"><svg viewBox="0 0 24 24"><path d="M7 2v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2zm-2 8h14v10H5z"/></svg></span><span class="rail__txt">Programação</span></a>
+          <a href="#locutores" data-tab="locutores" data-busca="locutores apresentadores fotos" title="Locutores"><span class="rail__ico"><svg viewBox="0 0 24 24"><path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0 2c-4 0-9 2-9 5v3h18v-3c0-3-5-5-9-5z"/></svg></span><span class="rail__txt">Locutores</span></a>
+          <a href="#futebol" data-tab="futebol" data-busca="futebol jogos placar campeonato" title="Futebol: jogos"><span class="rail__ico"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 3.3 2.6 1.9-1 3h-3.2l-1-3zM5.6 8.5l2 .4 1 3.1-1.5 2.3-2.4-.3A8 8 0 0 1 5.6 8.5zm12.8 0a8 8 0 0 1 .9 5.5l-2.4.3-1.5-2.3 1-3.1zM9.8 15.6h4.4l1.3 2.2a8 8 0 0 1-7 0z"/></svg><span class="count" id="countJogos"></span></span><span class="rail__txt">Futebol</span></a>
+          <a href="#apoiadores" data-tab="apoiadores" data-busca="apoiadores patrocinadores logos empresas" title="Apoiadores"><span class="rail__ico"><svg viewBox="0 0 24 24"><path d="M12 21 3.5 12.5A5 5 0 0 1 12 5.6a5 5 0 0 1 8.5 6.9z"/></svg><span class="count" id="countApoiadores"></span></span><span class="rail__txt">Apoiadores</span></a>
+        </div>
+        <p class="rail__vazio" id="railVazio" hidden>Nada encontrado.</p>
       </nav>
       <div class="rail__foot">
         <a href="#conta" data-tab="conta" class="rail__conta" data-busca="minha conta usuário senha nome perfil" title="Minha conta"><span class="rail__ico"><svg viewBox="0 0 24 24"><path d="M12 2a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 12c5 0 9 2.2 9 5v3H3v-3c0-2.8 4-5 9-5z"/></svg></span><span class="rail__txt">Minha conta</span></a>
-        <a href="../" target="_blank" rel="noopener" title="Ver o site"><span class="rail__ico"><svg viewBox="0 0 24 24"><path d="M14 3h7v7h-2V6.4l-8.3 8.3-1.4-1.4L17.6 5H14zM5 5h6v2H5v12h12v-6h2v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/></svg></span><span class="rail__txt">Ver site</span></a>
-        <button type="button" id="btnSair" title="Sair do painel"><span class="rail__ico"><svg viewBox="0 0 24 24"><path d="M10 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h5v-2H5V5h5zm6.6 4.4-1.4 1.4 2.2 2.2H9v2h8.4l-2.2 2.2 1.4 1.4L21.2 12z"/></svg></span><span class="rail__txt">Sair</span></button>
-        <p class="rail__vazio" id="railVazio" hidden>Nada encontrado.</p>
+        <a href="../" target="_blank" rel="noopener" class="rail__site" data-busca="ver site abrir" title="Ver o site"><span class="rail__ico"><svg viewBox="0 0 24 24"><path d="M14 3h7v7h-2V6.4l-8.3 8.3-1.4-1.4L17.6 5H14zM5 5h6v2H5v12h12v-6h2v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/></svg></span><span class="rail__txt">Ver site</span></a>
+        <button type="button" id="btnSair" data-busca="sair logout" title="Sair do painel"><span class="rail__ico"><svg viewBox="0 0 24 24"><path d="M10 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h5v-2H5V5h5zm6.6 4.4-1.4 1.4 2.2 2.2H9v2h8.4l-2.2 2.2 1.4 1.4L21.2 12z"/></svg></span><span class="rail__txt">Sair</span></button>
       </div>
     </aside>
 
