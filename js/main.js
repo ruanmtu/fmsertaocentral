@@ -403,6 +403,10 @@
   /* ---------- Pedido de música via WhatsApp ---------- */
   var form = $("#requestForm");
   var msg = $("#formMsg");
+  var conta = $("#recadoConta");
+  function contar() { conta.textContent = form.recado.value.length + "/300"; }
+  form.recado.addEventListener("input", contar);
+  form.addEventListener("reset", function () { setTimeout(contar, 0); });
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     var data = new FormData(form);
@@ -418,7 +422,7 @@
       msg.className = "form__msg is-error";
       return;
     }
-    var t = "*Pedido — " + nomeRadio() + " " + (site.geral.frequencia || "") + "*\n" +
+    var t = "*" + (data.get("tipo") || "Pedido") + " — " + nomeRadio() + " " + (site.geral.frequencia || "") + "*\n" +
       "Nome: " + nome + "\n" +
       (data.get("cidade") ? "Cidade: " + data.get("cidade").trim() + "\n" : "") +
       (data.get("musica") ? "Música: " + data.get("musica").trim() + "\n" : "") +

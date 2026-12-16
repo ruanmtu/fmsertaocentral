@@ -224,33 +224,45 @@
         <div class="request">
           <div class="request__text">
             <span class="eyebrow">Participe</span>
-            <h2>Peça sua música e mande seu recado</h2>
-            <p>Preencha o formulário e sua mensagem chega direto no WhatsApp do estúdio.</p>
+            <h2>Peça sua música e mande seu <em>recado</em></h2>
+            <p>Preencha o formulário e sua mensagem chega direto no WhatsApp do estúdio, pronta para ir ao ar.</p>
             <ul class="checks">
-              <li>Pedidos de música</li>
-              <li>Recados e aniversários</li>
-              <li>Sugestões de pauta</li>
+              <li><span class="checks__ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3v12.5a3.5 3.5 0 1 1-2-3.16V7l-8 1.6v8.9a3.5 3.5 0 1 1-2-3.16V5.4z"/></svg></span><span><b>Pedidos de música</b><small>A sua música tocando na 104,9</small></span></li>
+              <li><span class="checks__ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1.1 1.3 1.6 2.3 1.6 3a1.6 1.6 0 0 1-3.2 0c0-.7.5-1.7 1.6-3zm-1 5h2v3h5a2 2 0 0 1 2 2v2.2c-.9.6-1.9.6-2.8 0-1.1-.8-2.5-.8-3.6 0s-2.5.8-3.6 0-2.5-.8-3.6 0c-.4.3-.9.5-1.4.5V12a2 2 0 0 1 2-2h4zm-7 9.8c1 .1 1.9-.2 2.6-.7.5-.4 1.3-.4 1.8 0 1.8 1.3 4.2 1.3 6 0 .5-.4 1.3-.4 1.8 0 .7.5 1.7.8 2.6.7V21a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/></svg></span><span><b>Recados e aniversários</b><small>Um alô para quem você gosta</small></span></li>
+              <li><span class="checks__ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4h3l5 4V6L6 10zm13.5-3.7-1.4 1.4a6 6 0 0 1 0 8.6l1.4 1.4a8 8 0 0 0 0-11.4zM14 9a3 3 0 0 1 0 6z"/></svg></span><span><b>Sugestões de pauta</b><small>Conte o que acontece na sua cidade</small></span></li>
             </ul>
+            <div class="disco" aria-hidden="true"><span class="disco__selo"><img src="assets/img/icon-192.png" alt="" width="60" height="60" loading="lazy"></span></div>
           </div>
+
           <form class="form" id="requestForm" novalidate>
+            <div class="form__head">
+              <span class="form__wa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm4.4 12c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.7-1.7c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.6.3 2.7 2.7 0 0 0-.9 2c0 1.2.9 2.3 1 2.5.1.2 1.7 2.6 4.2 3.7 1.6.7 2.2.7 3 .6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.3-.2z"/></svg></span>
+              <span class="form__titulo"><strong>Seu pedido</strong><small>Chega direto no WhatsApp do estúdio</small></span>
+              <span class="form__live"><span class="live-dot"></span>Estúdio no ar</span>
+            </div>
+
+            <div class="tipos" role="radiogroup" aria-label="Tipo de mensagem">
+              <label class="tipo"><input type="radio" name="tipo" value="Pedido de música" checked><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3v12.5a3.5 3.5 0 1 1-2-3.16V7l-8 1.6v8.9a3.5 3.5 0 1 1-2-3.16V5.4z"/></svg>Música</span></label>
+              <label class="tipo"><input type="radio" name="tipo" value="Recado"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H8l-4 4V6a2 2 0 0 1 2-2zm2 4v2h12V8zm0 4v2h8v-2z" transform="translate(-2 0)"/></svg>Recado</span></label>
+              <label class="tipo"><input type="radio" name="tipo" value="Aniversário"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1.1 1.3 1.6 2.3 1.6 3a1.6 1.6 0 0 1-3.2 0c0-.7.5-1.7 1.6-3zm-1 5h2v3h5a2 2 0 0 1 2 2v2.2c-.9.6-1.9.6-2.8 0-1.1-.8-2.5-.8-3.6 0s-2.5.8-3.6 0-2.5-.8-3.6 0c-.4.3-.9.5-1.4.5V12a2 2 0 0 1 2-2h4zm-7 9.8c1 .1 1.9-.2 2.6-.7.5-.4 1.3-.4 1.8 0 1.8 1.3 4.2 1.3 6 0 .5-.4 1.3-.4 1.8 0 .7.5 1.7.8 2.6.7V21a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/></svg>Aniversário</span></label>
+              <label class="tipo"><input type="radio" name="tipo" value="Sugestão de pauta"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4h3l5 4V6L6 10zm13.5-3.7-1.4 1.4a6 6 0 0 1 0 8.6l1.4 1.4a8 8 0 0 0 0-11.4zM14 9a3 3 0 0 1 0 6z"/></svg>Pauta</span></label>
+            </div>
+
             <div class="form__row">
               <label>Seu nome
-                <input type="text" name="nome" required placeholder="Como você se chama?" autocomplete="name">
+                <span class="campo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zm0 2c-4.4 0-8 2.2-8 5v2h16v-2c0-2.8-3.6-5-8-5z"/></svg><input type="text" name="nome" required placeholder="Como você se chama?" autocomplete="name" maxlength="60"></span>
               </label>
               <label>Cidade
-                <input type="text" name="cidade" placeholder="De onde você ouve?">
+                <span class="campo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 1 7 7c0 5.25-7 13-7 13S5 14.25 5 9a7 7 0 0 1 7-7zm0 4.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z"/></svg><input type="text" name="cidade" placeholder="De onde você ouve?" maxlength="60"></span>
               </label>
             </div>
             <label>Música ou artista
-              <input type="text" name="musica" placeholder="Ex.: Asa Branca — Luiz Gonzaga">
+              <span class="campo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3v12.5a3.5 3.5 0 1 1-2-3.16V7l-8 1.6v8.9a3.5 3.5 0 1 1-2-3.16V5.4z"/></svg><input type="text" name="musica" placeholder="Ex.: Asa Branca — Luiz Gonzaga" maxlength="100"></span>
             </label>
-            <label>Recado
-              <textarea name="recado" rows="4" placeholder="Deixe seu recado para alguém especial"></textarea>
+            <label>Recado <small class="form__conta" id="recadoConta">0/300</small>
+              <textarea name="recado" rows="4" maxlength="300" placeholder="Deixe seu recado para alguém especial"></textarea>
             </label>
-            <button type="submit" class="btn btn--gold btn--block btn--lg">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm4.4 12c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.7-1.7c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.6.3 2.7 2.7 0 0 0-.9 2c0 1.2.9 2.3 1 2.5.1.2 1.7 2.6 4.2 3.7 1.6.7 2.2.7 3 .6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.3-.2z"/></svg>
-              Enviar pelo WhatsApp
-            </button>
+            <button type="submit" class="btn btn--wa btn--block btn--lg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm4.4 12c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.7-1.7c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.6.3 2.7 2.7 0 0 0-.9 2c0 1.2.9 2.3 1 2.5.1.2 1.7 2.6 4.2 3.7 1.6.7 2.2.7 3 .6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.3-.2z"/></svg>Enviar pelo WhatsApp</button>
             <p class="form__msg" id="formMsg" role="status"></p>
           </form>
         </div>
