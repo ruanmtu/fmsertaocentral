@@ -63,15 +63,27 @@ nt_cabecalho([
       </nav>
 <?php endif; ?>
 
-<?php if (!$itens): ?>
+<?php if (!$itens && $busca !== ''): ?>
+      <div class="nt-vazio">
+        <h2>Nenhum resultado para “<?= h($busca) ?>”</h2>
+        <p>Tente outras palavras ou veja <a href="noticias.php">todas as notícias</a>.</p>
+      </div>
+<?php elseif (!$itens): ?>
       <div class="nt-vazio">
         <h2>Nenhuma notícia por aqui ainda</h2>
         <p>Volte em breve: a equipe da rádio publica as novidades da região aqui.</p>
       </div>
 <?php else: ?>
+<?php if ($busca !== ''): ?>
+      <p class="nt-busca-info"><?= count($lista) ?> <?= count($lista) === 1 ? 'resultado' : 'resultados' ?> para “<?= h($busca) ?>” · <a href="noticias.php">limpar busca</a></p>
+      <div class="nt-grade nt-grade--busca">
+<?php foreach ($itens as $n) echo '        ' . nt_card($n, '') . "\n"; ?>
+      </div>
+<?php else: ?>
       <div class="nt-grade">
 <?php foreach ($itens as $i => $n) echo '        ' . nt_card($n, $i === 0 && $pag === 1 ? 'nt-card--destaque' : '') . "\n"; ?>
       </div>
+<?php endif; ?>
 <?php if ($pags > 1): ?>
       <nav class="nt-paginas" aria-label="Páginas">
 <?php if ($pag > 1): ?>        <a href="<?= h($link($pag - 1)) ?>">← Mais recentes</a>

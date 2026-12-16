@@ -204,3 +204,18 @@ img.nt-enq {
   .section.section--nt { padding-bottom: 1rem; }
   .section.section--nt:not([hidden]) + .section { padding-top: 2.2rem; }
 }
+
+/* resultados de busca: lista de linhas, com imagem à esquerda */
+.nt-busca-info { margin: -.6rem 0 1.4rem; color: var(--muted); font-size: .95rem; }
+.nt-busca-info a { color: var(--gold); }
+.nt-grade--busca { grid-template-columns: 1fr; gap: 1rem; max-width: 880px; }
+.nt-grade--busca > .nt-card--destaque { grid-column: auto; grid-row: auto; }
+.nt-grade--busca .nt-card__link { flex-direction: row; min-height: 0; }
+.nt-grade--busca .nt-card__img { width: 240px; flex: none; aspect-ratio: 16 / 10; }
+.nt-grade--busca .nt-card__body { padding: 1rem 1.3rem; justify-content: center; }
+.nt-grade--busca .nt-card__body h3 { font-size: 1.15rem; -webkit-line-clamp: 2; }
+.nt-grade--busca .nt-card__body p { -webkit-line-clamp: 2; }
+@media (max-width: 640px) {
+  .nt-grade--busca .nt-card__link { flex-direction: column; }
+  .nt-grade--busca .nt-card__img { width: 100%; aspect-ratio: 16 / 9; }
+}
