@@ -351,6 +351,7 @@ $v    = '?v=' . (@filemtime(__DIR__ . '/admin.js') ?: 1);
               </div>
               <button type="button" class="btn btn--primary" id="addTocada">+ Adicionar música</button>
             </div>
+            <div class="tcl__resumo" id="tclResumo"></div>
             <div class="tcl" id="listaTocadas"></div>
             <p class="tcl__dica" id="tclDica"></p>
           </div>

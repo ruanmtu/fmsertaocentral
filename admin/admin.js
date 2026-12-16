@@ -1141,6 +1141,10 @@
     var box = $("#listaTocadas");
     $("#addTocada").disabled = lista.length >= MAX_TOCADAS;
     $("#tclDica").textContent = "Formatos: MP3, M4A ou OGG, até " + Math.floor(limiteAudio / 1048576) + " MB. Dica: use só um trecho de 30 a 60 segundos da música, que carrega rápido no celular.";
+    var completas = lista.filter(function (m) { return m.musica && m.artista && m.foto && m.audio; }).length;
+    var resumo = $("#tclResumo");
+    if (resumo) resumo.innerHTML = '<div class="tcl__barra"><i style="width:' + Math.round(completas / MAX_TOCADAS * 100) + '%"></i></div>' +
+      '<p><strong>' + lista.length + ' de ' + MAX_TOCADAS + '</strong> músicas no ranking · <strong>' + completas + '</strong> completas (nome, cantor, foto e áudio)</p>';
     box.innerHTML = lista.length ? lista.map(function (m, i) {
       var foto = m.foto ? '<img src="../' + esc(m.foto) + '" alt="">' : '<span>' + icoFoto + "<small>Foto</small></span>";
       var audio = m.audio
@@ -1148,10 +1152,12 @@
           '<span class="tcl__arq">' + esc(nomeArquivo(m.audio)) + '</span><button type="button" class="btn btn--link" data-sem-audio>Remover áudio</button></div>'
         : '<div class="tcl__audio tcl__audio--vazio"><label class="btn btn--soft btn--sm">♪ Enviar áudio (MP3)<input type="file" accept="audio/mpeg,audio/mp3,audio/mp4,audio/x-m4a,audio/aac,audio/ogg,.mp3,.m4a,.ogg" hidden data-audio></label>' +
           '<span class="tcl__ou">ou</span><input data-link placeholder="cole o link https de um arquivo MP3" aria-label="Link do áudio"></div>';
-      return '<article class="tcl__item" data-i="' + i + '">' +
+      var checo = function (ok, txt) { return '<span class="tcl__chk' + (ok ? " is-ok" : "") + '">' + (ok ? "✓" : "•") + " " + txt + "</span>"; };
+      var checks = '<div class="tcl__checks">' + checo(!!m.musica && !!m.artista, "Nome") + checo(!!m.foto, "Foto") + checo(!!m.audio, "Áudio") + "</div>";
+      return '<article class="tcl__item' + (m.musica && m.artista && m.foto && m.audio ? " is-completa" : "") + '" data-i="' + i + '">' +
         '<span class="tcl__pos">' + (i + 1) + "º</span>" +
         '<label class="tcl__foto" title="Foto do cantor">' + foto + '<input type="file" accept="image/png,image/jpeg,image/webp,image/avif,.avif" hidden data-foto><em>Trocar</em></label>' +
-        '<div class="tcl__campos"><div class="grid-2">' +
+        '<div class="tcl__campos">' + checks + '<div class="grid-2">' +
         '<label>Música <input data-k="musica" maxlength="80" placeholder="Nome da música" value="' + esc(m.musica) + '"></label>' +
         '<label>Cantor / banda <input data-k="artista" maxlength="80" placeholder="Quem canta" value="' + esc(m.artista) + '"></label></div>' + audio + "</div>" +
         '<div class="tcl__ord">' +
