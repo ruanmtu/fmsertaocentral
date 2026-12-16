@@ -140,9 +140,11 @@ svg { fill: currentColor; }
 .hsearch button:hover { background: #ffd257; transform: scale(1.05); }
 .hsearch svg { width: 16px; height: 16px; fill: currentColor; }
 @media (max-width: 900px) {
-  .hsearch { width: 42px; padding: 0; justify-content: flex-end; flex: none; }
+  /* recolhida: só o botão de lupa, sem borda; aberta: cápsula */
+  .hsearch { width: 42px; height: 42px; padding: 0; justify-content: flex-end; flex: none; margin-left: auto; border-color: transparent; background: none; }
   .hsearch input { width: 0; flex: 0 0 0; padding: 0; opacity: 0; transition: width .25s var(--ease), opacity .2s; }
-  .hsearch:focus-within, .hsearch:has(input:not(:placeholder-shown)) { width: min(220px, 56vw); padding: 0 .3rem 0 1rem; }
+  .hsearch button { width: 40px; height: 40px; }
+  .hsearch:focus-within, .hsearch:has(input:not(:placeholder-shown)) { width: min(220px, 56vw); padding: 0 .2rem 0 1rem; border-color: var(--line-2); background: rgba(255, 255, 255, .05); }
   .hsearch:focus-within input { width: auto; flex: 1; opacity: 1; }
 }
 
@@ -229,7 +231,8 @@ svg { fill: currentColor; }
   50% { transform: rotate(-5deg) translateY(-10px); }
 }
 @media (max-width: 700px) {
-  .hero__marca { top: -74px; right: 0; width: 76px; }
+  /* menor no celular: fica entre o cabeçalho e o título, sem encostar em nenhum dos dois */
+  .hero__marca { top: -70px; right: 0; width: 50px; }
 }
 @media (prefers-reduced-motion: reduce) { .hero__marca { animation: none; } }
 .hero__actions { display: flex; flex-wrap: wrap; gap: .8rem; }
@@ -824,6 +827,8 @@ a.flink:hover .flink__ico, button.flink:hover .flink__ico { background: rgba(246
   :root { --header-h: 62px; }
   .header::after { height: 2px; }
   .header__inner { gap: .6rem; }
+  /* ordem no celular: menu à esquerda, logo, espaço e busca à direita */
+  .menu-toggle { order: -1; }
   .menu-toggle {
     display: flex; flex-direction: column; justify-content: center; gap: 6px; width: 40px; height: 40px; flex: none;
     border-radius: 50%; border: 0; background: rgba(255, 255, 255, .07); cursor: pointer;
@@ -886,9 +891,9 @@ a.flink:hover .flink__ico, button.flink:hover .flink__ico { background: rgba(246
   .wave { height: 18px; }
   .volume { display: none; }
     .destaque { width: 100%; }
-  .strip { --dw: 230px; padding: 2rem 0 3.2rem; }
+  .strip { --dw: min(88vw, 380px); padding: 2rem 0 3.2rem; }
   .strip__inner { justify-content: center; }
-  .strip .destaque { --dw: 230px; }
+  .strip .destaque { --dw: min(88vw, 380px); }
   /* no celular: a arte em cima e as logos passando logo abaixo */
   .strip { padding: 1.6rem 0 1rem; }
   .strip__inner { flex-direction: column; min-height: 0; }
