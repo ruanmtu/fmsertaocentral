@@ -57,7 +57,7 @@ switch ($acao) {
             json_out(['erro' => 'Usuário ou senha incorretos.'], 401);
         }
         clear_fails();
-        if (password_needs_rehash($auth['hash'], PASSWORD_DEFAULT)) write_auth($auth['user'], (string) $b['senha']);
+        if (password_needs_rehash($auth['hash'], PASSWORD_DEFAULT)) write_auth($auth['user'], (string) $b['senha'], $auth['nome'] ?? null);
         session_regenerate_id(true);
         $_SESSION['user'] = $auth['user'];
         json_out(['ok' => true]);
@@ -80,7 +80,8 @@ switch ($acao) {
             $site = sanitize_site(aplicar_grade($site));
             save_site($site); // guarda cópia da versão anterior em data/backups
         }
-        json_out(['site' => $site, 'rev' => site_rev(), 'usuario' => $_SESSION['user']]);
+        $auth = read_auth();
+        json_out(['site' => $site, 'rev' => site_rev(), 'usuario' => $_SESSION['user'], 'nome' => (string) ($auth['nome'] ?? '')]);
 
     case 'salvar':
         check_csrf();
@@ -98,6 +99,8 @@ switch ($acao) {
         if (empty($_FILES['imagem'])) json_out(['erro' => 'Nenhuma imagem enviada.'], 400);
         json_out(['ok' => true, 'caminho' => handle_upload($_FILES['imagem'])]);
 
+    /* Minha conta: nome, usuário e (opcional) nova senha. Sempre pede a senha atual. */
+    case 'conta':
     case 'senha':
         check_csrf();
         $b    = body();
@@ -105,13 +108,15 @@ switch ($acao) {
         if (!password_verify((string) ($b['atual'] ?? ''), (string) ($auth['hash'] ?? ''))) {
             json_out(['erro' => 'A senha atual está incorreta.'], 400);
         }
+        $user = str_field($b['usuario'] ?? '', 60);
+        if ($user === '') json_out(['erro' => 'Informe o nome de usuário.'], 400);
+        $nome = str_field($b['nome'] ?? '', 60);
         $nova = (string) ($b['nova'] ?? '');
-        if ($e = valid_password($nova)) json_out(['erro' => $e], 400);
-        $user = str_field($b['usuario'] ?? '', 60) ?: $auth['user'];
-        write_auth($user, $nova);
+        if ($nova !== '' && ($e = valid_password($nova))) json_out(['erro' => $e], 400);
+        write_auth($user, $nova, $nome);
         $_SESSION['user'] = $user;
         session_regenerate_id(true);
-        json_out(['ok' => true]);
+        json_out(['ok' => true, 'usuario' => $user, 'nome' => $nome]);
 }
 
 json_out(['erro' => 'Ação desconhecida.'], 404);

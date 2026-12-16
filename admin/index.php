@@ -109,28 +109,34 @@ $v    = '?v=' . (@filemtime(__DIR__ . '/admin.js') ?: 1);
     <aside class="rail" id="side" aria-label="Menu do painel">
       <a href="#inicio" class="rail__brand" title="Início do painel">
         <img src="../assets/img/favicon.png" alt="FM Sertão Central" width="44" height="44">
+        <span class="rail__marca"><b>FM Sertão Central</b><small>Painel de gestão</small></span>
       </a>
+      <label class="rail__busca" title="Buscar no menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 0 1 5.96 12.06l4.24 4.24-1.4 1.4-4.24-4.24A7.5 7.5 0 1 1 10.5 3zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11z"/></svg>
+        <input type="search" id="railBusca" placeholder="Buscar opção…" autocomplete="off" aria-label="Buscar opção do menu">
+      </label>
       <nav class="rail__nav side__nav" id="sideNav">
-        <a href="#inicio" data-tab="inicio" title="Início"><span class="rail__ico"><svg viewBox="0 0 24 24"><path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z"/></svg></span><span class="rail__txt">Início</span></a>
-        <a href="#geral" data-tab="geral" title="Rádio e topo"><span class="rail__ico"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-9 9v7a2 2 0 0 0 2 2h2v-8H5v-1a7 7 0 0 1 14 0v1h-2v8h2a2 2 0 0 0 2-2v-7a9 9 0 0 0-9-9z"/></svg></span><span class="rail__txt">Rádio</span></a>
-        <a href="#destaques" data-tab="destaques" title="Destaques"><span class="rail__ico"><svg viewBox="0 0 24 24"><path d="M12 2 15 9l7 .6-5.3 4.6L18.3 21 12 17.3 5.7 21l1.6-6.8L2 9.6 9 9z"/></svg></span><span class="rail__txt">Destaques</span></a>
-        <a href="#publicidade" data-tab="publicidade" title="Em destaque"><span class="rail__ico"><svg viewBox="0 0 24 24"><path d="M3 10v4a1 1 0 0 0 1 1h2l4 5h2V4h-2L6 9H4a1 1 0 0 0-1 1zm13.5 2A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg><span class="count" id="countAnuncios"></span></span><span class="rail__txt">Em destaque</span></a>
-        <a href="#programacao" data-tab="programacao" title="Programação"><span class="rail__ico"><svg viewBox="0 0 24 24"><path d="M7 2v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2zm-2 8h14v10H5z"/></svg></span><span class="rail__txt">Programação</span></a>
-        <a href="#locutores" data-tab="locutores" title="Locutores"><span class="rail__ico"><svg viewBox="0 0 24 24"><path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0 2c-4 0-9 2-9 5v3h18v-3c0-3-5-5-9-5z"/></svg></span><span class="rail__txt">Locutores</span></a>
-        <a href="#futebol" data-tab="futebol" title="Futebol: jogos"><span class="rail__ico"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 3.3 2.6 1.9-1 3h-3.2l-1-3zM5.6 8.5l2 .4 1 3.1-1.5 2.3-2.4-.3A8 8 0 0 1 5.6 8.5zm12.8 0a8 8 0 0 1 .9 5.5l-2.4.3-1.5-2.3 1-3.1zM9.8 15.6h4.4l1.3 2.2a8 8 0 0 1-7 0z"/></svg><span class="count" id="countJogos"></span></span><span class="rail__txt">Futebol</span></a>
-        <a href="#apoiadores" data-tab="apoiadores" title="Apoiadores"><span class="rail__ico"><svg viewBox="0 0 24 24"><path d="M12 21 3.5 12.5A5 5 0 0 1 12 5.6a5 5 0 0 1 8.5 6.9z"/></svg><span class="count" id="countApoiadores"></span></span><span class="rail__txt">Apoiadores</span></a>
-        <a href="#contato" data-tab="contato" title="Contato e redes"><span class="rail__ico"><svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5z"/></svg></span><span class="rail__txt">Contato</span></a>
-        <a href="#conta" data-tab="conta" title="Minha conta"><span class="rail__ico"><svg viewBox="0 0 24 24"><path d="M18 8h-1V6A5 5 0 0 0 7 6v2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2zM9 6a3 3 0 0 1 6 0v2H9z"/></svg></span><span class="rail__txt">Conta</span></a>
+        <a href="#inicio" data-tab="inicio" data-busca="início painel resumo" title="Início"><span class="rail__ico"><svg viewBox="0 0 24 24"><path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z"/></svg></span><span class="rail__txt">Início</span></a>
+        <a href="#geral" data-tab="geral" data-busca="rádio topo streaming whatsapp nome frequência slogan" title="Rádio e topo"><span class="rail__ico"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-9 9v7a2 2 0 0 0 2 2h2v-8H5v-1a7 7 0 0 1 14 0v1h-2v8h2a2 2 0 0 0 2-2v-7a9 9 0 0 0-9-9z"/></svg></span><span class="rail__txt">Rádio</span></a>
+        <a href="#destaques" data-tab="destaques" data-busca="destaques cartões cards" title="Destaques"><span class="rail__ico"><svg viewBox="0 0 24 24"><path d="M12 2 15 9l7 .6-5.3 4.6L18.3 21 12 17.3 5.7 21l1.6-6.8L2 9.6 9 9z"/></svg></span><span class="rail__txt">Destaques</span></a>
+        <a href="#publicidade" data-tab="publicidade" data-busca="em destaque anúncio publicidade refis arte banner" title="Em destaque"><span class="rail__ico"><svg viewBox="0 0 24 24"><path d="M3 10v4a1 1 0 0 0 1 1h2l4 5h2V4h-2L6 9H4a1 1 0 0 0-1 1zm13.5 2A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg><span class="count" id="countAnuncios"></span></span><span class="rail__txt">Em destaque</span></a>
+        <a href="#programacao" data-tab="programacao" data-busca="programação grade horários programas" title="Programação"><span class="rail__ico"><svg viewBox="0 0 24 24"><path d="M7 2v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2zm-2 8h14v10H5z"/></svg></span><span class="rail__txt">Programação</span></a>
+        <a href="#locutores" data-tab="locutores" data-busca="locutores apresentadores fotos" title="Locutores"><span class="rail__ico"><svg viewBox="0 0 24 24"><path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0 2c-4 0-9 2-9 5v3h18v-3c0-3-5-5-9-5z"/></svg></span><span class="rail__txt">Locutores</span></a>
+        <a href="#futebol" data-tab="futebol" data-busca="futebol jogos placar campeonato" title="Futebol: jogos"><span class="rail__ico"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 3.3 2.6 1.9-1 3h-3.2l-1-3zM5.6 8.5l2 .4 1 3.1-1.5 2.3-2.4-.3A8 8 0 0 1 5.6 8.5zm12.8 0a8 8 0 0 1 .9 5.5l-2.4.3-1.5-2.3 1-3.1zM9.8 15.6h4.4l1.3 2.2a8 8 0 0 1-7 0z"/></svg><span class="count" id="countJogos"></span></span><span class="rail__txt">Futebol</span></a>
+        <a href="#apoiadores" data-tab="apoiadores" data-busca="apoiadores patrocinadores logos empresas" title="Apoiadores"><span class="rail__ico"><svg viewBox="0 0 24 24"><path d="M12 21 3.5 12.5A5 5 0 0 1 12 5.6a5 5 0 0 1 8.5 6.9z"/></svg><span class="count" id="countApoiadores"></span></span><span class="rail__txt">Apoiadores</span></a>
+        <a href="#contato" data-tab="contato" data-busca="contato redes instagram telefone email endereço" title="Contato e redes"><span class="rail__ico"><svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5z"/></svg></span><span class="rail__txt">Contato</span></a>
       </nav>
       <div class="rail__foot">
+        <a href="#conta" data-tab="conta" class="rail__conta" data-busca="minha conta usuário senha nome perfil" title="Minha conta"><span class="rail__ico"><svg viewBox="0 0 24 24"><path d="M12 2a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 12c5 0 9 2.2 9 5v3H3v-3c0-2.8 4-5 9-5z"/></svg></span><span class="rail__txt">Minha conta</span></a>
         <a href="../" target="_blank" rel="noopener" title="Ver o site"><span class="rail__ico"><svg viewBox="0 0 24 24"><path d="M14 3h7v7h-2V6.4l-8.3 8.3-1.4-1.4L17.6 5H14zM5 5h6v2H5v12h12v-6h2v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/></svg></span><span class="rail__txt">Ver site</span></a>
         <button type="button" id="btnSair" title="Sair do painel"><span class="rail__ico"><svg viewBox="0 0 24 24"><path d="M10 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h5v-2H5V5h5zm6.6 4.4-1.4 1.4 2.2 2.2H9v2h8.4l-2.2 2.2 1.4 1.4L21.2 12z"/></svg></span><span class="rail__txt">Sair</span></button>
+        <p class="rail__vazio" id="railVazio" hidden>Nada encontrado.</p>
       </div>
     </aside>
 
     <div class="main">
       <header class="topbar">
-        <a href="../" target="_blank" rel="noopener" class="topbar__logo" title="Abrir o site"><img src="../assets/img/logo-contorno.webp?v=2" alt="FM Sertão Central 104,9" width="137" height="48"></a>
+        <a href="../" target="_blank" rel="noopener" class="topbar__logo" title="Abrir o site"><img src="../assets/img/logo-sem-sombra.webp" alt="FM Sertão Central 104,9" width="140" height="48"></a>
         <div class="topbar__title"><small>Painel de gestão</small><h1 id="pageTitle">Início</h1></div>
         <span class="status" id="saveStatus"></span>
         <button class="btn btn--primary" id="btnSalvar" disabled>Salvar alterações</button>
@@ -313,19 +319,85 @@ $v    = '?v=' . (@filemtime(__DIR__ . '/admin.js') ?: 1);
           </div>
         </section>
 
-        <!-- Conta -->
+        <!-- Minha conta -->
         <section class="tab" data-tab="conta" hidden>
-          <form class="card card--narrow" id="formSenha">
-            <h2>Trocar usuário e senha</h2>
-            <label>Usuário <input name="usuario" autocomplete="username" required></label>
-            <label>Senha atual <input type="password" name="atual" autocomplete="current-password" required></label>
-            <label>Nova senha <input type="password" name="nova" autocomplete="new-password" minlength="8" required></label>
-            <label>Repita a nova senha <input type="password" name="nova2" autocomplete="new-password" minlength="8" required></label>
-            <p class="msg" id="senhaMsg" role="alert"></p>
-            <button class="btn btn--primary" type="submit">Atualizar acesso</button>
-          </form>
+          <div class="conta">
+            <aside class="card conta__perfil">
+              <span class="conta__avatar" id="contaAvatar">?</span>
+              <strong id="contaNome">—</strong>
+              <small>@<span id="contaUsuario">—</span></small>
+              <p class="muted">Administrador do painel. Use um nome de usuário e uma senha que só você saiba.</p>
+            </aside>
+            <form class="card conta__form" id="formSenha" autocomplete="off">
+              <h2>Seus dados</h2>
+              <div class="grid-2">
+                <label>Nome <input name="nome" maxlength="60" placeholder="Como quer ser chamado" autocomplete="name"></label>
+                <label>Usuário (para entrar) <input name="usuario" maxlength="60" autocomplete="username" required></label>
+              </div>
+              <h2 class="conta__sub">Trocar senha <small>opcional</small></h2>
+              <div class="grid-2">
+                <label>Nova senha <input type="password" name="nova" autocomplete="new-password" minlength="8" placeholder="Deixe em branco para manter"></label>
+                <label>Repita a nova senha <input type="password" name="nova2" autocomplete="new-password" minlength="8"></label>
+              </div>
+              <div class="conta__confirma">
+                <label>Senha atual (para confirmar) <input type="password" name="atual" autocomplete="current-password" required></label>
+                <button class="btn btn--primary" type="submit">Salvar minha conta</button>
+              </div>
+              <p class="msg" id="senhaMsg" role="alert"></p>
+            </form>
+          </div>
         </section>
       </div>
+
+    <!-- ================= Rodapé (igual ao do site) ================= -->
+    <footer class="footer footer--painel">
+      <div class="container footer__inner">
+        <div class="footer__brand">
+          <a href="../" target="_blank" rel="noopener" class="footer__logo" aria-label="FM Sertão Central 104,9 — início">
+            <img src="../assets/img/logo-contorno.webp?v=2" alt="FM Sertão Central 104,9" width="268" height="96" loading="lazy">
+          </a>
+          <p>O Sertão ligado em você. Música, informação e companhia 24 horas por dia, no rádio e na internet.</p>
+          <div class="social" aria-label="Redes sociais">
+            <a href="#" aria-label="Instagram" data-rede="instagram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M7.8 2h8.4A5.8 5.8 0 0 1 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8A5.8 5.8 0 0 1 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8A3.6 3.6 0 0 0 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6A3.6 3.6 0 0 0 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg></a>
+            <a href="#" aria-label="Facebook" data-rede="facebook" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M14 8V6c0-.8.2-1.3 1.4-1.3H17V1.2C16.7 1.1 15.6 1 14.4 1 11.8 1 10 2.6 10 5.5V8H7v3.5h3V23h4V11.5h3.1l.5-3.5H14z"/></svg></a>
+            <a href="#" aria-label="TikTok" data-rede="tiktok" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M16.6 2h-3.4v13.4a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.1a6.3 6.3 0 1 0 5.4 6.3V8.6a8 8 0 0 0 4.6 1.5V6.7A4.6 4.6 0 0 1 16.6 2z"/></svg></a>
+            <a href="#" aria-label="X (Twitter)" data-rede="x" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M17.8 2.5h3.3l-7.2 8.2L22.4 21.5h-6.6l-5.2-6.8-5.9 6.8H1.4l7.7-8.8L1 2.5h6.8l4.7 6.2zm-1.2 17h1.8L6.6 4.3H4.6z"/></svg></a>
+            <a href="#" aria-label="YouTube" data-rede="youtube" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15V9l5.8 3-5.8 3z"/></svg></a>
+          </div>
+        </div>
+
+        <nav class="fcol" aria-label="Navegação">
+          <h4>Navegação</h4>
+          <a href="../#inicio" target="_blank" rel="noopener" class="flink"><span class="flink__ico"><svg viewBox="0 0 24 24"><path d="M12 3 3 10.5V21h6.5v-6h5v6H21V10.5zm0 2.6 7 5.8V19h-2.5v-6h-9v6H5v-7.6z"/></svg></span>Início</a>
+          <a href="../#programacao" target="_blank" rel="noopener" class="flink"><span class="flink__ico"><svg viewBox="0 0 24 24"><path d="M7 2v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2zM5 9h14v11H5zm2 2v2h2v-2zm4 0v2h2v-2zm4 0v2h2v-2z"/></svg></span>Programação</a>
+          <a href="../jogos.html" target="_blank" rel="noopener" class="flink"><span class="flink__ico"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 3.3 2.6 1.9-1 3h-3.2l-1-3zM5.6 8.5l2 .4 1 3.1-1.5 2.3-2.4-.3A8 8 0 0 1 5.6 8.5zm12.8 0a8 8 0 0 1 .9 5.5l-2.4.3-1.5-2.3 1-3.1zM9.8 15.6h4.4l1.3 2.2a8 8 0 0 1-7 0z"/></svg></span>Futebol</a>
+          <a href="../#locutores" target="_blank" rel="noopener" class="flink"><span class="flink__ico"><svg viewBox="0 0 24 24"><path d="M12 2a4 4 0 0 1 4 4v5a4 4 0 0 1-8 0V6a4 4 0 0 1 4-4zm7 9a7 7 0 0 1-6 6.93V21h-2v-3.07A7 7 0 0 1 5 11h2a5 5 0 0 0 10 0z"/></svg></span>Locutores</a>
+          <a href="../#apoiadores" target="_blank" rel="noopener" class="flink"><span class="flink__ico"><svg viewBox="0 0 24 24"><path d="M12 21 3.6 12.6a5.2 5.2 0 0 1 7.4-7.4l1 1 1-1a5.2 5.2 0 0 1 7.4 7.4zm0-2.8 7-7a3.2 3.2 0 0 0-4.6-4.6L12 9 9.6 6.6A3.2 3.2 0 0 0 5 11.2z"/></svg></span>Apoiadores</a>
+        </nav>
+
+        <nav class="fcol" aria-label="Acesso rápido">
+          <h4>Acesso rápido</h4>
+          <a href="../player.html" class="flink" data-janela><span class="flink__ico"><svg viewBox="0 0 24 24"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg></span>Ouvir ao vivo</a>
+          <a href="../" target="_blank" rel="noopener" class="flink"><span class="flink__ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7h-2V6.4l-8.3 8.3-1.4-1.4L17.6 5H14zM5 5h6v2H5v12h12v-6h2v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/></svg></span>Abrir o site</a>
+          <a href="../#pedidos" target="_blank" rel="noopener" class="flink"><span class="flink__ico"><svg viewBox="0 0 24 24"><path d="M19 3v12.5a3.5 3.5 0 1 1-2-3.16V7l-8 1.6v8.9a3.5 3.5 0 1 1-2-3.16V5.4z"/></svg></span>Peça sua música</a>
+          <a href="../#apoiadores" target="_blank" rel="noopener" class="flink"><span class="flink__ico"><svg viewBox="0 0 24 24"><path d="M3 10v4h3l5 4V6L6 10zm13.5-3.7-1.4 1.4a6 6 0 0 1 0 8.6l1.4 1.4a8 8 0 0 0 0-11.4zM14 9a3 3 0 0 1 0 6z"/></svg></span>Anuncie na rádio</a>
+          <a href="#conta" class="flink"><span class="flink__ico"><svg viewBox="0 0 24 24"><path d="M12 2a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 12c5 0 9 2.2 9 5v3H3v-3c0-2.8 4-5 9-5z"/></svg></span>Minha conta</a>
+        </nav>
+
+        <div class="fcol">
+          <h4>Fale com a rádio</h4>
+          <a href="#" class="flink" id="ftWhats" target="_blank" rel="noopener"><span class="flink__ico"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></span><span data-c="telefone">WhatsApp</span></a>
+          <a href="#" class="flink" id="ftEmail"><span class="flink__ico"><svg viewBox="0 0 24 24"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm0 4.2V18h16V8.2l-8 5-8-5zM4.6 6 12 10.6 19.4 6H4.6z"/></svg></span>E-mail</a>
+          <a href="#contato" class="flink" id="ftEndereco" target="_blank" rel="noopener"><span class="flink__ico"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 1 7 7c0 5.25-7 13-7 13S5 14.25 5 9a7 7 0 0 1 7-7zm0 4.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z"/></svg></span>Localização</a>
+          <div class="flink flink--info"><span class="flink__ico"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20zm0 2a8 8 0 1 0 0 16 8 8 0 0 0 0-16zm1 3v4.6l3.4 3.4-1.4 1.4-4-4V7z"/></svg></span><span><small>No ar</small><strong>24 horas por dia</strong></span></div>
+        </div>
+      </div>
+
+      <div class="container footer__bottom">
+        <p>© <span id="year"></span> <span data-c="nome">FM Sertão Central</span> 104,9 | Todos os direitos reservados.</p>
+        <p>Desenvolvido por <a href="https://instagram.com/ruanmtu_" target="_blank" rel="noopener" class="dev">Ruan Uchoa</a></p>
+      </div>
+    </footer>
     </div>
   </div>
 

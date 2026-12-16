@@ -69,9 +69,12 @@ function read_auth(): array
     return is_array($a) ? $a : [];
 }
 
-function write_auth(string $user, string $password): void
+function write_auth(string $user, string $password = '', ?string $nome = null): void
 {
-    $data = ['user' => $user, 'hash' => password_hash($password, PASSWORD_DEFAULT)];
+    $old  = read_auth();
+    // senha vazia = mantém a senha atual (só troca nome/usuário)
+    $hash = $password !== '' ? password_hash($password, PASSWORD_DEFAULT) : (string) ($old['hash'] ?? '');
+    $data = ['user' => $user, 'hash' => $hash, 'nome' => $nome ?? (string) ($old['nome'] ?? '')];
     $php  = "<?php\n// Gerado pelo painel. Não edite.\nreturn " . var_export($data, true) . ";\n";
     write_file_atomic(AUTH_FILE, $php);
     if (function_exists('opcache_invalidate')) @opcache_invalidate(AUTH_FILE, true);

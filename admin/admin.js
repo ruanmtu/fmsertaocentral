@@ -103,7 +103,7 @@
     var id = (location.hash || "#inicio").slice(1);
     if (!titulos[id]) id = "inicio";
     $$(".tab").forEach(function (t) { t.hidden = t.dataset.tab !== id; });
-    $$("#sideNav a").forEach(function (a) { a.classList.toggle("is-on", a.dataset.tab === id); });
+    $$(".rail a[data-tab]").forEach(function (a) { a.classList.toggle("is-on", a.dataset.tab === id); });
     $("#pageTitle").textContent = titulos[id];
     document.body.classList.remove("side-open");
     $("#content").scrollTop = 0;
@@ -113,6 +113,75 @@
   // no celular o trilho vira barra embaixo: mantém o item ativo à vista
   function trilhoAtivo() { var a = $("#sideNav a.is-on"); if (a && a.scrollIntoView) a.scrollIntoView({ block: "nearest", inline: "center" }); }
   window.addEventListener("hashchange", trilhoAtivo);
+
+  /* ---------- Busca no menu em trilho ---------- */
+  var busca = $("#railBusca");
+  function semAcento(t) { return String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
+  function filtrarMenu() {
+    var q = semAcento(busca.value.trim());
+    var achou = 0;
+    $$(".rail [data-busca]").forEach(function (a) {
+      var ok = !q || semAcento(a.textContent + " " + a.dataset.busca).indexOf(q) >= 0;
+      a.hidden = !ok;
+      a.classList.toggle("is-achado", !!q && ok && achou === 0);
+      if (ok) achou++;
+    });
+    $("#railVazio").hidden = !q || achou > 0;
+  }
+  if (busca) {
+    busca.addEventListener("input", filtrarMenu);
+    busca.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        var a = $(".rail [data-busca].is-achado") || $(".rail [data-busca]:not([hidden])");
+        if (a) { location.hash = a.getAttribute("href"); busca.value = ""; filtrarMenu(); busca.blur(); }
+      } else if (e.key === "Escape") { busca.value = ""; filtrarMenu(); busca.blur(); }
+    });
+    // ao escolher uma opção, limpa a busca e fecha o trilho
+    $$(".rail [data-busca]").forEach(function (a) {
+      a.addEventListener("click", function () { busca.value = ""; filtrarMenu(); a.blur(); });
+    });
+    // atalho: Ctrl+K (ou /) abre a busca
+    document.addEventListener("keydown", function (e) {
+      var alvo = e.target.tagName;
+      if ((e.key === "k" && (e.ctrlKey || e.metaKey)) || (e.key === "/" && !/INPUT|TEXTAREA|SELECT/.test(alvo))) {
+        e.preventDefault(); busca.focus();
+      }
+    });
+  }
+
+  /* ---------- Rodapé: contato e redes da rádio ---------- */
+  function preencherRodape() {
+    var g = site.geral || {}, c = site.contato || {}, r = site.redes || {};
+    var link = function (u) { return /^https?:\/\//i.test(u || "") ? u : ""; };
+    var fw = $("#ftWhats");
+    if (fw) {
+      var num = String(g.whatsapp || "").replace(/\D/g, "");
+      fw.hidden = !num;
+      if (num) fw.href = "https://wa.me/" + num;
+      $("[data-c=telefone]", fw).textContent = c.telefone || "WhatsApp";
+    }
+    var fe = $("#ftEmail");
+    if (fe) { fe.hidden = !c.email; fe.href = "mailto:" + (c.email || ""); }
+    var fl = $("#ftEndereco");
+    if (fl) { fl.hidden = !c.endereco; fl.href = c.endereco ? "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(c.endereco) : "#"; }
+    var alguma = false;
+    $$(".footer [data-rede]").forEach(function (a) {
+      var u = link(r[a.dataset.rede]);
+      a.hidden = !u;
+      if (u) { a.href = u; alguma = true; }
+    });
+    var so = $(".footer .social"); if (so) so.hidden = !alguma;
+    $$(".footer [data-c=nome]").forEach(function (el) { el.textContent = g.nome || "FM Sertão Central"; });
+    var y = $("#year"); if (y) y.textContent = new Date().getFullYear();
+  }
+  $$("[data-janela]").forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      e.preventDefault();
+      var w = window.open(a.href, "fmsc-player", "width=420,height=640");
+      if (!w) location.href = a.href;
+    });
+  });
 
   /* ---------- Campos simples (data-bind="grupo.campo") ---------- */
   function get(path) {
@@ -816,17 +885,27 @@
     }
   });
 
-  /* ---------- Conta ---------- */
+  /* ---------- Minha conta ---------- */
   var fS = $("#formSenha");
+  function mostrarConta(usuario, nome) {
+    var exibido = nome || usuario;
+    $("#userName").textContent = exibido;
+    $("#contaNome").textContent = exibido;
+    $("#contaUsuario").textContent = usuario;
+    var p = String(exibido || "?").trim().split(/\s+/);
+    $("#contaAvatar").textContent = ((p[0] || "?")[0] + (p.length > 1 ? p[p.length - 1][0] : "")).toUpperCase();
+  }
   fS.addEventListener("submit", function (e) {
     e.preventDefault();
     var m = $("#senhaMsg");
     var d = Object.fromEntries(new FormData(fS));
-    if (d.nova !== d.nova2) { m.textContent = "As novas senhas não conferem."; m.className = "msg"; return; }
-    api("senha", { usuario: d.usuario, atual: d.atual, nova: d.nova }).then(function () {
-      m.textContent = "Acesso atualizado com sucesso!"; m.className = "msg is-ok";
+    if ((d.nova || d.nova2) && d.nova !== d.nova2) { m.textContent = "As novas senhas não conferem."; m.className = "msg"; return; }
+    if (d.nova && d.nova.length < 8) { m.textContent = "A nova senha precisa ter pelo menos 8 caracteres."; m.className = "msg"; return; }
+    api("conta", { nome: d.nome, usuario: d.usuario, atual: d.atual, nova: d.nova || "" }).then(function (j) {
+      m.textContent = d.nova ? "Conta e senha atualizadas!" : "Conta atualizada!"; m.className = "msg is-ok";
       fS.atual.value = fS.nova.value = fS.nova2.value = "";
-      $("#userName").textContent = d.usuario;
+      mostrarConta(j.usuario, j.nome);
+      toast("Minha conta atualizada");
     }).catch(function (err) { m.textContent = err.message; m.className = "msg"; });
   });
 
@@ -858,8 +937,10 @@
     site.destaques = site.destaques || [];
     site.anuncios = site.anuncios || [];
     site.jogos = site.jogos || [];
-    $("#userName").textContent = j.usuario;
     fS.usuario.value = j.usuario;
+    fS.nome.value = j.nome || "";
+    mostrarConta(j.usuario, j.nome);
+    preencherRodape();
     renderTudo();
     abrirAba();
   }).catch(function (err) { toast(err.message, true); });
