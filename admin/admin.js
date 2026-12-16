@@ -337,37 +337,17 @@
   }
 
   /* Card do locutor: mesmo HTML e CSS (css/locutor.css) do site */
-  var ALTURAS_EQ = [38, 62, 45, 80, 55, 92, 48, 70, 40, 66, 52, 84];
   function num(v, d) { v = parseFloat(v); return isFinite(v) ? v : d; }
-  function horarioLocutor(programa, grade) {
-    var alvo = String(programa || "").trim().toLowerCase();
-    if (!alvo) return "";
-    var dias = { semana: "", sabado: "", domingo: "" };
-    Object.keys(dias).forEach(function (d) {
-      ((grade || {})[d] || []).forEach(function (it) {
-        if (!dias[d] && String(it.titulo || "").trim().toLowerCase() === alvo) dias[d] = it.inicio;
-      });
-    });
-    var s = dias.semana, sa = dias.sabado, dom = dias.domingo;
-    var rotulo = s && sa && dom ? "Todo dia" : s && sa ? "Seg–Sáb" : s && dom ? "Seg–Sex e Dom" : s ? "Seg–Sex" : sa && dom ? "Sáb e Dom" : sa ? "Sábado" : dom ? "Domingo" : "";
-    var hora = s || sa || dom;
-    return rotulo ? rotulo + " · " + hora.replace(":", "h") : "";
-  }
   function htmlLocutor(l, i, opt) {
     var c = palette[i % palette.length];
-    var bars = ALTURAS_EQ.map(function (h) { return '<i style="--h:' + h + '%"></i>'; }).join("");
-    var tag = horarioLocutor(l.programa, opt.grade);
     var foto = opt.foto
-      ? '<img class="host__img" src="' + esc(opt.foto) + '" alt="' + esc(l.nome) + '" draggable="false" loading="lazy" style="--z:' + num(l.z, 1) + ";--x:" + num(l.x, 0) + ";--y:" + num(l.y, 4) + '">'
+      ? '<img class="host__img" src="' + esc(opt.foto) + '" alt="' + esc(l.nome) + '" draggable="false" loading="lazy" style="--z:' + num(l.z, 1) + ";--x:" + num(l.x, 0) + ";--y:" + num(l.y, 13) + '">'
       : '<span class="host__ini">' + esc(iniciais(l.nome)) + "</span>";
     return '<article class="host" style="--c1:' + c[0] + ";--c2:" + c[1] + '">' +
-      '<div class="host__photo"><span class="host__fx" aria-hidden="true">' +
-      '<i class="host__rays"></i><i class="host__waves"></i><b class="host__freq">' + esc(opt.freq || "104,9") + "</b>" +
-      '<i class="host__hatch"></i><i class="host__dots"></i><i class="host__halo"></i><i class="host__ring"></i>' +
-      '<i class="host__eq">' + bars + "</i></span>" + foto + "</div>" +
+      '<div class="host__photo"><span class="host__fx" aria-hidden="true"><i class="host__glow"></i><i class="host__arc"></i><i class="host__arc host__arc--2"></i>' +
+      '<b class="host__freq">' + esc(opt.freq || "104,9") + "</b></span>" + foto + "</div>" +
       '<img class="host__logo" src="' + opt.base + 'assets/img/icon-192.png" alt="" aria-hidden="true">' +
-      (tag ? '<span class="host__tag">' + esc(tag) + "</span>" : "") +
-      '<div class="host__info"><h3>' + esc(l.nome || "Nome do locutor") + "</h3>" + (l.programa ? "<p>" + esc(l.programa) + "</p>" : "") + "</div></article>";
+      '<div class="host__info"><small>No ar</small><h3>' + esc(l.nome || "Nome do locutor") + "</h3>" + (l.programa ? "<p>" + esc(l.programa) + "</p>" : "") + "</div></article>";
   }
   var palette = [["#0b5d2e", "#1f9d55"], ["#8a5a00", "#f0a31a"], ["#064e3b", "#0f9f6e"], ["#14532d", "#4d7c0f"]];
   var arrow = '<svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
