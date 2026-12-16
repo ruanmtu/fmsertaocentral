@@ -238,14 +238,18 @@ function nt_cabecalho(array $o): void
       <nav class="nav" id="nav" aria-label="Menu principal">
         <a href="./">Início</a>
         <a href="noticias.php" aria-current="page">Notícias</a>
-        <a href="./#mais-tocadas">Mais tocadas</a>
         <a href="./#programacao">Programação</a>
-        <a href="jogos.html">Futebol</a>
+        <a href="./#locutores">Locutores</a>
+        <a href="./#apoiadores">Apoiadores</a>
         <a href="./#contato">Contato</a>
+        <a href="admin/" class="nav__admin" target="fmsc-painel" rel="noopener" title="Painel de gestão" aria-label="Painel de gestão">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 5a3 3 0 0 1 6 0v3H9zm3 7a2 2 0 0 1 1 3.7V20h-2v-2.3A2 2 0 0 1 12 14z"/></svg><span>Painel de gestão</span>
+        </a>
       </nav>
-      <button class="btn btn--gold header__live" id="ntOuvir" aria-label="Ouvir ao vivo">
-        <span class="eqmini" aria-hidden="true"><i></i><i></i><i></i></span><span class="header__live-txt">Ouvir ao vivo</span>
-      </button>
+      <form class="hsearch" action="noticias.php" method="get" role="search">
+        <input type="search" name="q" placeholder="Buscar notícias" aria-label="Buscar notícias" autocomplete="off">
+        <button type="submit" aria-label="Buscar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 0 1 6 12l4.3 4.3-1.4 1.4-4.3-4.3A7.5 7.5 0 1 1 10.5 3zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11z"/></svg></button>
+      </form>
       <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav">
         <span></span><span></span>
       </button>
