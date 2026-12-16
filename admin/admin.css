@@ -945,21 +945,28 @@ img.nt-enq {
 .prev__tit { margin: 2.4rem 0 .4rem; font: 800 .8rem var(--font-head); text-transform: uppercase; letter-spacing: .16em; color: var(--muted); }
 section[data-tab=contato] .footer { margin-top: .6rem; border-radius: 22px; overflow: hidden; border: 1px solid var(--line); }
 
-/* ---------- Menu lateral: botões quadrados e centralizados (computador) ---------- */
+/* ---------- Menu lateral: atalhos iguais; fechado = quadrados centrados; aberto = mesma largura ---------- */
 @media (min-width: 761px) {
   .rail__nav, .rail__foot { padding-inline: 20px; }
   .rail__sec { width: 100%; }
+  /* fechado */
   .rail__perfil { width: 48px; height: 48px; margin: 0 auto .7rem; padding: 0; justify-content: center; border-radius: 14px; overflow: hidden; }
+  .rail__perfil .rail__marca { display: none; }
   .rail__perfil .rail__avatar { width: 36px; height: 36px; }
-  .rail__busca { width: 48px; height: 48px; margin: 0 auto .6rem; border-radius: 14px; }
+  .rail__busca { width: 48px; height: 48px; margin: 0 auto .6rem; padding: 0; justify-content: center; border-radius: 14px; }
+  .rail__busca input { display: none; }
   .rail__busca svg { margin: 0; }
-  .rail__nav a, .rail__foot a, .rail__foot button { width: 48px; height: 48px; min-height: 48px; padding: 0; gap: 0; justify-content: flex-start; }
-  .rail__ico { width: 48px; height: 48px; }
-  /* aberto (passando o mouse): tudo volta a ocupar a largura com o nome */
+  .rail__nav a, .rail__foot a, .rail__foot button { width: 48px; height: 48px; min-height: 48px; padding: 0; gap: 0; justify-content: center; }
+  .rail__txt { display: none; }
+  .rail__ico { width: 48px; height: 48px; flex: none; }
+  /* aberto: tudo com a mesma largura (a da coluna de atalhos) */
   .rail:hover .rail__nav a, .rail:hover .rail__foot a, .rail:hover .rail__foot button,
   .rail:focus-within .rail__nav a, .rail:focus-within .rail__foot a, .rail:focus-within .rail__foot button,
-  .rail.is-aberto .rail__nav a, .rail.is-aberto .rail__foot a, .rail.is-aberto .rail__foot button { width: 100%; gap: .6rem; }
-  .rail:hover .rail__perfil, .rail:focus-within .rail__perfil, .rail.is-aberto .rail__perfil { width: 100%; justify-content: flex-start; padding: 5px; }
-  .rail:hover .rail__busca, .rail:focus-within .rail__busca, .rail.is-aberto .rail__busca { width: 100%; }
+  .rail.is-aberto .rail__nav a, .rail.is-aberto .rail__foot a, .rail.is-aberto .rail__foot button { width: 100%; justify-content: flex-start; gap: .6rem; }
+  .rail:hover .rail__txt, .rail:focus-within .rail__txt, .rail.is-aberto .rail__txt { display: block; }
+  .rail:hover .rail__perfil, .rail:focus-within .rail__perfil, .rail.is-aberto .rail__perfil { width: auto; margin: 0 20px .7rem; padding: 5px; justify-content: flex-start; }
+  .rail:hover .rail__perfil .rail__marca, .rail:focus-within .rail__perfil .rail__marca, .rail.is-aberto .rail__perfil .rail__marca { display: flex; }
+  .rail:hover .rail__busca, .rail:focus-within .rail__busca, .rail.is-aberto .rail__busca { width: auto; margin: 0 20px .6rem; justify-content: flex-start; }
+  .rail:hover .rail__busca input, .rail:focus-within .rail__busca input, .rail.is-aberto .rail__busca input { display: block; }
   .rail:hover .rail__busca svg, .rail:focus-within .rail__busca svg, .rail.is-aberto .rail__busca svg { margin: 0 17px; }
 }
