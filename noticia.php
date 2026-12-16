@@ -66,6 +66,7 @@ $txtShare = $n['titulo'] . ' — ' . $url;
 <?php if ($previa): ?>
         <p class="nt-previa">Pré-visualização: esta notícia é um <strong>rascunho</strong> e ainda não aparece para o público.</p>
 <?php endif; ?>
+        <a href="noticias.php" class="nt-voltar" onclick="if (history.length > 1) { history.back(); return false; }"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20z"/></svg>Voltar</a>
         <nav class="nt-trilha" aria-label="Você está em">
           <a href="./">Início</a><span>/</span><a href="noticias.php">Notícias</a>
 <?php if ($n['categoria'] !== ''): ?>
@@ -80,11 +81,9 @@ $txtShare = $n['titulo'] . ' — ' . $url;
         <p class="nt-linhafina"><?= h($n['subtitulo']) ?></p>
 <?php endif; ?>
         <div class="nt-assinatura">
-          <span class="nt-avatar" aria-hidden="true"><?= h(mb_strtoupper(mb_substr($n['autor'] ?: 'R', 0, 1))) ?></span>
           <div>
-            <strong>Por <?= h($n['autor'] ?: $nomeRadio) ?></strong>
-            <span>
-              Publicado em <time datetime="<?= h($n['criado']) ?>"><?= h(nt_data($n['criado'])) ?></time>
+            <span class="nt-byline">
+              Publicado em <time datetime="<?= h($n['criado']) ?>"><?= h(nt_data($n['criado'])) ?></time> por <strong><?= h($n['autor'] ?: $nomeRadio) ?></strong>
 <?php if (!empty($n['atualizado'])): ?>
               · Atualizado em <time datetime="<?= h($n['atualizado']) ?>"><?= h(nt_data($n['atualizado'])) ?></time>
 <?php endif; ?>
