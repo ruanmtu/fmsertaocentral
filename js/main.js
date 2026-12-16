@@ -190,7 +190,7 @@
       var ico = $('.social [data-rede="' + k + '"] svg');
       var u = url.replace(/[?#].*$/, "").replace(/\/+$/, "").split("/").pop();
       var arroba = k === "facebook" ? "facebook.com/" + u : "@" + u.replace(/^@/, "");
-      return '<a class="csocial__item csocial__item--' + k + '" href="' + esc(url) + '" target="_blank" rel="noopener">' +
+      return '<a class="csocial__item csocial__item--' + k + '" href="' + esc(url) + '" target="_blank" rel="noopener" aria-label="' + nomesRede[k] + '" title="' + nomesRede[k] + '">' +
         (ico ? ico.outerHTML : "") + "<span><small>" + nomesRede[k] + "</small><b>" + esc(arroba) + "</b></span></a>";
     }).join("");
     $("#ctRedes").innerHTML = chips;
