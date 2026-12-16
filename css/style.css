@@ -157,7 +157,7 @@ svg { fill: currentColor; }
 }
 .ouvinte__chip .eqmini i { animation: eqm .9s ease-in-out infinite; }
 
-.hero { position: relative; padding: calc(var(--header-h) + 2.2rem) 0 4.5rem; overflow: hidden; isolation: isolate; }
+.hero { position: relative; padding: calc(var(--header-h) + 2.2rem) 0 1.2rem; overflow: hidden; isolation: isolate; }
 .hero__bg { position: absolute; inset: 0; z-index: -1; }
 .hero__bg::before {
   content: ""; position: absolute; inset: 0;
@@ -309,7 +309,7 @@ a.ad:hover { filter: brightness(1.06); }
 
 /* ---------- Faixa de apoiadores ---------- */
 /* faixa "Com o apoio de": o destaque fica à esquerda e as logos passam por trás dele */
-.strip { position: relative; padding: 2.5rem 0; }
+.strip { position: relative; padding: 1.6rem 0 2.5rem; }
 .strip__inner { position: relative; display: flex; align-items: center; min-height: 120px; }
 .strip__faixa {
   position: absolute; inset: 50% 0 auto; transform: translateY(-50%); z-index: 1; height: 120px;
@@ -688,7 +688,7 @@ a.flink:hover .flink__ico, button.flink:hover .flink__ico { background: rgba(246
   .nav__admin svg { width: 20px; height: 20px; }
   .nav__admin span { position: static; width: auto; height: auto; overflow: visible; clip: auto; }
 
-  .hero { padding: calc(var(--header-h) + 2.5rem) 0 3.5rem; }
+  .hero { padding: calc(var(--header-h) + 2.5rem) 0 1.2rem; }
   .hero__inner { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; }
   .player, .hero__visual { max-width: 560px; }
   .hero__inner { gap: 2rem; }
@@ -731,7 +731,7 @@ a.flink:hover .flink__ico, button.flink:hover .flink__ico { background: rgba(246
   .strip__inner { justify-content: center; }
   .strip .destaque { --dw: 230px; }
   /* no celular: a arte em cima e as logos passando logo abaixo */
-  .strip { padding: 2.2rem 0 1rem; }
+  .strip { padding: 1.6rem 0 1rem; }
   .strip__inner { flex-direction: column; min-height: 0; }
   .strip::before { display: none; }
   .strip__faixa {
