@@ -588,6 +588,12 @@ a.tick:hover img { transform: translateY(-3px) scale(1.04); }
 #apoiadores .filters button:hover { background: rgba(255, 255, 255, .1); border-color: rgba(255, 255, 255, .3); color: #fff; }
 #apoiadores .filters button[aria-selected="true"] { background: var(--gold); border-color: var(--gold); color: var(--ink); box-shadow: 0 10px 24px -12px rgba(246, 195, 59, .6); }
 #apoiadores .sponsor { border-color: rgba(255, 255, 255, .06); box-shadow: 0 18px 40px -24px rgba(0, 0, 0, .7); }
+/* cards comuns de apoiadores: parte de texto no amarelo da rádio */
+#apoiadores .sponsor:not(.sponsor--master) { background: var(--gold); border-color: rgba(11, 26, 17, .12); }
+#apoiadores .sponsor:not(.sponsor--master) .sponsor__body h3 { color: var(--ink); }
+#apoiadores .sponsor:not(.sponsor--master) .sponsor__cat { color: #0b3d20; }
+#apoiadores .sponsor:not(.sponsor--master) .sponsor__body p { color: rgba(11, 26, 17, .75); }
+#apoiadores .sponsor:not(.sponsor--master) .sponsor__body::before { background: linear-gradient(90deg, #0b3d20, var(--ink)); }
 /* sem bordas claras: a área da logo fica escura e a imagem cobre frestas de arredondamento */
 #apoiadores .sponsor__logo { background: #0b2416; }
 #apoiadores .sponsor__logo img { width: calc(100% + 2px); height: calc(100% + 2px); }
