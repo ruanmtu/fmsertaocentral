@@ -898,15 +898,15 @@ a.flink:hover .flink__ico, button.flink:hover .flink__ico { background: rgba(246
   .wave { height: 18px; }
   .volume { display: none; }
     .destaque { width: 100%; }
-  .strip { --dw: min(88vw, 380px); padding: 2rem 0 3.2rem; }
+  .strip { --dw: min(78vw, 340px); padding: 2rem 0 3.2rem; }
   .strip__inner { justify-content: center; }
-  .strip .destaque { --dw: min(88vw, 380px); }
+  .strip .destaque { --dw: min(78vw, 340px); }
   /* no celular: a arte em cima e as logos passando logo abaixo */
   .strip { padding: 1.6rem 0 1rem; }
   .strip__inner { flex-direction: column; min-height: 0; }
   .strip::before { display: none; }
   .strip__faixa {
-    position: relative; inset: auto; transform: none; width: 100vw; height: 108px; margin-top: 3.6rem;
+    position: relative; inset: auto; transform: none; width: 100vw; height: 108px; margin-top: 2.9rem;
     border-block: 1px solid var(--line); background: linear-gradient(90deg, rgba(34, 163, 90, .12), rgba(246, 195, 59, .07));
   }
   .strip:not(:has(.destaque:not([hidden]))) .strip__faixa { margin-top: 0; }
