@@ -81,6 +81,18 @@ $rodapeSite = str_replace(['href="./#', 'href="noticias.php"', 'href="admin/"', 
   });
   nav.addEventListener("click", function (e) { if (e.target.closest("a")) document.body.classList.remove("menu-open"); });
 })();
+// lupa: no celular, a primeira toque só abre a caixa de digitação (igual à página inicial)
+(function () {
+  var f = document.querySelector(".auth__site .hsearch");
+  if (!f) return;
+  f.addEventListener("submit", function (e) {
+    var i = f.querySelector("input");
+    if (!i || i.value.trim() || document.activeElement === i) return;
+    if (!window.matchMedia("(max-width: 900px)").matches) return;
+    e.preventDefault();
+    i.focus();
+  });
+})();
 </script>
   <!-- ===== Login / primeiro acesso ===== -->
   <main class="auth">
