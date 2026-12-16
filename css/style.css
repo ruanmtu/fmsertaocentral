@@ -960,7 +960,8 @@ a.flink:hover .flink__ico, button.flink:hover .flink__ico { background: rgba(246
   .sponsor--master .sponsor__body { padding: .9rem 1rem 1rem; }
   .cta { padding: 1.6rem; }
   .cta .btn { width: 100%; }
-  .footer__inner { grid-template-columns: 1fr; gap: 2.5rem; }
+  .footer__inner { grid-template-columns: 1fr; gap: 1.4rem; }
+  .footer__brand p { margin: .9rem 0 0; }
   .footer__logo img { height: 60px; }
   .brand__logo { height: 40px; }
   .to-top { right: 1rem; bottom: 5.6rem; width: 48px; height: 48px; }
