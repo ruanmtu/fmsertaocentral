@@ -143,6 +143,8 @@ svg { fill: currentColor; }
   /* recolhida: só o botão de lupa, sem borda; aberta: cápsula */
   .hsearch { width: 42px; height: 42px; padding: 0; justify-content: flex-end; flex: none; margin-left: auto; border-color: transparent; background: none; }
   .hsearch input { width: 0; flex: 0 0 0; padding: 0; opacity: 0; transition: width .25s var(--ease), opacity .2s; }
+  /* cursor de digitação mais alto, como no print: a altura do cursor segue a fonte e a linha */
+  .hsearch input { font-size: 1.05rem; line-height: 1.6; }
   .hsearch button { width: 40px; height: 40px; }
   /* aberta: ocupa só o espaço que sobra ao lado da logo, sem passar da borda da tela */
   .hsearch:focus-within, .hsearch:has(input:not(:placeholder-shown)) { width: auto; flex: 1 1 0; min-width: 0; max-width: 240px; padding: 0 .2rem 0 1rem; border-color: var(--line-2); background: rgba(255, 255, 255, .05); }
