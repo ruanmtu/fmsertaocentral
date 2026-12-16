@@ -362,7 +362,7 @@ a.tick:hover img { transform: translateY(-3px) scale(1.04); }
 @keyframes chamada { from { opacity: 0; transform: translate(-50%, -20%) scale(.85); } to { opacity: 1; transform: translate(-50%, -55%); } }
 
 /* ---------- Seções ---------- */
-.section { padding: 7rem 0; }
+.section { padding: 5rem 0; }
 .section--tight { padding: 4.5rem 0; }
 .section--alt { background: var(--bg-2); border-block: 1px solid var(--line); }
 .section__head { max-width: 640px; margin-bottom: 3rem; }
@@ -703,7 +703,7 @@ a.flink:hover .flink__ico, button.flink:hover .flink__ico { background: rgba(246
   .hero__inner { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; }
   .player, .hero__visual { max-width: 560px; }
   .hero__inner { gap: 2rem; }
-  .section { padding: 5rem 0; }
+  .section { padding: 4rem 0; }
   .hosts { grid-template-columns: repeat(2, 1fr); }
   .request { grid-template-columns: 1fr; gap: 2.2rem; padding: 2.2rem; border-radius: 28px; }
   .disco { display: none; }
@@ -750,7 +750,7 @@ a.flink:hover .flink__ico, button.flink:hover .flink__ico { background: rgba(246
   .tick { padding: 0 .7rem; }
   .tick img { width: 124px; height: 70px; }
   .destaque__chamada { font-size: .7rem; padding: .42rem .9rem; }
-  .section { padding: 4rem 0; }
+  .section { padding: 3.2rem 0; }
   .section--tight { padding: 3rem 0; }
   .section--features { padding: 1.6rem 0 0; }
   .section--features + .section { padding-top: 3rem; }
