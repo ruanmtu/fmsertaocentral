@@ -260,13 +260,52 @@ function nt_cabecalho(array $o): void
 
 function nt_rodape(array $site): void
 {
-    $nome = h($site['geral']['nome'] ?? 'FM Sertão Central');
+    // mesmo rodapé da página inicial (index.html), preenchido com os dados do site
+    $g = $site['geral'] ?? [];
+    $c = $site['contato'] ?? [];
+    $nome = h($g['nome'] ?? 'FM Sertão Central');
+    $whats = (string) ($g['whatsapp'] ?? '');
+    $email = (string) ($c['email'] ?? '');
+    $endereco = (string) ($c['endereco'] ?? '');
+    $mapa = $endereco !== '' ? 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode($endereco) : './#contato';
     ?>
   <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <a href="./#inicio" class="footer__logo" aria-label="FM Sertão Central 104,9 — início">
+          <img src="assets/img/logo-sem-sombra.webp" alt="FM Sertão Central 104,9" width="175" height="60" loading="lazy">
+        </a>
+        <p>O Sertão ligado em você. Música, informação e companhia 24 horas por dia, no rádio e na internet.</p>
+      </div>
+
+      <nav class="fcol" aria-label="Navegação">
+        <h4>Navegação</h4>
+        <a href="./#inicio" class="flink"><span class="flink__ico"><svg viewBox="0 0 24 24"><path d="M12 3 3 10.5V21h6.5v-6h5v6H21V10.5zm0 2.6 7 5.8V19h-2.5v-6h-9v6H5v-7.6z"/></svg></span>Início</a>
+        <a href="noticias.php" class="flink"><span class="flink__ico"><svg viewBox="0 0 24 24"><path d="M5 4h11a2 2 0 0 1 2 2v1h1a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a3 3 0 0 1-3-3V6a2 2 0 0 1 2-2zm13 5v9a1 1 0 0 0 1-1V9h-1zM6 7v3h5V7H6zm0 5v1.5h10V12H6zm0 3.5V17h10v-1.5H6zM13 7v1.5h3V7h-3z"/></svg></span>Notícias</a>
+        <a href="./#programacao" class="flink"><span class="flink__ico"><svg viewBox="0 0 24 24"><path d="M7 2v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2zM5 9h14v11H5zm2 2v2h2v-2zm4 0v2h2v-2zm4 0v2h2v-2z"/></svg></span>Programação</a>
+        <a href="./#locutores" class="flink"><span class="flink__ico"><svg viewBox="0 0 24 24"><path d="M12 2a4 4 0 0 1 4 4v5a4 4 0 0 1-8 0V6a4 4 0 0 1 4-4zm7 9a7 7 0 0 1-6 6.93V21h-2v-3.07A7 7 0 0 1 5 11h2a5 5 0 0 0 10 0z"/></svg></span>Locutores</a>
+      </nav>
+
+      <nav class="fcol" aria-label="Acesso rápido">
+        <h4>Acesso rápido</h4>
+        <a href="./#player" class="flink"><span class="flink__ico"><svg viewBox="0 0 24 24"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg></span>Ouvir ao vivo</a>
+        <a href="./#pedidos" class="flink"><span class="flink__ico"><svg viewBox="0 0 24 24"><path d="M19 3v12.5a3.5 3.5 0 1 1-2-3.16V7l-8 1.6v8.9a3.5 3.5 0 1 1-2-3.16V5.4z"/></svg></span>Peça sua música</a>
+        <a href="./#apoiadores" class="flink" data-seja-apoiador><span class="flink__ico"><svg viewBox="0 0 24 24"><path d="M3 10v4h3l5 4V6L6 10zm13.5-3.7-1.4 1.4a6 6 0 0 1 0 8.6l1.4 1.4a8 8 0 0 0 0-11.4zM14 9a3 3 0 0 1 0 6z"/></svg></span>Anuncie na rádio</a>
+        <a href="admin/" class="flink" target="fmsc-painel" rel="noopener"><span class="flink__ico"><svg viewBox="0 0 24 24"><path d="M10 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h5v-2H5V5h5zm4.6 4.4-1.4 1.4 2.2 2.2H8v2h7.4l-2.2 2.2 1.4 1.4L19.2 12z"/></svg></span>Área restrita</a>
+      </nav>
+
+      <div class="fcol">
+        <h4>Fale com a rádio</h4>
+        <a href="https://wa.me/<?= h($whats) ?>" class="flink" id="ftWhats" target="_blank" rel="noopener"<?= $whats === '' ? ' hidden' : '' ?>><span class="flink__ico"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></span><span>Contato</span></a>
+        <a href="mailto:<?= h($email) ?>" class="flink" id="ftEmail"<?= $email === '' ? ' hidden' : '' ?>><span class="flink__ico"><svg viewBox="0 0 24 24"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm0 4.2V18h16V8.2l-8 5-8-5zM4.6 6 12 10.6 19.4 6H4.6z"/></svg></span>E-mail</a>
+        <a href="<?= h($mapa) ?>" class="flink" id="ftEndereco" target="_blank" rel="noopener"<?= $endereco === '' ? ' hidden' : '' ?>><span class="flink__ico"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 1 7 7c0 5.25-7 13-7 13S5 14.25 5 9a7 7 0 0 1 7-7zm0 4.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z"/></svg></span>Localização</a>
+        <div class="flink flink--info"><span class="flink__ico"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20zm0 2a8 8 0 1 0 0 16 8 8 0 0 0 0-16zm1 3v4.6l3.4 3.4-1.4 1.4-4-4V7z"/></svg></span><span><strong>07:00h às 22:00h</strong></span></div>
+      </div>
+    </div>
+
     <div class="container footer__bottom">
       <p>© <?= date('Y') ?> <?= $nome ?> 104,9 | Todos os direitos reservados.</p>
-      <p>Desenvolvido por <a href="https://instagram.com/ruanmtu_" target="_blank" rel="noopener" class="dev">Ruan Uchoa
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.8 2h8.4A5.8 5.8 0 0 1 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8A5.8 5.8 0 0 1 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8A3.6 3.6 0 0 0 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6A3.6 3.6 0 0 0 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg></a></p>
+      <p><span class="dev-code" aria-hidden="true">&lt;/&gt;</span> Desenvolvido por <a href="https://instagram.com/ruanmtu_" target="_blank" rel="noopener" class="dev">Ruan Uchoa</a></p>
     </div>
   </footer>
   <script src="js/noticias.js?v=<?= substr(md5((string) @filemtime(__DIR__ . '/../js/noticias.js')), 0, 8) ?>"></script>
