@@ -513,6 +513,39 @@ a.tick:hover img { transform: translateY(-3px) scale(1.04); }
 .form__msg.is-ok { color: #4ade80; }
 .form__msg.is-error { color: #ff8080; }
 
+/* Pedidos — card liso, lista sem caixas e formulário com moldura dourada */
+.request { background: var(--surface); border-color: var(--line); box-shadow: none; }
+.request::before { height: 3px; }
+.request::after { -webkit-text-stroke-color: rgba(255, 255, 255, .05); }
+.checks { gap: 0; max-width: 26rem; }
+.checks li { background: none; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; padding: .85rem 0; }
+.checks li:last-child { border-bottom: 0; }
+.checks li:hover { transform: none; }
+.checks__ico { background: rgba(246, 195, 59, .12); color: var(--gold); border-radius: 50%; }
+.disco { opacity: .3; }
+.form {
+  grid-template-columns: minmax(0, 1fr); overflow: hidden; border-radius: 22px; border: 1px solid rgba(246, 195, 59, .28);
+  background: linear-gradient(180deg, rgba(246, 195, 59, .06), rgba(255, 255, 255, .015) 40%); box-shadow: none;
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+.form::before { content: ""; position: absolute; inset: 0 0 auto; height: 3px; background: linear-gradient(90deg, var(--gold), rgba(246, 195, 59, 0)); }
+.form__wa { background: var(--gold); color: var(--ink); box-shadow: none; }
+.form__wa svg { width: 22px; height: 22px; }
+.tipos { display: flex; gap: 0; padding: 4px; border-radius: 14px; background: rgba(255, 255, 255, .04); border: 1px solid var(--line); }
+.tipo { flex: 1; }
+.tipo span { flex-direction: row; justify-content: center; border: 0; background: none; border-radius: 10px; padding: .6rem .3rem; }
+.tipo svg { width: 16px; height: 16px; }
+.tipo input:checked + span { box-shadow: none; }
+.form label { font-size: .75rem; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
+.form input, .form textarea { border-radius: 12px; border-width: 1.5px; }
+.btn--pedido { background: var(--gold); color: var(--ink); box-shadow: 0 14px 28px -14px rgba(246, 195, 59, .7); border-radius: 12px; }
+.btn--pedido:hover { background: #ffd257; transform: translateY(-2px); }
+.btn--pedido svg { width: 19px; height: 19px; fill: currentColor; }
+.form__nota { margin: -.4rem 0 0; text-align: center; color: var(--muted); font-size: .78rem; }
+@media (max-width: 700px) {
+  .tipos { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+}
+
 /* ---------- Apoiadores (seção clara) ---------- */
 .section--light { background: var(--light); color: var(--ink); }
 .section--light .eyebrow { color: var(--green-2); }
