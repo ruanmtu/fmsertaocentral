@@ -302,7 +302,11 @@ a.ad:hover { filter: brightness(1.06); }
 /* ---------- Faixa de apoiadores ---------- */
 /* faixa "Com o apoio de": o destaque fica à esquerda e as logos passam por trás dele */
 .strip { position: relative; padding: 1.4rem 0 2.5rem; }
-@media (min-width: 901px) { .strip { margin-top: -5rem; } }
+@media (min-width: 901px) {
+  .strip { margin-top: -5rem; }
+  /* título no meio: mesma distância do cabeçalho e do card do Refis */
+  .hero__content { transform: translateY(-42px); }
+}
 .strip__inner { position: relative; display: flex; align-items: center; min-height: 132px; }
 .strip__faixa {
   position: absolute; inset: 50% 0 auto; transform: translateY(-50%); z-index: 1; height: 132px;
