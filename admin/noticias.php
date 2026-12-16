@@ -13,7 +13,24 @@ function nt_ler(): array
 {
     if (!is_file(NOTICIAS_FILE)) return [];
     $j = json_decode((string) file_get_contents(NOTICIAS_FILE), true);
-    return is_array($j['lista'] ?? null) ? $j['lista'] : [];
+    $lista = is_array($j['lista'] ?? null) ? $j['lista'] : [];
+    // migração única: cada notícia ganha o link limpo (só o nome); o link antigo continua valendo
+    if (array_filter($lista, fn($n) => empty($n['slugV']))) {
+        $usados = [];
+        foreach ($lista as $i => $n) {
+            $lista[$i]['slugAntigo'] = $n['slugAntigo'] ?? ($n['slug'] ?? '');
+            $lista[$i]['slug'] = nt_slug_livre((string) ($n['titulo'] ?? ''), $usados);
+            $lista[$i]['slugV'] = 2;
+            $usados[] = $lista[$i]['slug'];
+        }
+        try {
+            nt_gravar($lista);
+            return nt_ler();
+        } catch (RuntimeException $e) {
+            return $lista; // sem permissão de escrita: lê assim mesmo e tenta de novo depois
+        }
+    }
+    return $lista;
 }
 
 function nt_gravar(array $lista): void
@@ -34,18 +51,32 @@ function nt_publicadas(): array
     return array_values(array_filter(nt_ler(), fn($n) => !empty($n['publicada'])));
 }
 
+/** Acha a notícia pelo link limpo ou pelo link antigo (quem usa o antigo é redirecionado). */
 function nt_por_slug(string $slug): ?array
 {
-    foreach (nt_ler() as $n) if (($n['slug'] ?? '') === $slug) return $n;
-    return null;
+    $antigo = null;
+    foreach (nt_ler() as $n) {
+        if (($n['slug'] ?? '') === $slug) return $n;
+        if ($antigo === null && ($n['slugAntigo'] ?? '') === $slug) $antigo = $n;
+    }
+    return $antigo;
 }
 
-function nt_slug(string $titulo, string $id): string
+/** Nomes que não podem virar link de notícia (são páginas ou pastas do site). */
+const NT_RESERVADOS = ['noticia', 'noticias', 'registro', 'admin', 'assets', 'css', 'js', 'data', 'uploads', 'api', 'index', 'favicon', 'robots', 'sitemap'];
+
+/** Link limpo da notícia: só o nome, separado por traço (ex.: detran-ce-realiza-leilao). Sem repetir os já usados. */
+function nt_slug_livre(string $titulo, array $ocupados): string
 {
     $s = iconv('UTF-8', 'ASCII//TRANSLIT//IGNORE', $titulo) ?: $titulo;
     $s = strtolower(preg_replace('~[^A-Za-z0-9]+~', '-', $s));
-    $s = trim(substr(trim($s, '-'), 0, 70), '-');
-    return ($s !== '' ? $s . '-' : 'noticia-') . substr($id, 0, 4);
+    $s = trim(substr(trim($s, '-'), 0, 80), '-');
+    if ($s === '') $s = 'noticia';
+    if (in_array($s, NT_RESERVADOS, true)) $s .= '-noticia';
+    $base = $s;
+    $k = 2;
+    while (in_array($s, $ocupados, true)) $s = $base . '-' . $k++;
+    return $s;
 }
 
 function nt_texto_limpo(string $t, int $max): string
@@ -89,14 +120,14 @@ function nt_salvar(array $b, string $autor): array
             $atual['atualizado'] = $agora;      // edição depois de publicada
             $atual['editadoPor'] = $autor;
         }
-        $atual['slug'] = !empty($n['publicadaEm']) ? $n['slug'] : nt_slug($dados['titulo'], $id);
+        $atual['slug'] = !empty($n['publicadaEm']) ? $n['slug'] : nt_slug_livre($dados['titulo'], array_column(array_filter($lista, fn($o) => $o['id'] !== $id), 'slug'));
         $lista[$i] = $atual;
         nt_gravar($lista);
         return $atual;
     }
     if (count($lista) >= 2000) throw new InvalidArgumentException('Limite de notícias atingido. Exclua notícias antigas.');
     $id = bin2hex(random_bytes(6));
-    $nova = ['id' => $id, 'slug' => nt_slug($dados['titulo'], $id)] + $dados + [
+    $nova = ['id' => $id, 'slug' => nt_slug_livre($dados['titulo'], array_column($lista, 'slug')), 'slugV' => 2] + $dados + [
         'autor' => $autor, 'criado' => $agora, 'publicadaEm' => $dados['publicada'] ? $agora : '', 'atualizado' => '',
     ];
     $lista[] = $nova;
@@ -338,7 +369,7 @@ function nt_card(array $n, string $classe = ''): string
     $img = $n['imagem'] !== ''
         ? '<img class="nt-enq" src="' . h($n['imagem']) . '" alt="" loading="lazy" style="' . nt_enq($n) . '">'
         : '<span class="nt-card__semimg" aria-hidden="true"><img src="assets/img/icon-192.png" alt=""></span>';
-    return '<article class="nt-card ' . $classe . '"><a href="noticia.php?n=' . rawurlencode($n['slug']) . '" class="nt-card__link">' .
+    return '<article class="nt-card ' . $classe . '"><a href="./' . rawurlencode($n['slug']) . '" class="nt-card__link">' .
         '<div class="nt-card__img">' . $img . ($n['categoria'] !== '' ? '<span class="nt-cat">' . h($n['categoria']) . '</span>' : '') . '</div>' .
         '<div class="nt-card__body"><h3>' . h($n['titulo']) . '</h3>' .
         // só título e subtítulo; o que não cabe no cartão é cortado com "..." (ver css/noticias.css)

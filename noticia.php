@@ -22,6 +22,11 @@ if ($n && empty($n['publicada'])) {
 }
 
 $base = nt_url_base();
+// link antigo (com ?n= ou com o código no fim): vai para o link limpo
+if ($n && $n['slug'] !== $slug) {
+    header('Location: ' . $base . rawurlencode($n['slug']), true, 301);
+    exit;
+}
 if (!$n) {
     http_response_code(404);
     nt_cabecalho(['site' => $site, 'titulo' => 'Notícia não encontrada | FM Sertão Central 104,9', 'descricao' => 'Esta notícia não existe ou foi removida.']);
@@ -38,7 +43,7 @@ if (!$n) {
     exit;
 }
 
-$url    = $base . 'noticia.php?n=' . rawurlencode($n['slug']);
+$url    = $base . rawurlencode($n['slug']);
 $imgAbs = $n['imagem'] !== '' ? $base . $n['imagem'] : $base . 'assets/img/icon-512.png';
 $nomeRadio = $site['geral']['nome'] ?? 'FM Sertão Central';
 $ld = [

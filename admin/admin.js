@@ -965,7 +965,7 @@
         '<h3><button type="button" data-editar>' + esc(n.titulo) + "</button></h3>" +
         '<p class="ntl__meta">' + quando + "</p></div>" +
         '<div class="ntl__acoes">' +
-        '<a class="icon-btn" href="../noticia.php?n=' + encodeURIComponent(n.slug) + '" target="_blank" rel="noopener" title="' + (n.publicada ? "Ver no site" : "Pré-visualizar") + '" aria-label="Ver no site">↗</a>' +
+        '<a class="icon-btn" href="../' + encodeURIComponent(n.slug) + '" target="_blank" rel="noopener" title="' + (n.publicada ? "Ver no site" : "Pré-visualizar") + '" aria-label="Ver no site">↗</a>' +
         '<button type="button" class="btn btn--soft btn--sm" data-editar>Editar</button>' +
         '<button type="button" class="icon-btn" data-excluir title="Excluir" aria-label="Excluir">' + icoLixo + "</button>" +
         "</div></article>";
@@ -1029,7 +1029,7 @@
     $("#ntRascunho").textContent = e.publicada ? "Tirar do ar (voltar a rascunho)" : "Salvar como rascunho";
     var ver = $("#ntVer");
     ver.hidden = !e.slug;
-    if (e.slug) { ver.href = "../noticia.php?n=" + encodeURIComponent(e.slug); ver.textContent = e.publicada ? "Ver no site ↗" : "Pré-visualizar ↗"; }
+    if (e.slug) { ver.href = "../" + encodeURIComponent(e.slug); ver.textContent = e.publicada ? "Ver no site ↗" : "Pré-visualizar ↗"; }
     $("#ntExcluir").hidden = !e.id;
     $("#ntEstado").textContent = nt.sujo ? "Alterações não salvas" : e.id ? "Tudo salvo" : "";
     $("#ntEstado").className = "nted__estado" + (nt.sujo ? " is-dirty" : "");

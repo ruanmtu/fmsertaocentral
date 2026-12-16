@@ -28,7 +28,15 @@
   var utm = "";
   try { utm = new URLSearchParams(location.search).get("utm_source") || ""; } catch (e) {}
 
-  enviar({ k: "v", id: id, vi: vi, n: novo, p: location.pathname + (/noticia\.php$/.test(location.pathname) && new URLSearchParams(location.search).get("n") ? "?n=" + new URLSearchParams(location.search).get("n") : ""), r: document.referrer || "", u: utm });
+  // notícia: o link limpo (/nome-da-noticia) vira noticia.php?n=nome-da-noticia para o painel de visitas
+  var artigo = "";
+  if (document.querySelector(".nt-artigo")) {
+    artigo = /noticia\.php$/.test(location.pathname) ? new URLSearchParams(location.search).get("n") || "" : location.pathname.replace(/\/+$/, "").split("/").pop();
+  }
+  var pagina = location.pathname;
+  if (artigo) pagina = "/noticia.php?n=" + artigo;
+  else if (/noticia\.php$/.test(location.pathname) && new URLSearchParams(location.search).get("n")) pagina = location.pathname + "?n=" + new URLSearchParams(location.search).get("n");
+  enviar({ k: "v", id: id, vi: vi, n: novo, p: pagina, r: document.referrer || "", u: utm });
 
   /* Tempo ouvindo a rádio (qualquer <audio> da página). */
   var ouvindo = 0, desde = 0, avisouPlay = false;

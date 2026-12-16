@@ -565,7 +565,7 @@ var ICONES_REDE = {
     var img = safeImg(n.imagem)
       ? '<img class="nt-enq" src="' + esc(n.imagem) + '" alt="" loading="lazy" style="--z:' + num(n.z, 1) + ";--x:" + num(n.x, 0) + ";--y:" + num(n.y, 0) + ";--r:" + num(n.r, 1.7778) + '">'
       : '<span class="nt-card__semimg" aria-hidden="true"><img src="assets/img/icon-192.png" alt=""></span>';
-    return '<article class="nt-card"><a href="noticia.php?n=' + encodeURIComponent(n.slug) + '" class="nt-card__link">' +
+    return '<article class="nt-card"><a href="./' + encodeURIComponent(n.slug) + '" class="nt-card__link">' +
       '<div class="nt-card__img">' + img + (n.categoria ? '<span class="nt-cat">' + esc(n.categoria) + "</span>" : "") + "</div>" +
       '<div class="nt-card__body"><h3>' + esc(n.titulo) + "</h3>" + (n.subtitulo ? "<p>" + esc(n.subtitulo) + "</p>" : "") +
       "</div></a></article>";
