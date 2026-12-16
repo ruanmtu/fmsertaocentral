@@ -314,12 +314,20 @@ $v    = '?v=' . (@filemtime(__DIR__ . '/admin.js') ?: 1);
                 </div>
                 <div class="card">
                   <h3>Imagem de capa</h3>
-                  <label class="nted__capa" id="ntCapa" title="Enviar imagem">
-                    <span class="nted__capa-vazia"><svg viewBox="0 0 24 24"><path d="M9 3 7.2 5H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3.2L15 3zm3 5a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg>Clique para enviar<br><small>JPG, PNG ou WEBP · horizontal (16:9)</small></span>
-                    <img alt="" hidden>
-                    <input type="file" accept="image/png,image/jpeg,image/webp" hidden>
-                  </label>
-                  <button type="button" class="btn btn--link" id="ntSemCapa" hidden>Remover imagem</button>
+                  <div class="nted__capa" id="ntCapa" title="Arraste para enquadrar">
+                    <label class="nted__capa-vazia"><svg viewBox="0 0 24 24"><path d="M9 3 7.2 5H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3.2L15 3zm3 5a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg>Clique para enviar<br><small>JPG, PNG, WEBP ou AVIF · de preferência deitada (16:9)</small>
+                      <input type="file" accept="image/png,image/jpeg,image/webp,image/avif,.avif" hidden data-capa></label>
+                    <img class="nt-enq" alt="" draggable="false" hidden>
+                  </div>
+                  <div class="nted__enq" id="ntEnq" hidden>
+                    <div class="person__zoom"><span>Tamanho</span><input type="range" min="30" max="400" step="1" id="ntZoom" aria-label="Tamanho da imagem"><b id="ntZoomV">100%</b></div>
+                    <p class="person__dica">Arraste a imagem para enquadrar. A rodinha do mouse também aumenta e diminui. É assim que ela aparece no site.</p>
+                    <div class="nted__enq-botoes">
+                      <label class="btn btn--soft btn--sm">Trocar imagem<input type="file" accept="image/png,image/jpeg,image/webp,image/avif,.avif" hidden data-capa></label>
+                      <button type="button" class="icon-btn" id="ntCentro" title="Voltar ao enquadramento padrão" aria-label="Voltar ao enquadramento padrão"><svg viewBox="0 0 24 24"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM3 11h3v2H3zm15 0h3v2h-3zM11 3h2v3h-2zm0 15h2v3h-2z"/></svg></button>
+                      <button type="button" class="btn btn--link" id="ntSemCapa">Remover imagem</button>
+                    </div>
+                  </div>
                   <label>Legenda / crédito da foto <input id="ntLegenda" maxlength="200" placeholder="Ex.: Foto: Assessoria / Prefeitura"></label>
                 </div>
                 <div class="card">
@@ -598,7 +606,7 @@ $v    = '?v=' . (@filemtime(__DIR__ . '/admin.js') ?: 1);
           <div class="ap-edit__stage"><div class="ap-edit__card" id="logoPreview"></div></div>
           <div class="person__tools">
             <label class="btn btn--soft btn--sm"><svg viewBox="0 0 24 24"><path d="M5 20h14v-2H5zm7-16-5 5h3v6h4V9h3z"/></svg><span id="logoBtnTxt">Enviar logo</span>
-              <input type="file" accept="image/png,image/jpeg,image/webp,image/gif" id="logoFile" hidden>
+              <input type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/avif,.avif" id="logoFile" hidden>
             </label>
             <button type="button" class="icon-btn" id="logoCentro" title="Voltar ao enquadramento padrão" aria-label="Voltar ao enquadramento padrão"><svg viewBox="0 0 24 24"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM3 11h3v2H3zm15 0h3v2h-3zM11 3h2v3h-2zm0 15h2v3h-2z"/></svg></button>
             <button type="button" class="btn btn--link" id="logoRemover">Remover</button>

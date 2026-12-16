@@ -287,14 +287,15 @@
   // Fotos grandes (ex.: PNG recortado de 5 MB) são reduzidas no navegador antes de enviar.
   // O fundo transparente é mantido (WEBP ou PNG); fotos comuns viram WEBP/JPG leves.
   function reduzirImagem(file) {
-    if (!/^image\/(png|jpeg|webp)$/.test(file.type)) return Promise.resolve(file);
+    var avif = file.type === "image/avif" || /\.avif$/i.test(file.name || "");
+    if (!avif && !/^image\/(png|jpeg|webp)$/.test(file.type)) return Promise.resolve(file);
     return new Promise(function (ok) {
       var url = URL.createObjectURL(file);
       var img = new Image();
       img.onload = function () {
         URL.revokeObjectURL(url);
         var w = img.naturalWidth, h = img.naturalHeight;
-        if (file.size <= 1.2 * 1024 * 1024 && Math.max(w, h) <= LADO_MAX) return ok(file);
+        if (!avif && file.size <= 1.2 * 1024 * 1024 && Math.max(w, h) <= LADO_MAX) return ok(file);
         var k = Math.min(1, LADO_MAX / Math.max(w, h));
         var cv = document.createElement("canvas");
         cv.width = Math.round(w * k); cv.height = Math.round(h * k);
@@ -309,7 +310,7 @@
           if (b && b.type === "image/webp") return b;
           return gerar(alfa ? "image/png" : "image/jpeg", 0.88);
         }).then(function (b) {
-          if (!b || b.size >= file.size) return ok(file);
+          if (!b || (!avif && b.size >= file.size)) return ok(file);
           var ext = b.type.split("/")[1].replace("jpeg", "jpg");
           ok(new File([b], "foto." + ext, { type: b.type }));
         });
@@ -446,7 +447,7 @@
         '<div class="person__card' + (l.foto ? " tem-foto" : "") + '">' + cardAdmin(l, i) + "</div>" +
         '<div class="person__tools">' +
         '<label class="btn btn--soft btn--sm">' + icoFoto + (l.foto ? "Trocar foto" : "Enviar foto") +
-        '<input type="file" accept="image/png,image/jpeg,image/webp" hidden></label>' +
+        '<input type="file" accept="image/png,image/jpeg,image/webp,image/avif,.avif" hidden></label>' +
         (l.foto ? '<button class="icon-btn" data-centro title="Voltar ao enquadramento padrão" aria-label="Voltar ao enquadramento padrão">' + icoCentro + "</button>" : "") +
         "</div>" +
         (l.foto ? '<div class="person__zoom"><span>Tamanho</span><input type="range" min="30" max="300" step="1" data-zoom aria-label="Tamanho da foto"><b data-zoom-v></b></div>' +
@@ -660,7 +661,7 @@
       }
       return '<article class="adm-ad' + (a.ativo ? "" : " is-off") + '" data-i="' + i + '">' +
         '<label class="adm-ad__img" title="Trocar imagem">' + img +
-        '<input type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden><em>Trocar imagem</em></label>' +
+        '<input type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/avif,.avif" hidden><em>Trocar imagem</em></label>' +
         '<div class="adm-ad__fields">' +
         '<div class="grid-2">' + campo("Chamada (uma palavra acima da arte)", "etiqueta", 24, "Ex.: Oportunidade") +
         campo("Título", "titulo", 90, "Descrição da arte") + "</div>" +
@@ -738,7 +739,7 @@
   function htmlTime(t, lado, rotulo) {
     var crest = t.escudo ? '<img src="../' + esc(t.escudo) + '" alt="">' : '<span>Escudo</span>';
     return '<div class="fx-adm-time" data-lado="' + lado + '">' +
-      '<label class="fx-adm-crest" title="Enviar escudo">' + crest + '<input type="file" accept="image/png,image/jpeg,image/webp" hidden></label>' +
+      '<label class="fx-adm-crest" title="Enviar escudo">' + crest + '<input type="file" accept="image/png,image/jpeg,image/webp,image/avif,.avif" hidden></label>' +
       '<label class="fx-adm-nome">' + rotulo + ' <input data-t="nome" maxlength="40" list="fxTimes" placeholder="Nome do time" value="' + esc(t.nome) + '"></label>' +
       '<label class="fx-adm-sigla">Sigla <input data-t="sigla" maxlength="4" placeholder="ABC" value="' + esc(t.sigla) + '"></label>' +
       '<label class="fx-adm-gols">Gols <input data-t="gols" type="number" min="0" max="99" inputmode="numeric" value="' + esc(t.gols) + '"></label>' +
@@ -965,7 +966,7 @@
     }
     if (!itens.length) { box.innerHTML = '<p class="empty">Nada encontrado com esse filtro.</p>'; return; }
     box.innerHTML = itens.map(function (n) {
-      var img = n.imagem ? '<img src="../' + esc(n.imagem) + '" alt="" loading="lazy">' : '<span class="ntl__semimg">' + icoFoto + "</span>";
+      var img = n.imagem ? '<img class="nt-enq" src="../' + esc(n.imagem) + '" alt="" loading="lazy" style="--z:' + num(n.z, 1) + ";--x:" + num(n.x, 0) + ";--y:" + num(n.y, 0) + '">' : '<span class="ntl__semimg">' + icoFoto + "</span>";
       var quando = n.publicada
         ? "Publicada em " + dataHora(n.criado) + (n.autor ? " por <strong>" + esc(n.autor) + "</strong>" : "") + (n.atualizado ? " · atualizada em " + dataHora(n.atualizado) : "")
         : "Rascunho criado em " + dataHora(n.criado) + (n.autor ? " por " + esc(n.autor) : "");
@@ -1008,7 +1009,7 @@
   var F = { titulo: $("#ntTitulo"), sub: $("#ntSub"), texto: $("#ntTexto"), legenda: $("#ntLegenda"), cat: $("#ntCat") };
   function abrirEditor(n) {
     if (nt.sujo && !confirm("Há alterações não salvas na notícia aberta. Descartar?")) return;
-    nt.ed = n ? JSON.parse(JSON.stringify(n)) : { id: "", titulo: "", subtitulo: "", categoria: "", imagem: "", legenda: "", texto: "", publicada: false };
+    nt.ed = n ? JSON.parse(JSON.stringify(n)) : { id: "", titulo: "", subtitulo: "", categoria: "", imagem: "", z: 1, x: 0, y: 0, legenda: "", texto: "", publicada: false };
     F.titulo.value = nt.ed.titulo; F.sub.value = nt.ed.subtitulo; F.texto.value = nt.ed.texto;
     F.legenda.value = nt.ed.legenda; F.cat.value = nt.ed.categoria;
     nt.sujo = false;
@@ -1025,9 +1026,12 @@
     var e = nt.ed;
     $("#ntTituloConta").textContent = F.titulo.value.length + "/160";
     var img = $("#ntCapa img");
-    img.hidden = !e.imagem; if (e.imagem) img.src = "../" + e.imagem;
+    img.hidden = !e.imagem;
+    if (e.imagem && img.getAttribute("src") !== "../" + e.imagem) img.src = "../" + e.imagem;
     $(".nted__capa-vazia").hidden = !!e.imagem;
-    $("#ntSemCapa").hidden = !e.imagem;
+    $("#ntCapa").classList.toggle("tem-img", !!e.imagem);
+    $("#ntEnq").hidden = !e.imagem;
+    aplicarEnq();
     var info = [];
     info.push("<li><span>Situação</span><strong class=\"" + (e.publicada ? "is-pub" : "") + "\">" + (e.publicada ? "● No ar no site" : e.id ? "Rascunho (não aparece no site)" : "Nova notícia (ainda não salva)") + "</strong></li>");
     info.push("<li><span>Autor</span><strong>" + esc(e.autor || meuNome()) + "</strong></li>");
@@ -1061,14 +1065,49 @@
     fecharEditor(); renderNtLista();
   });
   $("#ntExcluir").addEventListener("click", function () { excluirNoticia(nt.ed); });
-  $("#ntCapa input").addEventListener("change", function (e) {
-    var f = e.target.files[0]; e.target.value = "";
-    if (!f) return;
-    toast("Enviando imagem…");
-    enviarImagem(f).then(function (c) { nt.ed.imagem = c; sujar(); toast("Imagem enviada."); })
-      .catch(function (err) { toast(err.message, true); });
+  $$("#ntEditor [data-capa]").forEach(function (inp) {
+    inp.addEventListener("change", function (e) {
+      var f = e.target.files[0]; e.target.value = "";
+      if (!f) return;
+      toast("Enviando imagem…");
+      enviarImagem(f).then(function (c) { nt.ed.imagem = c; nt.ed.z = 1; nt.ed.x = 0; nt.ed.y = 0; sujar(); toast("Imagem enviada. Arraste para enquadrar."); })
+        .catch(function (err) { toast(err.message, true); });
+    });
   });
   $("#ntSemCapa").addEventListener("click", function () { nt.ed.imagem = ""; sujar(); });
+
+  // enquadramento da capa: arrastar move, rodinha/controle muda o tamanho (igual aos apoiadores)
+  function aplicarEnq() {
+    var e = nt.ed, img = $("#ntCapa img");
+    if (!e) return;
+    e.z = num(e.z, 1); e.x = num(e.x, 0); e.y = num(e.y, 0);
+    img.style.setProperty("--z", e.z); img.style.setProperty("--x", e.x); img.style.setProperty("--y", e.y);
+    $("#ntZoom").value = Math.round(e.z * 100);
+    $("#ntZoomV").textContent = Math.round(e.z * 100) + "%";
+  }
+  (function () {
+    var quadro = $("#ntCapa"), ini = null;
+    quadro.addEventListener("pointerdown", function (ev) {
+      if (ev.button || !nt.ed || !nt.ed.imagem) return;
+      ini = { px: ev.clientX, py: ev.clientY, x: nt.ed.x, y: nt.ed.y, w: quadro.offsetWidth, h: quadro.offsetHeight };
+      quadro.setPointerCapture(ev.pointerId); quadro.classList.add("is-arrastando"); ev.preventDefault();
+    });
+    quadro.addEventListener("pointermove", function (ev) {
+      if (!ini) return;
+      nt.ed.x = +limitar(ini.x + (ev.clientX - ini.px) / ini.w * 100, -100, 100).toFixed(2);
+      nt.ed.y = +limitar(ini.y + (ev.clientY - ini.py) / ini.h * 100, -100, 100).toFixed(2);
+      aplicarEnq();
+    });
+    function soltar() { if (!ini) return; ini = null; quadro.classList.remove("is-arrastando"); sujar(); }
+    quadro.addEventListener("pointerup", soltar); quadro.addEventListener("pointercancel", soltar);
+    quadro.addEventListener("wheel", function (ev) {
+      if (!nt.ed || !nt.ed.imagem) return;
+      ev.preventDefault();
+      nt.ed.z = +limitar(nt.ed.z * (ev.deltaY < 0 ? 1.05 : 1 / 1.05), 0.3, 4).toFixed(3); aplicarEnq(); sujar();
+    }, { passive: false });
+    $("#ntZoom").addEventListener("input", function () { nt.ed.z = this.value / 100; aplicarEnq(); sujar(); });
+    $("#ntCentro").addEventListener("click", function () { nt.ed.z = 1; nt.ed.x = 0; nt.ed.y = 0; aplicarEnq(); sujar(); });
+  })();
 
   // barra de formatação: envolve a seleção
   $$(".nted__barra [data-fmt]").forEach(function (b) {
@@ -1088,7 +1127,7 @@
 
   function salvarNoticia(publicar) {
     var e = nt.ed;
-    var dados = { id: e.id, titulo: F.titulo.value, subtitulo: F.sub.value, texto: F.texto.value, legenda: F.legenda.value, categoria: F.cat.value, imagem: e.imagem, publicada: publicar };
+    var dados = { id: e.id, titulo: F.titulo.value, subtitulo: F.sub.value, texto: F.texto.value, legenda: F.legenda.value, categoria: F.cat.value, imagem: e.imagem, z: e.z, x: e.x, y: e.y, publicada: publicar };
     if (!dados.titulo.trim()) { toast("Escreva o título da notícia.", true); F.titulo.focus(); return; }
     if (publicar && !dados.texto.trim()) { toast("Escreva o texto da notícia antes de publicar.", true); F.texto.focus(); return; }
     if (!publicar && e.publicada && !confirm("A notícia vai sair do site e virar rascunho. Continuar?")) return;
@@ -1124,7 +1163,7 @@
           '<span class="tcl__ou">ou</span><input data-link placeholder="cole o link https de um arquivo MP3" aria-label="Link do áudio"></div>';
       return '<article class="tcl__item" data-i="' + i + '">' +
         '<span class="tcl__pos">' + (i + 1) + "º</span>" +
-        '<label class="tcl__foto" title="Foto do cantor">' + foto + '<input type="file" accept="image/png,image/jpeg,image/webp" hidden data-foto><em>Trocar</em></label>' +
+        '<label class="tcl__foto" title="Foto do cantor">' + foto + '<input type="file" accept="image/png,image/jpeg,image/webp,image/avif,.avif" hidden data-foto><em>Trocar</em></label>' +
         '<div class="tcl__campos"><div class="grid-2">' +
         '<label>Música <input data-k="musica" maxlength="80" placeholder="Nome da música" value="' + esc(m.musica) + '"></label>' +
         '<label>Cantor / banda <input data-k="artista" maxlength="80" placeholder="Quem canta" value="' + esc(m.artista) + '"></label></div>' + audio + "</div>" +

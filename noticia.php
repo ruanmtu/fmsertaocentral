@@ -102,7 +102,7 @@ $txtShare = $n['titulo'] . ' — ' . $url;
 
 <?php if ($n['imagem'] !== ''): ?>
       <figure class="container nt-capa">
-        <img src="<?= h($n['imagem']) ?>" alt="<?= h($n['legenda'] ?: $n['titulo']) ?>">
+        <div class="nt-capa__quadro"><img class="nt-enq" src="<?= h($n['imagem']) ?>" alt="<?= h($n['legenda'] ?: $n['titulo']) ?>" style="<?= nt_enq($n) ?>"></div>
 <?php if ($n['legenda'] !== ''): ?>
         <figcaption><?= h($n['legenda']) ?></figcaption>
 <?php endif; ?>

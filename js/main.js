@@ -13,7 +13,7 @@
     });
   }
   function safeLink(url) { return /^https?:\/\//i.test(url || "") ? url : ""; }
-  function safeImg(src) { return /^uploads\/[a-f0-9]+\.(jpg|png|webp|gif)$/.test(src || "") ? src : ""; }
+  function safeImg(src) { return /^uploads\/[a-f0-9]+\.(jpg|png|webp|gif|avif)$/.test(src || "") ? src : ""; }
   function iniciais(nome) {
     var p = String(nome || "").split(/\s+/).filter(function (w) { return w.length > 2; });
     return (p.slice(0, 2).map(function (w) { return w[0]; }).join("") || String(nome || "?").slice(0, 2)).toUpperCase();
@@ -573,7 +573,7 @@
   }
   function cardNoticia(n) {
     var img = safeImg(n.imagem)
-      ? '<img src="' + esc(n.imagem) + '" alt="" loading="lazy">'
+      ? '<img class="nt-enq" src="' + esc(n.imagem) + '" alt="" loading="lazy" style="--z:' + num(n.z, 1) + ";--x:" + num(n.x, 0) + ";--y:" + num(n.y, 0) + '">'
       : '<span class="nt-card__semimg" aria-hidden="true"><img src="assets/img/icon-192.png" alt=""></span>';
     return '<article class="nt-card"><a href="noticia.php?n=' + encodeURIComponent(n.slug) + '" class="nt-card__link">' +
       '<div class="nt-card__img">' + img + (n.categoria ? '<span class="nt-cat">' + esc(n.categoria) + "</span>" : "") + "</div>" +

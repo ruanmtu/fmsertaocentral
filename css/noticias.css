@@ -12,8 +12,8 @@
 }
 .nt-card__link:hover { transform: translateY(-3px); border-color: rgba(246, 195, 59, .35); box-shadow: 0 24px 50px -30px rgba(0, 0, 0, .9); }
 .nt-card__img { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: var(--surface-2); }
-.nt-card__img > img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease); }
-.nt-card__link:hover .nt-card__img > img { transform: scale(1.04); }
+.nt-card__img > img { width: 100%; height: 100%; object-fit: cover; transition: scale .6s var(--ease); }
+.nt-card__link:hover .nt-card__img > img { scale: 1.04; }
 .nt-card__semimg { position: absolute; inset: 0; display: grid; place-items: center; background: radial-gradient(80% 80% at 30% 20%, rgba(34, 163, 90, .35), transparent 70%), linear-gradient(135deg, #0d3a20, #07140c); }
 .nt-card__semimg img { width: 64px; height: 64px; opacity: .55; }
 .nt-card__body { padding: 1.1rem 1.2rem 1.25rem; display: flex; flex-direction: column; gap: .45rem; flex: 1; }
@@ -194,3 +194,11 @@
   .home-nt__grade.is-um > .nt-card:first-child h3 { font-size: 1.6rem; }
   .home-nt__grade.is-um > .nt-card:first-child .nt-meta { margin-top: .6rem; }
 }
+
+/* Capa enquadrada no painel: preenche o quadro 16:9; o painel guarda tamanho (--z) e posição (--x/--y) */
+img.nt-enq {
+  position: absolute; left: calc(50% + var(--x, 0) * 1%); top: calc(50% + var(--y, 0) * 1%);
+  width: 100%; height: 100%; max-width: none; max-height: none; object-fit: cover;
+  transform: translate(-50%, -50%) scale(var(--z, 1)); border-radius: 0;
+}
+.nt-capa__quadro { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: var(--radius); background: var(--surface-2); }

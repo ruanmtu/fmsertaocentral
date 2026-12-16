@@ -65,8 +65,11 @@ function nt_salvar(array $b, string $autor): array
         'titulo'    => nt_texto_limpo((string) ($b['titulo'] ?? ''), 160),
         'subtitulo' => nt_texto_limpo((string) ($b['subtitulo'] ?? ''), 300),
         'categoria' => nt_texto_limpo((string) ($b['categoria'] ?? ''), 30),
-        'imagem'    => preg_match('~^uploads/[a-f0-9]+\.(jpg|png|webp|gif)$~', (string) ($b['imagem'] ?? '')) ? $b['imagem'] : '',
+        'imagem'    => preg_match('~^uploads/[a-f0-9]+\.(jpg|png|webp|gif|avif)$~', (string) ($b['imagem'] ?? '')) ? $b['imagem'] : '',
         'legenda'   => nt_texto_limpo((string) ($b['legenda'] ?? ''), 200),
+        'z'         => round(max(0.3, min(4, (float) ($b['z'] ?? 1))), 3),
+        'x'         => round(max(-100, min(100, (float) ($b['x'] ?? 0))), 2),
+        'y'         => round(max(-100, min(100, (float) ($b['y'] ?? 0))), 2),
         'texto'     => nt_texto_limpo((string) ($b['texto'] ?? ''), 30000),
         'publicada' => !empty($b['publicada']),
     ];
@@ -115,7 +118,7 @@ function nt_resumo(array $n): array
 {
     return [
         'slug' => $n['slug'], 'titulo' => $n['titulo'], 'subtitulo' => $n['subtitulo'], 'categoria' => $n['categoria'],
-        'imagem' => $n['imagem'], 'autor' => $n['autor'], 'criado' => $n['criado'], 'atualizado' => $n['atualizado'] ?? '',
+        'imagem' => $n['imagem'], 'z' => $n['z'] ?? 1, 'x' => $n['x'] ?? 0, 'y' => $n['y'] ?? 0, 'autor' => $n['autor'], 'criado' => $n['criado'], 'atualizado' => $n['atualizado'] ?? '',
         'leitura' => nt_leitura($n['texto'] ?? ''), 'quando' => nt_data_curta($n['criado']),
     ];
 }
@@ -269,10 +272,16 @@ function nt_rodape(array $site): void
 <?php
 }
 
+/** Enquadramento da capa (tamanho e posição escolhidos no painel). */
+function nt_enq(array $n): string
+{
+    return '--z:' . (float) ($n['z'] ?? 1) . ';--x:' . (float) ($n['x'] ?? 0) . ';--y:' . (float) ($n['y'] ?? 0);
+}
+
 function nt_card(array $n, string $classe = ''): string
 {
     $img = $n['imagem'] !== ''
-        ? '<img src="' . h($n['imagem']) . '" alt="" loading="lazy">'
+        ? '<img class="nt-enq" src="' . h($n['imagem']) . '" alt="" loading="lazy" style="' . nt_enq($n) . '">'
         : '<span class="nt-card__semimg" aria-hidden="true"><img src="assets/img/icon-192.png" alt=""></span>';
     return '<article class="nt-card ' . $classe . '"><a href="noticia.php?n=' . rawurlencode($n['slug']) . '" class="nt-card__link">' .
         '<div class="nt-card__img">' . $img . ($n['categoria'] !== '' ? '<span class="nt-cat">' . h($n['categoria']) . '</span>' : '') . '</div>' .

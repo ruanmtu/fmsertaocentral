@@ -23,7 +23,7 @@
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
   }
-  function img(src) { return /^uploads\/[a-f0-9]{16,40}\.(jpg|png|webp|gif)$/.test(src || "") ? src : ""; }
+  function img(src) { return /^uploads\/[a-f0-9]{16,40}\.(jpg|png|webp|gif|avif)$/.test(src || "") ? src : ""; }
 
   function quando(j) {
     var d = String(j.data || "").split("-"), h = String(j.hora || "00:00").split(":");

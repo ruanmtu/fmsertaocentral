@@ -250,7 +250,7 @@ function url_field($v): string
 function upload_field($v): string
 {
     $v = str_field($v, 200);
-    return preg_match('~^uploads/[a-f0-9]{16,40}\.(jpg|png|webp|gif)$~', $v) ? $v : '';
+    return preg_match('~^uploads/[a-f0-9]{16,40}\.(jpg|png|webp|gif|avif)$~', $v) ? $v : '';
 }
 
 /** Áudio das "mais tocadas": arquivo enviado pelo painel ou link https direto. */
@@ -427,10 +427,16 @@ function handle_upload(array $file): string
     }
     if ($file['size'] > MAX_UPLOAD) json_out(['erro' => 'Imagem muito grande (máximo 3 MB).'], 400);
 
-    $types = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/webp' => 'webp', 'image/gif' => 'gif'];
+    $types = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/webp' => 'webp', 'image/gif' => 'gif', 'image/avif' => 'avif'];
     $mime  = (new finfo(FILEINFO_MIME_TYPE))->file($file['tmp_name']);
-    if (!isset($types[$mime]) || @getimagesize($file['tmp_name']) === false) {
-        json_out(['erro' => 'Formato não aceito. Envie JPG, PNG, WEBP ou GIF.'], 400);
+    if ($mime !== 'image/avif' && $mime !== 'image/heif') { // getimagesize nem sempre lê AVIF em PHP antigo
+        if (!isset($types[$mime]) || @getimagesize($file['tmp_name']) === false) $mime = '';
+    } else {
+        $ini = (string) file_get_contents($file['tmp_name'], false, null, 4, 8);
+        $mime = str_starts_with($ini, 'ftypavi') ? 'image/avif' : '';
+    }
+    if ($mime === '' || !isset($types[$mime])) {
+        json_out(['erro' => 'Formato não aceito. Envie JPG, PNG, WEBP, AVIF ou GIF.'], 400);
     }
     if (!is_dir(UPLOAD_DIR)) @mkdir(UPLOAD_DIR, 0755, true);
     $name = bin2hex(random_bytes(12)) . '.' . $types[$mime];
