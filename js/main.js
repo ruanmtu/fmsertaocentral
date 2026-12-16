@@ -568,8 +568,7 @@ var ICONES_REDE = {
     return '<article class="nt-card"><a href="noticia.php?n=' + encodeURIComponent(n.slug) + '" class="nt-card__link">' +
       '<div class="nt-card__img">' + img + (n.categoria ? '<span class="nt-cat">' + esc(n.categoria) + "</span>" : "") + "</div>" +
       '<div class="nt-card__body"><h3>' + esc(n.titulo) + "</h3>" + (n.subtitulo ? "<p>" + esc(n.subtitulo) + "</p>" : "") +
-      '<span class="nt-meta"><time datetime="' + esc(n.criado) + '">' + esc(n.quando || dataCurta(n.criado)) + "</time>" +
-      (n.autor ? " · Por " + esc(n.autor) : "") + "</span></div></a></article>";
+      "</div></a></article>";
   }
   function renderNoticiasHome() {
     var bloco = $("#ntBloco"), grade = $("#ntGrade");
