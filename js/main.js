@@ -163,6 +163,9 @@
     $("#ctEndereco").hidden = !c.endereco;
     var mapa = c.endereco ? "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(c.endereco) : "#contato";
     $("#ctEndereco").href = mapa;
+    // mapa embutido do Google Maps para o mesmo endereço (sem chave de API)
+    $("#ctMapa").src = c.endereco ? "https://www.google.com/maps?q=" + encodeURIComponent(c.endereco) + "&output=embed" : "";
+    $("#ctMapaWrap").hidden = !c.endereco;
 
     // rodapé: "Fale com a rádio"
     var fw = $("#ftWhats");
