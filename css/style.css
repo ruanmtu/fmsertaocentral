@@ -236,7 +236,7 @@ svg { fill: currentColor; }
 }
 @media (max-width: 700px) {
   /* menor no celular: fica entre o cabeçalho e o título, sem encostar em nenhum dos dois */
-  .hero__marca { top: -72px; right: 0; width: 50px; }
+  .hero__marca { top: -69px; right: 0; width: 50px; }
 }
 @media (prefers-reduced-motion: reduce) { .hero__marca { animation: none; } }
 .hero__actions { display: flex; flex-wrap: wrap; gap: .8rem; }
