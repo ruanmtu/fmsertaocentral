@@ -41,3 +41,16 @@
     });
   });
 })();
+
+/* celular: a lupa fechada abre a caixa de digitação em vez de ir direto para as notícias */
+(function () {
+  var f = document.querySelector(".hsearch");
+  if (!f) return;
+  f.addEventListener("submit", function (e) {
+    var i = f.querySelector("input");
+    if (!i || i.value.trim() || document.activeElement === i) return;
+    if (!window.matchMedia("(max-width: 900px)").matches) return;
+    e.preventDefault();
+    i.focus();
+  });
+})();
