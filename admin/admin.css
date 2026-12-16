@@ -1039,3 +1039,18 @@ section[data-tab=contato] .footer { margin-top: .6rem; border-radius: 22px; over
   .auth__art img { width: 170px; height: 170px; }
   .auth__hero-logo { width: 200px; }
 }
+
+/* login no computador: tudo se ajusta à altura da janela, sem rolagem */
+@media (min-width: 861px) {
+  .auth__shell { height: 100vh; height: 100dvh; min-height: 0; overflow: hidden; }
+  .auth__hero { height: 100%; min-height: 0; overflow: hidden; padding: clamp(1.2rem, 3.4vh, 2.4rem) 4.2rem 0; }
+  .auth__card { height: 100%; min-height: 0; overflow: hidden; padding: clamp(1.2rem, 4vh, 3rem) clamp(3rem, 7vw, 7.5rem); }
+  .auth__hero-logo { width: clamp(150px, 15vw, 200px); }
+  .auth__hero h2 { font-size: clamp(2.2rem, min(4vw, 6vh), 3.7rem); margin-top: clamp(.6rem, 1.6vh, 1.1rem); }
+  .auth__art { width: clamp(230px, 30vw, 340px); height: clamp(230px, 30vw, 340px); top: clamp(.4rem, 1.4vh, 1rem); right: 2rem; }
+  .auth__art img { width: clamp(115px, 13vw, 170px); height: clamp(115px, 13vw, 170px); }
+  .auth__feats { margin-top: clamp(.7rem, 2.4vh, 1.5rem); gap: clamp(.35rem, 1vh, .6rem); }
+  .auth__feats li { padding: clamp(.35rem, 1.1vh, .65rem) 1rem; }
+  .auth__feats svg { width: clamp(32px, 4vh, 40px); height: clamp(32px, 4vh, 40px); }
+  .auth__eq { height: clamp(40px, 11vh, 110px); }
+}
