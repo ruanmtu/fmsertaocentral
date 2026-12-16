@@ -1199,9 +1199,15 @@
       if (au && pl) {
         var fmt = function (t) { t = Math.max(0, Math.floor(t || 0)); return Math.floor(t / 60) + ":" + String(t % 60).padStart(2, "0"); };
         var tempo = $("[data-tempo]", el), barra = $("i", pg);
+        var falhou = function () { toast("Não consegui tocar este trecho. Confira o arquivo ou envie de novo.", true); };
         pl.addEventListener("click", function () {
-          if (au.paused) { $$("#listaTocadas audio").forEach(function (o) { if (o !== au) o.pause(); }); au.play(); } else au.pause();
+          if (!au.paused) { au.pause(); return; }
+          $$("#listaTocadas audio").forEach(function (o) { if (o !== au) o.pause(); });
+          // o navegador pode recusar o play (arquivo ainda carregando ou fora do ar): avisa em vez de ficar parado
+          var tocou = au.play();
+          if (tocou && tocou.catch) tocou.catch(falhou);
         });
+        au.addEventListener("error", falhou);
         au.addEventListener("play", function () { pl.innerHTML = icoPausa; pl.classList.add("is-tocando"); });
         au.addEventListener("pause", function () { pl.innerHTML = icoPlay; pl.classList.remove("is-tocando"); });
         au.addEventListener("ended", function () { pl.innerHTML = icoPlay; pl.classList.remove("is-tocando"); });
