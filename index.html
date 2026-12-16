@@ -74,47 +74,45 @@
 
           <!-- Player -->
           <aside class="player" id="player" aria-label="Player da rádio">
-            <div class="player__top">
-              <div class="player__art">
-                <img src="assets/img/logo.webp" alt="FM Sertão Central 104,9" width="1237" height="1576">
-              </div>
-              <div class="player__now">
-                <span class="label"><span class="live-dot"></span> Tocando agora</span>
-                <strong class="player__show" id="nowShow">Programação ao vivo</strong>
-                <span class="player__host" id="nowHost">FM Sertão Central</span>
-              </div>
-              <span class="player__ao-vivo">Ao vivo</span>
+            <div class="player__head">
+              <span class="player__live"><span class="live-dot"></span>Ao vivo</span>
+              <span class="player__freq"><img src="assets/img/icon-192.png" alt="" width="28" height="28"><b>104,9</b> FM</span>
+              <button type="button" class="player__pop" data-popout title="Ouvir em janela separada: a rádio continua tocando mesmo se você fechar o site" aria-label="Ouvir em janela separada"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7h-2V6.4l-8.3 8.3-1.4-1.4L17.6 5H14zM5 5h6v2H5v12h12v-6h2v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/></svg></button>
             </div>
 
-            <div class="wave" id="wave" aria-hidden="true"></div>
-
-            <div class="progress" aria-hidden="true">
-              <div class="progress__bar"><span id="nowProgress"></span></div>
-              <div class="progress__times"><span id="nowStart">--:--</span><span id="nowEnd">--:--</span></div>
-            </div>
-
-            <div class="player__controls">
-              <button class="play" data-play aria-label="Tocar ou pausar a rádio">
+            <div class="player__main">
+              <button class="play play--xl" data-play aria-label="Tocar ou pausar a rádio">
                 <svg class="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>
                 <svg class="i-pause" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
                 <span class="spinner"></span>
               </button>
-              <div class="player__status">
-                <strong>104,9 FM</strong>
-                <span id="playerStatus">Clique para ouvir</span>
+              <div class="player__now">
+                <span class="label">Tocando agora</span>
+                <strong class="player__show" id="nowShow">Programação ao vivo</strong>
+                <span class="player__host" id="nowHost">FM Sertão Central</span>
+                <span class="player__status" id="playerStatus">Clique para ouvir</span>
+              </div>
+            </div>
+
+            <div class="player__eq">
+              <div class="wave" id="wave" aria-hidden="true"></div>
+              <div class="progress" aria-hidden="true">
+                <div class="progress__bar"><span id="nowProgress"></span></div>
+                <div class="progress__times"><span id="nowStart">--:--</span><span id="nowEnd">--:--</span></div>
+              </div>
+            </div>
+
+            <div class="player__foot">
+              <div class="player__next">
+                <span>A seguir</span>
+                <strong id="nextShow">—</strong>
+                <time id="nextTime"></time>
               </div>
               <label class="volume">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg>
                 <input type="range" id="volume" min="0" max="1" step="0.01" value="0.8" aria-label="Volume">
               </label>
             </div>
-
-            <div class="player__next">
-              <span>A seguir</span>
-              <strong id="nextShow">—</strong>
-              <time id="nextTime"></time>
-            </div>
-            <button type="button" class="popout player__popout" data-popout title="Abre uma janelinha só com a rádio: ela continua tocando mesmo se você fechar o site"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7h-2V6.4l-8.3 8.3-1.4-1.4L17.6 5H14zM5 5h6v2H5v12h12v-6h2v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/></svg>Ouvir em janela separada</button>
           </aside>
         </div>
       </div>
