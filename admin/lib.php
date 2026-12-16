@@ -147,7 +147,7 @@ function read_site(): array
  * troca programação e locutores pelos do modelo (site.default.json) uma única vez.
  * Fotos já enviadas são mantidas para locutores de mesmo nome.
  */
-const GRADE_ATUAL = 6; // 2 = programação e locutores, 3 = contato e redes, 4 = logos 16:9 e destaque, 5 = slogan, 6 = Refis
+const GRADE_ATUAL = 7; // 2 = programação e locutores, 3 = contato e redes, 4 = logos 16:9 e destaque, 5 = slogan, 6 = Refis, 7 = chamada do Refis
 
 function precisa_grade(array $site): bool
 {
@@ -194,6 +194,11 @@ function aplicar_grade(array $site): array
         foreach ($site['anuncios'] ?? [] as $i => $a) {
             $site['anuncios'][$i]['etiqueta'] = ''; $site['anuncios'][$i]['botao'] = '';
             if (($a['link'] ?? '') === '#contato') $site['anuncios'][$i]['link'] = '';
+        }
+    }
+    if ($versao < 7) {
+        foreach ($site['anuncios'] ?? [] as $i => $a) {
+            if (($a['imagem'] ?? '') === 'uploads/5aef3f5390b1ae3834b788b0.webp' && ($a['etiqueta'] ?? '') === '') $site['anuncios'][$i]['etiqueta'] = 'Oportunidade';
         }
     }
     if ($versao >= 2) { $site['grade'] = GRADE_ATUAL; return $site; }

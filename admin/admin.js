@@ -592,7 +592,8 @@
         '<label class="adm-ad__img" title="Trocar imagem">' + img +
         '<input type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden><em>Trocar imagem</em></label>' +
         '<div class="adm-ad__fields">' +
-        campo("Título", "titulo", 90, "Deixe vazio para banner só com imagem") +
+        '<div class="grid-2">' + campo("Chamada (uma palavra acima da arte)", "etiqueta", 24, "Ex.: Oportunidade") +
+        campo("Título", "titulo", 90, "Descrição da arte") + "</div>" +
         campo("Subtítulo", "texto", 260, "Uma frase curta de apoio ao título", true) +
         campo("Link ao clicar (opcional)", "link", 500, "https://") +
         '<div class="adm-ad__foot">' +

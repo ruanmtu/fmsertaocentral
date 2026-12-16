@@ -61,18 +61,15 @@
           <h1><span data-c="heroTitulo">O Sertão</span> <em data-c="heroDestaque">ligado em você</em>.</h1>
           <p class="hero__lead" data-c="heroTexto">Música boa, informação de verdade e a companhia de sempre. Sintonize 104,9 FM ou ouça de qualquer lugar, aqui mesmo no site.</p>
 
+          <div class="hero__actions">
+            <button class="btn btn--gold btn--lg" data-play>
+              <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>
+              <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+              <span class="play-label">Ouvir ao vivo</span>
+            </button>
+            <a href="#pedidos" class="btn btn--line btn--lg">Peça sua música</a>
+          </div>
           <div class="hero__baixo">
-            <!-- Em destaque: arte quadrada (1080 × 1080), já visível ao abrir o site -->
-            <div class="destaque" id="publicidade" aria-label="Em destaque" hidden>
-              <div class="ads__viewport"><div class="ads__track" id="adsTrack"></div></div>
-              <div class="destaque__bar">
-                <div class="ads__dots" id="adsDots" role="tablist" aria-label="Escolher destaque"></div>
-                <div class="ads__nav" id="adsNav">
-                  <button type="button" class="ads__arrow" data-dir="-1" aria-label="Destaque anterior"><svg viewBox="0 0 24 24"><path d="M15.4 5.4 14 4l-8 8 8 8 1.4-1.4L8.8 12z"/></svg></button>
-                  <button type="button" class="ads__arrow" data-dir="1" aria-label="Próximo destaque"><svg viewBox="0 0 24 24"><path d="M8.6 5.4 10 4l8 8-8 8-1.4-1.4 6.6-6.6z"/></svg></button>
-                </div>
-              </div>
-            </div>
             <ul class="hero__meta">
               <li><strong>24h</strong><span>no ar</span></li>
               <li><strong>104,9</strong><span>FM</span></li>
@@ -137,10 +134,23 @@
     </section>
 
     <!-- ================= Faixa de apoiadores ================= -->
-    <section class="strip" aria-label="Apoiadores" id="strip">
+    <section class="strip" aria-label="Destaque e apoiadores" id="strip">
       <div class="container strip__inner">
-        <span class="strip__label">Com o apoio de</span>
-        <div class="marquee"><div class="marquee__track" id="ticker"></div></div>
+      <!-- Em destaque: arte quadrada (1080 × 1080); as logos dos apoiadores passam por trás -->
+      <div class="destaque" id="publicidade" aria-label="Em destaque" hidden>
+        <span class="destaque__chamada" id="adsChamada" hidden></span>
+        <div class="ads__viewport"><div class="ads__track" id="adsTrack"></div></div>
+        <div class="destaque__bar">
+          <div class="ads__dots" id="adsDots" role="tablist" aria-label="Escolher destaque"></div>
+          <div class="ads__nav" id="adsNav">
+            <button type="button" class="ads__arrow" data-dir="-1" aria-label="Destaque anterior"><svg viewBox="0 0 24 24"><path d="M15.4 5.4 14 4l-8 8 8 8 1.4-1.4L8.8 12z"/></svg></button>
+            <button type="button" class="ads__arrow" data-dir="1" aria-label="Próximo destaque"><svg viewBox="0 0 24 24"><path d="M8.6 5.4 10 4l8 8-8 8-1.4-1.4 6.6-6.6z"/></svg></button>
+          </div>
+        </div>
+      </div>
+        <div class="strip__faixa">
+          <div class="marquee"><div class="marquee__track" id="ticker"></div></div>
+        </div>
       </div>
     </section>
 

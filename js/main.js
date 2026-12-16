@@ -353,11 +353,13 @@
   function ativos() { return (site.apoiadores || []).filter(function (s) { return s.ativo; }); }
 
   function renderTicker() {
-    var list = ativos();
-    if (!list.length) { $("#strip").hidden = true; return; }
+    // só a logomarca passando: apoiadores sem logo ficam fora da faixa
+    var list = ativos().filter(function (s) { return safeImg(s.logo); });
+    $(".strip__faixa").hidden = !list.length;
+    if (!list.length) return;
     var item = function (s) {
       var img = safeImg(s.logo), link = safeLink(s.link);
-      var inner = (img ? '<img src="' + esc(img) + '" alt="" loading="lazy">' : "") + "<span>" + esc(s.nome) + "</span>";
+      var inner = '<img src="' + esc(img) + '" alt="' + esc(s.nome) + '" title="' + esc(s.nome) + '" loading="lazy">';
       return link ? '<a class="tick" href="' + esc(link) + '" target="_blank" rel="noopener">' + inner + "</a>"
                   : '<span class="tick">' + inner + "</span>";
     };
@@ -440,6 +442,8 @@
     var sec = $("#publicidade");
     ads.n = lista.length;
     sec.hidden = !ads.n;
+    $("#strip").hidden = !ads.n && !ativos().some(function (s) { return safeImg(s.logo); });
+    ads.lista = lista;
     sec.classList.toggle("is-single", ads.n < 2);
     if (!ads.n) return;
     $("#adsTrack").innerHTML = lista.map(function (a, i) {
@@ -468,6 +472,10 @@
     $("#adsTrack").style.transform = "translateX(" + (-100 * ads.i) + "%)";
     $$("#adsDots button").forEach(function (b, k) { b.setAttribute("aria-selected", k === ads.i); });
     $$("#adsTrack > .ad").forEach(function (el, k) { el.setAttribute("aria-hidden", k !== ads.i); el.inert = k !== ads.i; });
+    // chamada de uma palavra acima da arte (ex.: "Oportunidade")
+    var ch = $("#adsChamada"), txt = ((ads.lista || [])[ads.i] || {}).etiqueta || "";
+    ch.hidden = !txt; ch.textContent = txt;
+    ch.classList.remove("is-novo"); void ch.offsetWidth; ch.classList.add("is-novo");
     autoAnuncio(manual);
   }
   function autoAnuncio(parar) {

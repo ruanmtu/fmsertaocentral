@@ -173,7 +173,7 @@ svg { fill: currentColor; }
   -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 20%, transparent 75%);
   mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 20%, transparent 75%);
 }
-.hero__inner { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 4rem; align-items: start; }
+.hero__inner { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 4rem; align-items: center; }
 .hero__content, .player { min-width: 0; }
 
 
@@ -190,7 +190,7 @@ svg { fill: currentColor; }
 .hero__actions .i-play, .hero__actions .i-pause { width: 20px; height: 20px; }
 .hero__baixo { display: flex; align-items: flex-end; gap: 2rem; }
 .hero__meta {
-  display: flex; gap: 2.5rem; list-style: none; padding: 1.6rem 0 0; margin: 0;
+  display: flex; gap: 2.5rem; list-style: none; padding: 2rem 0 0; margin: 2.4rem 0 0;
   border-top: 1px solid var(--line); max-width: 33rem;
 }
 /* com o destaque ao lado, os números ficam em coluna */
@@ -304,24 +304,52 @@ a.ad:hover { filter: brightness(1.06); }
 .volume input { width: 84px; accent-color: var(--gold); }
 
 /* ---------- Faixa de apoiadores ---------- */
-.strip { border-block: 1px solid var(--line); background: var(--bg-2); }
-.strip__inner { display: flex; align-items: center; gap: 2rem; height: 84px; }
+/* faixa "Com o apoio de": o destaque fica à esquerda e as logos passam por trás dele */
+.strip { position: relative; padding: 2.5rem 0; }
+.strip__inner { position: relative; display: flex; align-items: center; min-height: 120px; }
+.strip__faixa {
+  position: absolute; inset: 50% 0 auto; transform: translateY(-50%); z-index: 1; height: 120px;
+  display: flex; flex-direction: column; justify-content: center; gap: .55rem;
+}
+/* fundo da faixa ocupa a largura toda da tela */
+.strip::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 120px; transform: translateY(-50%);
+  background: linear-gradient(90deg, rgba(34, 163, 90, .12), rgba(255, 255, 255, .03) 40%, rgba(246, 195, 59, .07));
+  border-block: 1px solid var(--line);
+}
 .strip__label { flex: none; font: 700 .74rem var(--font-head); text-transform: uppercase; letter-spacing: .16em; color: var(--muted); }
+.strip:not(:has(.destaque:not([hidden]))) .strip__faixa { flex-direction: row; align-items: center; gap: 2rem; }
+.strip:not(:has(.destaque:not([hidden]))) .marquee { flex: 1; width: auto; }
+.strip .destaque { --dw: 300px; position: relative; z-index: 2; width: var(--dw); }
+.strip { --dw: 300px; }
+.strip .destaque .ads__viewport { box-shadow: 0 0 0 6px rgba(6, 16, 10, .9), 0 30px 60px -20px rgba(0, 0, 0, .95), 0 0 60px -10px rgba(246, 195, 59, .35); }
+.strip .destaque .destaque__bar { position: absolute; left: 0; right: 0; bottom: -2.6rem; margin: 0; }
 .marquee {
-  flex: 1; overflow: hidden; min-width: 0;
+  flex: none; overflow: hidden; min-width: 0; width: 100%;
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
   mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
 }
 .marquee__track { display: flex; width: max-content; animation: marquee var(--dur, 40s) linear infinite; }
 .marquee:hover .marquee__track { animation-play-state: paused; }
 @keyframes marquee { to { transform: translateX(-50%); } }
-.tick {
-  display: flex; align-items: center; gap: .7rem; padding: 0 2rem; white-space: nowrap;
-  font: 700 1rem var(--font-head); color: rgba(238, 244, 240, .7); transition: color .2s;
+.tick { display: flex; align-items: center; padding: 0 1.1rem; }
+.tick img {
+  display: block; width: 128px; height: 72px; object-fit: cover; border-radius: 12px; background: #fff;
+  box-shadow: 0 10px 22px -12px rgba(0, 0, 0, .8); transition: transform .25s var(--ease);
 }
-.tick:hover { color: var(--text); }
-.tick img { height: 34px; width: auto; max-width: 120px; object-fit: contain; border-radius: 6px; background: #fff; padding: 3px 6px; }
-.tick::after { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--gold); opacity: .5; margin-left: 2rem; }
+a.tick:hover img { transform: translateY(-3px) scale(1.04); }
+
+/* chamada de uma palavra acima da arte do destaque */
+.destaque__chamada {
+  position: absolute; z-index: 3; left: 50%; top: 0; transform: translate(-50%, -55%);
+  display: inline-flex; align-items: center; gap: .45rem; padding: .5rem 1.1rem; border-radius: 999px; white-space: nowrap;
+  background: linear-gradient(135deg, var(--gold), var(--gold-2)); color: var(--ink);
+  font: 800 .85rem var(--font-head); text-transform: uppercase; letter-spacing: .12em;
+  box-shadow: 0 0 0 5px rgba(6, 16, 10, .9), 0 12px 26px -8px rgba(246, 195, 59, .7);
+}
+.destaque__chamada::before { content: "★"; font-size: .9em; }
+.destaque__chamada.is-novo { animation: chamada .6s var(--ease); }
+@keyframes chamada { from { opacity: 0; transform: translate(-50%, -20%) scale(.85); } to { opacity: 1; transform: translate(-50%, -55%); } }
 
 /* ---------- Seções ---------- */
 .section { padding: 7rem 0; }
@@ -682,6 +710,7 @@ a.flink:hover .flink__ico, button.flink:hover .flink__ico { background: rgba(246
   .header__live::after { content: "Ao vivo"; }
     .hero h1 { font-size: clamp(2.4rem, 11vw, 3.2rem); }
   .hero__lead { font-size: 1.05rem; }
+  .hero__actions .btn { flex: 1 1 auto; }
   .hero__meta { gap: 1.5rem; }
   .hero__meta strong { font-size: 1.25rem; }
   .player { padding: 1.1rem; border-radius: 24px; }
@@ -695,8 +724,21 @@ a.flink:hover .flink__ico, button.flink:hover .flink__ico { background: rgba(246
   .hero__baixo { flex-direction: column; align-items: stretch; gap: 1.6rem; }
   .destaque { width: 100%; }
   .hero__baixo:has(.destaque:not([hidden])) .hero__meta { flex-direction: row; gap: 1.5rem; border-left: 0; padding: 1.2rem 0 0; border-top: 1px solid var(--line); }
-  .strip__inner { height: 72px; gap: 1rem; }
-  .strip__label { display: none; }
+  .strip { --dw: 230px; padding: 2rem 0 3.2rem; }
+  .strip__inner { justify-content: center; }
+  .strip .destaque { --dw: 230px; }
+  /* no celular: a arte em cima e as logos passando logo abaixo */
+  .strip { padding: 2.2rem 0 1rem; }
+  .strip__inner { flex-direction: column; min-height: 0; }
+  .strip::before { display: none; }
+  .strip__faixa {
+    position: relative; inset: auto; transform: none; width: 100vw; height: 96px; margin-top: 3.6rem;
+    border-block: 1px solid var(--line); background: linear-gradient(90deg, rgba(34, 163, 90, .12), rgba(246, 195, 59, .07));
+  }
+  .strip:not(:has(.destaque:not([hidden]))) .strip__faixa { margin-top: 0; }
+  .tick { padding: 0 .7rem; }
+  .tick img { width: 104px; height: 58px; }
+  .destaque__chamada { font-size: .7rem; padding: .42rem .9rem; }
   .section { padding: 4rem 0; }
   .section--tight { padding: 3rem 0; }
   .section__head { margin-bottom: 2rem; }
