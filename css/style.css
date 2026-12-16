@@ -178,7 +178,6 @@ svg { fill: currentColor; }
 .hero__inner { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 4rem; align-items: center; }
 .hero__content, .player { min-width: 0; }
 
-
 .pill {
   display: inline-flex; align-items: center; gap: .55rem; padding: .45rem .95rem; margin-bottom: 1.2rem;
   border: 1px solid var(--line-2); border-radius: 999px; background: rgba(255, 255, 255, .03);
@@ -625,9 +624,7 @@ a.tick:hover img { transform: translateY(-3px) scale(1.04); }
 #apoiadores .filters { gap: .5rem; }
 #apoiadores .filters button { padding: .6rem 1.2rem; font-weight: 600; letter-spacing: .01em; transition: all .25s var(--ease); }
 #apoiadores .filters button:hover { transform: translateY(-1px); }
-#apoiadores .filters button[aria-selected="true"]::before {
-  content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; margin-right: .5rem; vertical-align: middle; background: var(--ink);
-}
+
 .filters { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 2rem; }
 .filters button {
   border: 1px solid #dfe5e1; background: #fff; color: var(--ink-muted); cursor: pointer; padding: .55rem 1.05rem; border-radius: 999px;
