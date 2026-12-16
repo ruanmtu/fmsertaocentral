@@ -102,7 +102,9 @@ svg { fill: currentColor; }
 .header__inner { display: flex; align-items: center; gap: 2rem; }
 .brand { display: flex; align-items: center; gap: .75rem; flex: none; }
 /* Logo oficial com contorno branco (estilo adesivo) para destacar no verde escuro */
-.brand__logo, .footer__logo img { width: auto; filter: drop-shadow(0 8px 16px rgba(0, 0, 0, .45)); }
+.footer__logo img { width: auto; filter: drop-shadow(0 8px 16px rgba(0, 0, 0, .45)); }
+/* no cabeçalho: só a logo, sem sombra */
+.brand__logo { width: auto; filter: none; }
 .brand__logo { height: 60px; }
 
 .nav { display: flex; align-items: center; gap: .25rem; margin-left: auto; }
@@ -783,7 +785,7 @@ a.flink:hover .flink__ico, button.flink:hover .flink__ico { background: rgba(246
   .cta .btn { width: 100%; }
   .footer__inner { grid-template-columns: 1fr; gap: 2.5rem; }
   .footer__logo img { height: 60px; }
-  .brand__logo { height: 40px; filter: drop-shadow(0 4px 10px rgba(0, 0, 0, .45)); }
+  .brand__logo { height: 40px; }
   .to-top { right: 1rem; bottom: 5.6rem; width: 48px; height: 48px; }
   .footer__bottom { padding-bottom: 9.5rem; }
 }
