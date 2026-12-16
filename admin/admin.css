@@ -990,3 +990,14 @@ section[data-tab=contato] .footer { margin-top: .6rem; border-radius: 22px; over
 .tcl__lixeira { width: 38px; height: 38px; border-radius: 12px; flex: none; }
 .tcl__lixeira svg { width: 17px; height: 17px; }
 .tcl__lixeira:hover { color: var(--red); border-color: rgba(255, 107, 107, .45); background: rgba(255, 107, 107, .08); }
+
+/* cabeçalho e rodapé do site na tela de login (só no celular) */
+.auth__topo, .auth__rodape { display: none; }
+@media (max-width: 860px) {
+  .auth__topo { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .9rem 1.2rem; background: rgba(5, 14, 8, .92); border-bottom: 1px solid var(--line); position: relative; z-index: 2; }
+  .auth__topo img { height: 42px; width: auto; }
+  .auth__topo-voltar { font: 700 .8rem var(--font-head); color: var(--muted); text-decoration: none; }
+  .auth__rodape { display: block; margin-top: 0; }
+  .auth__rodape .footer__inner { display: none; }
+  .auth__rodape .footer__bottom { padding-bottom: 1.4rem; }
+}
