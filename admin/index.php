@@ -10,6 +10,8 @@ header('Cache-Control: no-store');
 $modo = !has_account() ? 'criar' : (is_logged() ? 'painel' : 'login');
 $csrf = csrf_token();
 $v    = '?v=' . (@filemtime(__DIR__ . '/admin.js') ?: 1);
+// o CSS do painel tem versão própria: sem ela o navegador guarda o arquivo antigo por dias
+$vCss = '?v=' . (@filemtime(__DIR__ . '/admin.css') ?: 1);
 ?>
 <!DOCTYPE html>
 <html lang="pt-BR">
@@ -26,7 +28,7 @@ $v    = '?v=' . (@filemtime(__DIR__ . '/admin.js') ?: 1);
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/locutor.css<?= $v ?>">
   <link rel="stylesheet" href="../css/apoiador.css<?= $v ?>">
-  <link rel="stylesheet" href="admin.css<?= $v ?>">
+  <link rel="stylesheet" href="admin.css<?= $vCss ?>">
 </head>
 <body data-modo="<?= $modo ?>">
 
