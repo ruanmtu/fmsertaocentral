@@ -1054,3 +1054,26 @@ section[data-tab=contato] .footer { margin-top: .6rem; border-radius: 22px; over
   .auth__feats svg { width: clamp(32px, 4vh, 40px); height: clamp(32px, 4vh, 40px); }
   .auth__eq { height: clamp(40px, 11vh, 110px); }
 }
+
+/* login no computador: logo com a proporção certa, brasão ao lado do título, formulário com a altura toda */
+@media (min-width: 861px) {
+  .auth__hero-logo { height: auto; }
+  .auth__hero { display: flex; flex-direction: column; }
+  .auth__pill { margin-top: clamp(.6rem, 3vh, 2.2rem); }
+  .auth__hero h2 { margin-top: clamp(.7rem, 2vh, 1.2rem); }
+  /* brasão girando ao lado do título e dos cards */
+  .auth__art {
+    position: absolute; top: clamp(4.5rem, 24vh, 13rem); right: clamp(1.6rem, 4vw, 4.2rem);
+    width: clamp(170px, 19vw, 250px); height: clamp(170px, 19vw, 250px);
+  }
+  .auth__art img { width: clamp(90px, 10vw, 130px); height: clamp(90px, 10vw, 130px); }
+  .auth__feats { margin-top: clamp(1.1rem, 3.4vh, 2.2rem); gap: clamp(.6rem, 1.8vh, 1rem); }
+  .auth__feats li { padding: clamp(.6rem, 1.6vh, .9rem) 1.1rem; }
+  /* formulário preenche a altura da tela */
+  .auth__card { justify-content: space-between; padding-top: clamp(2rem, 9vh, 5rem); padding-bottom: clamp(2rem, 8vh, 4rem); }
+  .auth__card > * { flex: none; }
+  .auth__card label { margin-bottom: clamp(.8rem, 2.4vh, 1.3rem); }
+  .auth__card input:not([type=checkbox]):not([type=file]):not([type=range]) { height: clamp(52px, 7.4vh, 66px); }
+  .auth__submit { height: clamp(56px, 7.8vh, 70px) !important; }
+  .auth__foot { margin-top: clamp(1.2rem, 3.2vh, 2rem); }
+}
