@@ -139,6 +139,12 @@ svg { fill: currentColor; }
 }
 .hsearch button:hover { background: #ffd257; transform: scale(1.05); }
 .hsearch svg { width: 16px; height: 16px; fill: currentColor; }
+@media (max-width: 900px) {
+  .hsearch { width: 42px; padding: 0; justify-content: flex-end; flex: none; }
+  .hsearch input { width: 0; flex: 0 0 0; padding: 0; opacity: 0; transition: width .25s var(--ease), opacity .2s; }
+  .hsearch:focus-within, .hsearch:has(input:not(:placeholder-shown)) { width: min(220px, 56vw); padding: 0 .3rem 0 1rem; }
+  .hsearch:focus-within input { width: auto; flex: 1; opacity: 1; }
+}
 
 .nav__admin span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .menu-toggle { display: none; }
