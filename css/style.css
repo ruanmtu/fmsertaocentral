@@ -310,14 +310,14 @@ a.ad:hover { filter: brightness(1.06); }
 /* ---------- Faixa de apoiadores ---------- */
 /* faixa "Com o apoio de": o destaque fica à esquerda e as logos passam por trás dele */
 .strip { position: relative; padding: 1.6rem 0 2.5rem; }
-.strip__inner { position: relative; display: flex; align-items: center; min-height: 120px; }
+.strip__inner { position: relative; display: flex; align-items: center; min-height: 132px; }
 .strip__faixa {
-  position: absolute; inset: 50% 0 auto; transform: translateY(-50%); z-index: 1; height: 120px;
+  position: absolute; inset: 50% 0 auto; transform: translateY(-50%); z-index: 1; height: 132px;
   display: flex; flex-direction: column; justify-content: center; gap: .55rem;
 }
 /* fundo da faixa ocupa a largura toda da tela */
 .strip::before {
-  content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 120px; transform: translateY(-50%);
+  content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 132px; transform: translateY(-50%);
   background: linear-gradient(90deg, rgba(34, 163, 90, .12), rgba(255, 255, 255, .03) 40%, rgba(246, 195, 59, .07));
   border-block: 1px solid var(--line);
 }
@@ -338,7 +338,7 @@ a.ad:hover { filter: brightness(1.06); }
 @keyframes marquee { to { transform: translateX(-50%); } }
 .tick { display: flex; align-items: center; padding: 0 1.1rem; }
 .tick img {
-  display: block; width: 128px; height: 72px; object-fit: cover; border-radius: 12px; background: #fff;
+  display: block; width: 156px; height: 88px; object-fit: cover; border-radius: 12px; background: #fff;
   box-shadow: 0 10px 22px -12px rgba(0, 0, 0, .8); transition: transform .25s var(--ease);
 }
 a.tick:hover img { transform: translateY(-3px) scale(1.04); }
@@ -735,12 +735,12 @@ a.flink:hover .flink__ico, button.flink:hover .flink__ico { background: rgba(246
   .strip__inner { flex-direction: column; min-height: 0; }
   .strip::before { display: none; }
   .strip__faixa {
-    position: relative; inset: auto; transform: none; width: 100vw; height: 96px; margin-top: 3.6rem;
+    position: relative; inset: auto; transform: none; width: 100vw; height: 108px; margin-top: 3.6rem;
     border-block: 1px solid var(--line); background: linear-gradient(90deg, rgba(34, 163, 90, .12), rgba(246, 195, 59, .07));
   }
   .strip:not(:has(.destaque:not([hidden]))) .strip__faixa { margin-top: 0; }
   .tick { padding: 0 .7rem; }
-  .tick img { width: 104px; height: 58px; }
+  .tick img { width: 124px; height: 70px; }
   .destaque__chamada { font-size: .7rem; padding: .42rem .9rem; }
   .section { padding: 4rem 0; }
   .section--tight { padding: 3rem 0; }
