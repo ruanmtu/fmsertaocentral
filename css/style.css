@@ -599,6 +599,29 @@ a.tick:hover img { transform: translateY(-3px) scale(1.04); }
 }
 #apoiadores .cta h3 { color: #fff; }
 #apoiadores .cta p { color: var(--muted); }
+/* CTA: faixa dourada à esquerda, brilho no canto e botão com mais profundidade */
+#apoiadores .cta {
+  padding: 2.3rem 2.8rem; border-radius: 24px;
+  background: radial-gradient(55% 140% at 100% 0%, rgba(246, 195, 59, .16), transparent 60%),
+    linear-gradient(120deg, rgba(34, 163, 90, .16), rgba(255, 255, 255, .02) 55%), rgba(255, 255, 255, .03);
+  border-color: rgba(246, 195, 59, .2);
+}
+#apoiadores .cta::before {
+  content: ""; position: absolute; left: 0; top: 22%; bottom: 22%; width: 4px; border-radius: 0 4px 4px 0;
+  background: linear-gradient(180deg, var(--gold), var(--green));
+}
+#apoiadores .cta h3 { font-size: clamp(1.5rem, 2.7vw, 2.1rem); }
+#apoiadores .cta .btn--gold { box-shadow: 0 16px 34px -14px rgba(246, 195, 59, .75), inset 0 1px 0 rgba(255, 255, 255, .45); }
+#apoiadores .cta .btn--gold:hover { box-shadow: 0 20px 40px -14px rgba(246, 195, 59, .9), inset 0 1px 0 rgba(255, 255, 255, .45); }
+/* cabeçalho: título com leve degradê */
+#apoiadores .section__head h2 { background: linear-gradient(180deg, #ffffff 35%, #b7d9c4); -webkit-background-clip: text; background-clip: text; color: transparent; }
+/* filtros: pílulas mais refinadas, com ponto indicador na categoria ativa */
+#apoiadores .filters { gap: .5rem; }
+#apoiadores .filters button { padding: .6rem 1.2rem; font-weight: 600; letter-spacing: .01em; transition: all .25s var(--ease); }
+#apoiadores .filters button:hover { transform: translateY(-1px); }
+#apoiadores .filters button[aria-selected="true"]::before {
+  content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; margin-right: .5rem; vertical-align: middle; background: var(--ink);
+}
 .filters { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 2rem; }
 .filters button {
   border: 1px solid #dfe5e1; background: #fff; color: var(--ink-muted); cursor: pointer; padding: .55rem 1.05rem; border-radius: 999px;
