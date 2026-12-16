@@ -83,7 +83,7 @@ $txtShare = $n['titulo'] . ' — ' . $url;
         <div class="nt-assinatura">
           <div>
             <span class="nt-byline">
-              Publicado em <time datetime="<?= h($n['criado']) ?>"><?= h(nt_data($n['criado'])) ?></time> por <strong><?= h($n['autor'] ?: $nomeRadio) ?></strong>
+              Publicado em <time datetime="<?= h($n['criado']) ?>"><?= h(nt_data($n['criado'])) ?></time> por <?= h($n['autor'] ?: $nomeRadio) ?>
 <?php if (!empty($n['atualizado'])): ?>
               · Atualizado em <time datetime="<?= h($n['atualizado']) ?>"><?= h(nt_data($n['atualizado'])) ?></time>
 <?php endif; ?>
