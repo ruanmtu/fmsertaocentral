@@ -68,6 +68,16 @@
 .nt-trilha { display: flex; flex-wrap: wrap; gap: .45rem; font-size: .82rem; color: var(--muted); margin-bottom: 1.4rem; }
 .nt-trilha a { color: var(--muted); text-decoration: none; }
 .nt-trilha a:hover { color: var(--gold); }
+/* página da notícia: "Voltar" como cápsula e trilha mais discreta */
+.nt-artigo .nt-voltar {
+  display: inline-flex; align-items: center; gap: .45rem; margin-bottom: 1.1rem; padding: .5rem .95rem .5rem .75rem;
+  border: 1px solid var(--line-2); border-radius: 999px; background: rgba(255, 255, 255, .04);
+  color: var(--text); font: 600 .86rem var(--font-head); transition: border-color .2s, color .2s, background .2s;
+}
+.nt-artigo .nt-voltar svg { width: 16px; height: 16px; }
+.nt-artigo .nt-voltar:hover { border-color: var(--gold); color: var(--gold); background: rgba(246, 195, 59, .08); }
+.nt-artigo .nt-trilha { font-size: .8rem; gap: .5rem; align-items: center; margin-bottom: 1.6rem; }
+.nt-artigo .nt-trilha > span { opacity: .45; }
 .nt-artigo h1 { font-size: clamp(1.9rem, 4.4vw, 3rem); line-height: 1.12; letter-spacing: -.03em; margin: 0 0 .9rem; }
 .nt-linhafina { font-size: clamp(1.05rem, 2vw, 1.25rem); line-height: 1.5; color: #c6d3cb; margin: 0 0 1.6rem; }
 .nt-assinatura {
