@@ -171,7 +171,6 @@
     var fw = $("#ftWhats");
     fw.hidden = !g.whatsapp;
     if (g.whatsapp) fw.href = whatsLink();
-    if (!c.telefone) $("[data-c=telefone]", fw).textContent = "WhatsApp";
     $("#ftEmail").hidden = !c.email;
     $("#ftEmail").href = "mailto:" + (c.email || "");
     $("#ftEndereco").hidden = !c.endereco;
