@@ -102,7 +102,7 @@ $rodapeSite = str_replace(['href="./#', 'href="noticias.php"', 'href="admin/"', 
     <div class="auth__shell">
       <!-- Vitrine da marca (só no computador) -->
       <section class="auth__hero">
-        <img src="../assets/img/logo-contorno.webp?v=2" alt="FM Sertão Central 104,9" class="auth__hero-logo" width="200" height="70">
+        <img src="../assets/img/logo-sem-sombra.webp" alt="FM Sertão Central 104,9" class="auth__hero-logo" width="200" height="70">
         <div class="auth__art" aria-hidden="true">
           <span class="auth__ring"></span><span class="auth__ring auth__ring--2"></span><span class="auth__ring auth__ring--3"></span>
           <img src="../assets/img/icon-512.png" alt="" width="150" height="150">

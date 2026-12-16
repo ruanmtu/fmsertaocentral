@@ -1077,3 +1077,9 @@ section[data-tab=contato] .footer { margin-top: .6rem; border-radius: 22px; over
   .auth__submit { height: clamp(56px, 7.8vh, 70px) !important; }
   .auth__foot { margin-top: clamp(1.2rem, 3.2vh, 2rem); }
 }
+
+/* vitrine do login no computador: logo sem borda branca e um pouco mais para baixo */
+@media (min-width: 861px) {
+  .auth__hero { padding-top: clamp(2rem, 7.5vh, 4.4rem); }
+  .auth__hero-logo { width: clamp(170px, 17vw, 230px); }
+}
