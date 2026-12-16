@@ -994,3 +994,6 @@ section[data-tab=contato] .footer { margin-top: .6rem; border-radius: 22px; over
 /* cabeçalho e rodapé do site na tela de login: só no celular (no computador a tela fica como estava) */
 @media (min-width: 861px) { .auth__site { display: none; } }
 .auth__site .footer { margin-top: 0; }
+
+/* campo de busca do cabeçalho do site (aparece na tela de login): sem o estilo de formulário do painel */
+.hsearch input, .hsearch input:focus { border: 0; outline: 0; box-shadow: none; background: none; padding: 0; border-radius: 0; height: auto; margin: 0; }
