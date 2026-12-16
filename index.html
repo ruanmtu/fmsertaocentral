@@ -18,11 +18,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <!-- cards compartilhados com o painel; style.css depois, para os ajustes de celular valerem -->
-  <link rel="stylesheet" href="css/locutor.css?v=20261216f">
-  <link rel="stylesheet" href="css/apoiador.css?v=20261216f">
-  <link rel="stylesheet" href="css/futebol.css?v=20261216f">
-  <link rel="stylesheet" href="css/style.css?v=20261216f">
-  <link rel="stylesheet" href="css/noticias.css?v=20261216f">
+  <link rel="stylesheet" href="css/locutor.css?v=20261216g">
+  <link rel="stylesheet" href="css/apoiador.css?v=20261216g">
+  <link rel="stylesheet" href="css/futebol.css?v=20261216g">
+  <link rel="stylesheet" href="css/style.css?v=20261216g">
+  <link rel="stylesheet" href="css/noticias.css?v=20261216g">
 </head>
 <body>
 
@@ -33,13 +33,13 @@
         <img src="assets/img/logo-sem-sombra.webp" alt="FM Sertão Central 104,9" class="brand__logo" width="175" height="60">
       </a>
       <nav class="nav" id="nav" aria-label="Menu principal">
-        <a href="noticias.php">Notícias</a>
-        <a href="#programacao">Programação</a>
-        <a href="#locutores">Locutores</a>
-                        <a href="#apoiadores">Apoiadores</a>
-        <a href="#contato">Contato</a>
-        <a href="admin/" class="nav__admin" target="fmsc-painel" rel="noopener" title="Painel de gestão" aria-label="Painel de gestão">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 5a3 3 0 0 1 6 0v3H9zm3 7a2 2 0 0 1 1 3.7V20h-2v-2.3A2 2 0 0 1 12 14z"/></svg><span>Painel de gestão</span>
+        <a href="noticias.php"><span class="nav__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 4h11a2 2 0 0 1 2 2v1h1a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a3 3 0 0 1-3-3V6a2 2 0 0 1 2-2zm13 5v9a1 1 0 0 0 1-1V9h-1zM6 7v3h5V7H6zm0 5v1.5h10V12H6zm0 3.5V17h10v-1.5H6zM13 7v1.5h3V7h-3z"/></svg></span>Notícias</a>
+        <a href="#programacao"><span class="nav__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 2v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2zM5 9h14v11H5zm2 2v2h2v-2zm4 0v2h2v-2zm4 0v2h2v-2z"/></svg></span>Programação</a>
+        <a href="#locutores"><span class="nav__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2a4 4 0 0 1 4 4v5a4 4 0 0 1-8 0V6a4 4 0 0 1 4-4zm7 9a7 7 0 0 1-6 6.93V21h-2v-3.07A7 7 0 0 1 5 11h2a5 5 0 0 0 10 0z"/></svg></span>Locutores</a>
+                        <a href="#apoiadores"><span class="nav__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 10v4h3l5 4V6L6 10zm13.5-3.7-1.4 1.4a6 6 0 0 1 0 8.6l1.4 1.4a8 8 0 0 0 0-11.4zM14 9a3 3 0 0 1 0 6z"/></svg></span>Apoiadores</a>
+        <a href="#contato"><span class="nav__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></span>Contato</a>
+        <a href="admin/" class="nav__admin" target="fmsc-painel" rel="noopener" title="Entrar" aria-label="Entrar">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 7 9.6 8.4l2.6 2.6H2v2h10.2l-2.6 2.6L11 17l5-5zM20 19h-8v2h8a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2h-8v2h8z"/></svg><span>Entrar</span>
         </a>
       </nav>
       <form class="hsearch" action="noticias.php" method="get" role="search">
@@ -378,7 +378,7 @@
         <button type="button" class="flink" data-play><span class="flink__ico"><svg viewBox="0 0 24 24"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg></span>Ouvir ao vivo</button>
         <a href="#pedidos" class="flink"><span class="flink__ico"><svg viewBox="0 0 24 24"><path d="M19 3v12.5a3.5 3.5 0 1 1-2-3.16V7l-8 1.6v8.9a3.5 3.5 0 1 1-2-3.16V5.4z"/></svg></span>Peça sua música</a>
         <a href="#apoiadores" class="flink" data-seja-apoiador><span class="flink__ico"><svg viewBox="0 0 24 24"><path d="M3 10v4h3l5 4V6L6 10zm13.5-3.7-1.4 1.4a6 6 0 0 1 0 8.6l1.4 1.4a8 8 0 0 0 0-11.4zM14 9a3 3 0 0 1 0 6z"/></svg></span>Anuncie na rádio</a>
-        <a href="admin/" class="flink" target="fmsc-painel" rel="noopener"><span class="flink__ico"><svg viewBox="0 0 24 24"><path d="M10 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h5v-2H5V5h5zm4.6 4.4-1.4 1.4 2.2 2.2H8v2h7.4l-2.2 2.2 1.4 1.4L19.2 12z"/></svg></span>Área restrita</a>
+        <a href="admin/" class="flink" target="fmsc-painel" rel="noopener"><span class="flink__ico"><svg viewBox="0 0 24 24"><path d="M10 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h5v-2H5V5h5zm4.6 4.4-1.4 1.4 2.2 2.2H8v2h7.4l-2.2 2.2 1.4 1.4L19.2 12z"/></svg></span>Entrar</a>
       </nav>
 
       <div class="fcol">
@@ -413,8 +413,8 @@
     </button>
   </div>
 
-  <script src="js/futebol.js?v=20261216f"></script>
-  <script src="js/main.js?v=20261216f"></script>
-  <script src="js/visitas.js?v=20261216f" defer></script>
+  <script src="js/futebol.js?v=20261216g"></script>
+  <script src="js/main.js?v=20261216g"></script>
+  <script src="js/visitas.js?v=20261216g" defer></script>
 </body>
 </html>
