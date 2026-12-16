@@ -235,7 +235,7 @@
       '<div class="host__photo"><span class="host__fx" aria-hidden="true"><i class="host__glow"></i><i class="host__arc"></i><i class="host__arc host__arc--2"></i>' +
       '<b class="host__freq">' + esc(opt.freq || "104,9") + "</b></span>" + foto + "</div>" +
       '<img class="host__logo" src="' + opt.base + 'assets/img/icon-192.png" alt="" aria-hidden="true">' +
-      '<div class="host__info"><small>No ar</small><h3>' + esc(l.nome || "Nome do locutor") + "</h3>" + (l.programa ? "<p>" + esc(l.programa) + "</p>" : "") + "</div></article>";
+      '<div class="host__info"><h3>' + esc(l.nome || "Nome do locutor") + "</h3>" + (l.programa ? "<p>" + esc(l.programa) + "</p>" : "") + "</div></article>";
   }
   function renderLocutores() {
     var l = site.locutores || [];

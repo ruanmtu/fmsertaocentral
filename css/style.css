@@ -644,7 +644,7 @@ a.tick:hover img { transform: translateY(-3px) scale(1.04); }
 /* ---------- Contato ---------- */
 .contact { display: grid; grid-template-columns: 1fr 1.1fr; gap: 4rem; align-items: center; }
 .contact__text p { color: var(--muted); font-size: 1.08rem; max-width: 30rem; }
-.contact__cards { display: grid; gap: .8rem; }
+.contact__cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; }
 .ccard {
   display: flex; align-items: center; gap: 1rem; padding: 1.15rem 1.3rem; border-radius: var(--radius);
   background: var(--surface); border: 1px solid var(--line); transition: border-color .2s, background .2s, transform .2s var(--ease);
@@ -671,6 +671,47 @@ a.ccard:hover { border-color: rgba(246, 195, 59, .4); background: var(--surface-
 .csocial__item span { display: flex; flex-direction: column; min-width: 0; font: 700 .92rem var(--font-head); }
 .csocial__item b { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .csocial__item small { color: var(--muted); font: 500 .74rem var(--font-body); }
+
+/* ---------- Contato (redesenhado) ---------- */
+.contact { grid-template-columns: minmax(0, .9fr) minmax(0, 1.4fr); gap: 4rem; align-items: center; }
+.contact__text h2 { margin-bottom: .9rem; }
+/* WhatsApp: card de destaque ocupando as duas linhas da esquerda */
+#ctWhats {
+  grid-row: span 2; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 2.2rem;
+  min-height: 280px; padding: 1.8rem; border-radius: 24px; position: relative; overflow: hidden; isolation: isolate;
+  background: radial-gradient(90% 80% at 100% 0%, rgba(246, 195, 59, .18), transparent 60%), linear-gradient(150deg, #0d4d28, #06240f);
+  border-color: rgba(246, 195, 59, .25);
+}
+#ctWhats::after {
+  content: ""; position: absolute; right: -40px; bottom: -40px; width: 180px; height: 180px; border-radius: 50%; z-index: -1;
+  border: 1px solid rgba(255, 255, 255, .12); box-shadow: inset 0 0 0 26px rgba(255, 255, 255, .03);
+}
+#ctWhats .ccard__icon { width: 64px; height: 64px; border-radius: 18px; background: var(--gold); color: var(--ink); }
+#ctWhats .ccard__icon svg { width: 28px; height: 28px; }
+#ctWhats .ccard__txt small { color: rgba(255, 255, 255, .7); font-size: .9rem; }
+#ctWhats .ccard__txt strong { font-size: 1.6rem; letter-spacing: -.02em; color: #fff; }
+#ctWhats:hover { transform: translateY(-3px); }
+/* e-mail e endereço: cards compactos e alinhados */
+#ctEmail, #ctEndereco { flex-direction: column; align-items: flex-start; gap: 1rem; padding: 1.4rem; min-height: 0; }
+#ctEmail .ccard__txt strong, #ctEndereco .ccard__txt strong { font-size: .98rem; line-height: 1.35; }
+#ctEndereco .ccard__txt strong { font-size: .95rem; }
+#ctEmail:hover, #ctEndereco:hover { transform: translateY(-3px); }
+#ctEmail .ccard__icon, #ctEndereco .ccard__icon { width: 42px; height: 42px; border-radius: 12px; }
+/* redes sociais: faixa inteira com ícones maiores */
+.csocial { grid-column: 1 / -1; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .7rem; margin-top: .3rem; }
+.csocial__item { padding: .85rem 1rem; border-radius: 16px; }
+.csocial__item svg { width: 40px; height: 40px; padding: 9px; border-radius: 12px; }
+.csocial__item span { font-size: .95rem; }
+.csocial[hidden] { display: none; }
+@media (max-width: 960px) {
+  .contact { grid-template-columns: 1fr; gap: 2.4rem; }
+}
+@media (max-width: 600px) {
+  .contact__cards { grid-template-columns: 1fr; }
+  .csocial { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #ctWhats { grid-row: auto; min-height: 0; }
+  #ctWhats .ccard__txt strong { font-size: 1.3rem; }
+}
 
 /* ---------- Rodapé ---------- */
 .footer { position: relative; background: radial-gradient(70% 90% at 0% 0%, rgba(34, 163, 90, .14), transparent 60%), #040b07; padding: 4.5rem 0 0; }

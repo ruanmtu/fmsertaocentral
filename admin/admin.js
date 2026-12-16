@@ -347,7 +347,7 @@
       '<div class="host__photo"><span class="host__fx" aria-hidden="true"><i class="host__glow"></i><i class="host__arc"></i><i class="host__arc host__arc--2"></i>' +
       '<b class="host__freq">' + esc(opt.freq || "104,9") + "</b></span>" + foto + "</div>" +
       '<img class="host__logo" src="' + opt.base + 'assets/img/icon-192.png" alt="" aria-hidden="true">' +
-      '<div class="host__info"><small>No ar</small><h3>' + esc(l.nome || "Nome do locutor") + "</h3>" + (l.programa ? "<p>" + esc(l.programa) + "</p>" : "") + "</div></article>";
+      '<div class="host__info"><h3>' + esc(l.nome || "Nome do locutor") + "</h3>" + (l.programa ? "<p>" + esc(l.programa) + "</p>" : "") + "</div></article>";
   }
   var palette = [["#0b5d2e", "#1f9d55"], ["#8a5a00", "#f0a31a"], ["#064e3b", "#0f9f6e"], ["#14532d", "#4d7c0f"]];
   var arrow = '<svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
