@@ -229,13 +229,14 @@ svg { fill: currentColor; }
   filter: drop-shadow(0 18px 28px rgba(34, 163, 90, .35)) drop-shadow(0 0 40px rgba(246, 195, 59, .18));
   animation: marca-float 7s ease-in-out infinite;
 }
+/* oscila para cima e para baixo em torno do centro (sem sair do meio entre o cabeçalho e o título) */
 @keyframes marca-float {
-  0%, 100% { transform: rotate(-8deg) translateY(0); }
-  50% { transform: rotate(-5deg) translateY(-10px); }
+  0%, 100% { transform: rotate(-8deg) translateY(-5px); }
+  50% { transform: rotate(-5deg) translateY(5px); }
 }
 @media (max-width: 700px) {
   /* menor no celular: fica entre o cabeçalho e o título, sem encostar em nenhum dos dois */
-  .hero__marca { top: -74px; right: 0; width: 50px; }
+  .hero__marca { top: -72px; right: 0; width: 50px; }
 }
 @media (prefers-reduced-motion: reduce) { .hero__marca { animation: none; } }
 .hero__actions { display: flex; flex-wrap: wrap; gap: .8rem; }
