@@ -193,7 +193,7 @@ svg { fill: currentColor; }
 .hero h1 > span, .hero h1 > em { position: relative; z-index: 1; }
 /* Símbolo da marca como emblema flutuante no canto do título (sem o nome da rádio) */
 .hero__marca {
-  position: absolute; z-index: 0; right: calc(-1 * clamp(40px, 5vw, 80px)); top: calc(-1 * clamp(64px, 6.2vw, 96px));
+  position: absolute; z-index: 0; right: calc(-1 * clamp(60px, 7vw, 110px)); top: calc(-1 * clamp(40px, 4.2vw, 62px));
   width: clamp(92px, 9.5vw, 150px); height: auto; opacity: .95;
   pointer-events: none; user-select: none;
   transform: rotate(-8deg);
