@@ -96,7 +96,7 @@
 
   /* ---------- Abas ---------- */
   var titulos = {
-    inicio: "Início", geral: "Rádio e topo", destaques: "Destaques", publicidade: "Em destaque", programacao: "Programação",
+    inicio: "Início", visitas: "Visitas ao site", geral: "Rádio e topo", destaques: "Destaques", publicidade: "Em destaque", programacao: "Programação",
     locutores: "Locutores", futebol: "Futebol", apoiadores: "Apoiadores", contato: "Contato e redes", conta: "Minha conta"
   };
   function abrirAba() {
@@ -932,6 +932,205 @@
     atualizarResumo();
   }
 
+  /* ---------- Visitas ao site ---------- */
+  var vis = { periodo: "hoje", dados: null, timer: 0, carregando: false };
+  var DIAS = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"];
+  var DIAS_LONGOS = ["domingo", "segunda", "terça", "quarta", "quinta", "sexta", "sábado"];
+  function fmtN(n) { return Number(n || 0).toLocaleString("pt-BR"); }
+  function fmtTempo(s) {
+    s = Math.round(s || 0);
+    if (s < 60) return s + "s";
+    if (s < 3600) return Math.floor(s / 60) + "min " + (s % 60 ? (s % 60) + "s" : "");
+    var h = Math.floor(s / 3600), m = Math.round((s % 3600) / 60);
+    return h + "h" + (m ? " " + m + "min" : "");
+  }
+  function fmtHora(h) { return String(h).padStart(2, "0") + "h"; }
+  function variacao(atual, ant) {
+    if (!ant) return atual ? { t: "novo no período", c: "" } : { t: "", c: "" };
+    var p = Math.round(((atual - ant) / ant) * 100);
+    if (p === 0) return { t: "= igual ao período anterior", c: "" };
+    return { t: (p > 0 ? "▲ " : "▼ ") + Math.abs(p) + "% vs. período anterior", c: p > 0 ? "is-up" : "is-down" };
+  }
+  function visStat(valor, rotulo, extra, cls) {
+    return '<div class="stat ' + (cls || "") + '"><strong>' + valor + "</strong><span>" + rotulo + "</span>" +
+      (extra && extra.t ? '<small class="' + extra.c + '">' + esc(extra.t) + "</small>" : "") + "</div>";
+  }
+
+  /* dica (tooltip) única, usada por todos os gráficos */
+  var dica = document.createElement("div");
+  dica.className = "vis-dica";
+  dica.hidden = true;
+  document.body.appendChild(dica);
+  function esconderDica() { dica.hidden = true; dica.dono = null; }
+  window.addEventListener("scroll", esconderDica, true);
+  window.addEventListener("hashchange", esconderDica);
+  function ligarDicas(box) {
+    esconderDica();
+    $$("[data-dica]", box).forEach(function (el) {
+      el.addEventListener("mousemove", function (e) {
+        if (e.sourceCapabilities && e.sourceCapabilities.firesTouchEvents) return;
+        if (dica.hidden || dica.dono !== el) { dica.innerHTML = el.dataset.dica; dica.dono = el; dica.hidden = false; }
+        var x = e.clientX + 14, y = e.clientY - 12, w = dica.offsetWidth;
+        if (x + w > innerWidth - 8) x = e.clientX - w - 14;
+        dica.style.transform = "translate(" + x + "px," + (y - dica.offsetHeight) + "px)";
+      });
+      el.addEventListener("mouseleave", esconderDica);
+    });
+  }
+
+  function lista(box, itens, total) {
+    if (!itens || !itens.length) { box.innerHTML = '<p class="vis-vazio">Sem dados no período.</p>'; return; }
+    var max = Math.max.apply(null, itens.map(function (i) { return i.n; }));
+    box.innerHTML = itens.map(function (i) {
+      var pct = total ? Math.round((i.n / total) * 100) : 0;
+      return '<div class="vis-item' + (i.outros ? " is-outros" : "") + '" data-dica="<b>' + esc(i.nome) + "</b><br>" + fmtN(i.n) + " visita(s) · " + pct + '%">' +
+        '<span class="vis-item__nome">' + esc(i.nome) + '</span><span class="vis-item__num">' + fmtN(i.n) + " <em>" + pct + "%</em></span>" +
+        '<span class="vis-item__barra"><i style="width:' + Math.max(2, (i.n / max) * 100) + '%"></i></span></div>';
+    }).join("");
+    ligarDicas(box);
+  }
+
+  function graficoSerie(d) {
+    var box = $("#visSerie"), s = d.serie || [];
+    $("#visSerieTit").textContent = d.porHora ? "Visitas por hora" : "Visitas por dia";
+    var max = Math.max(1, Math.max.apply(null, s.map(function (x) { return x.v; })));
+    var passo = max <= 4 ? 1 : Math.ceil(max / 4 / Math.pow(10, Math.floor(Math.log10(max / 4)))) * Math.pow(10, Math.floor(Math.log10(max / 4)));
+    var topo = Math.max(passo, Math.ceil(max / passo) * passo), linhas = [];
+    for (var v = topo; v >= 0; v -= passo) linhas.push('<div class="vis-eixo__l" style="bottom:' + (v / topo) * 100 + '%"><span>' + fmtN(v) + "</span></div>");
+    var cadaRot = s.length > 45 ? 10 : s.length > 20 ? 5 : s.length > 12 ? 2 : 1;
+    if (d.porHora) cadaRot = 3;
+    var melhor = s.reduce(function (a, x, i) { return x.v > (s[a] || {}).v ? i : a; }, 0);
+    box.innerHTML = '<div class="vis-eixo">' + linhas.join("") + '</div><div class="vis-barras" style="--n:' + s.length + '">' +
+      s.map(function (x, i) {
+        var quando = d.porHora ? "Das " + x.rot.replace("h", ":00") + " às " + String((i + 1) % 24).padStart(2, "0") + ":00" : DIAS_LONGOS[x.dia] + ", " + x.rot;
+        return '<div class="vis-col' + (x.v && i === melhor ? " is-topo" : "") + '" data-dica="<b>' + quando + "</b><br>" + fmtN(x.v) + " visita(s) · " + fmtN(x.u) + ' visitante(s)">' +
+          '<i style="height:' + (x.v ? Math.max(1.5, (x.v / topo) * 100) : 0) + '%"></i>' +
+          '<span class="vis-col__rot">' + (i % cadaRot === 0 ? x.rot : "") + "</span></div>";
+      }).join("") + "</div>";
+    var tot = s.reduce(function (a, x) { return a + x.v; }, 0);
+    $("#visSerieSub").textContent = tot ? (d.porHora ? "melhor hora: " : "melhor dia: ") + s[melhor].rot + " (" + fmtN(s[melhor].v) + ")" : "";
+    ligarDicas(box);
+  }
+
+  function graficoHoras(d) {
+    var h = d.horas || [], max = Math.max.apply(null, h), tot = h.reduce(function (a, b) { return a + b; }, 0);
+    var box = $("#visHoras");
+    if (!tot) { box.innerHTML = '<p class="vis-vazio">Sem dados no período.</p>'; $("#visPico").textContent = ""; return; }
+    // melhor faixa de 2 horas seguidas
+    var bi = 0, bv = -1;
+    for (var i = 0; i < 24; i++) { var v2 = h[i] + h[(i + 1) % 24]; if (v2 > bv) { bv = v2; bi = i; } }
+    var pico = h.indexOf(max);
+    $("#visPico").innerHTML = "Mais movimento entre <strong>" + fmtHora(bi) + " e " + fmtHora((bi + 2) % 24) + "</strong> · pico às <strong>" + fmtHora(pico) + "</strong> (" + fmtN(max) + " visitas, " + Math.round((max / tot) * 100) + "% do total)";
+    box.innerHTML = '<div class="vis-barras vis-barras--horas" style="--n:24">' + h.map(function (v, i) {
+      return '<div class="vis-col' + (i === pico ? " is-topo" : "") + '" data-dica="<b>' + fmtHora(i) + " às " + fmtHora((i + 1) % 24) + "</b><br>" + fmtN(v) + ' visita(s)">' +
+        '<i style="height:' + (v ? Math.max(2, (v / max) * 100) : 0) + '%"></i><span class="vis-col__rot">' + (i % 3 === 0 ? fmtHora(i) : "") + "</span></div>";
+    }).join("") + "</div>";
+    ligarDicas(box);
+  }
+
+  function graficoCalor(d) {
+    var c = d.calor || [], max = 0;
+    c.forEach(function (l) { l.forEach(function (v) { if (v > max) max = v; }); });
+    var box = $("#visCalor");
+    if (!max) { box.innerHTML = '<p class="vis-vazio">Sem dados no período.</p>'; return; }
+    var ordem = [1, 2, 3, 4, 5, 6, 0], html = '<div class="vis-calor__grade">';
+    ordem.forEach(function (dia) {
+      html += '<span class="vis-calor__dia">' + DIAS[dia] + "</span>";
+      for (var h = 0; h < 24; h++) {
+        var v = c[dia][h], a = v ? 0.14 + 0.86 * (v / max) : 0;
+        html += '<i style="--a:' + a.toFixed(2) + '" class="' + (v ? "" : "is-zero") + '" data-dica="<b>' + DIAS_LONGOS[dia] + ", " + fmtHora(h) + "</b><br>" + fmtN(v) + ' visita(s)"></i>';
+      }
+    });
+    html += "<span></span>";
+    for (var h2 = 0; h2 < 24; h2++) html += '<span class="vis-calor__hora">' + (h2 % 3 === 0 ? h2 : "") + "</span>";
+    html += '</div><div class="vis-calor__leg"><span>menos</span><i style="--a:.14"></i><i style="--a:.43"></i><i style="--a:.71"></i><i style="--a:1"></i><span>mais</span></div>';
+    box.innerHTML = html;
+    ligarDicas(box);
+  }
+
+  function tabelaUltimas(d) {
+    var t = $("#visUltimas"), u = d.ultimas || [];
+    if (!u.length) { t.innerHTML = '<tbody><tr><td class="vis-vazio">Nenhuma visita no período.</td></tr></tbody>'; return; }
+    var hoje = new Date().toDateString();
+    t.innerHTML = "<thead><tr><th>Quando</th><th>Página</th><th>Origem</th><th>Cidade</th><th>Aparelho</th><th>Ficou</th><th></th></tr></thead><tbody>" +
+      u.map(function (x) {
+        var dt = new Date(x.t * 1000);
+        var quando = (dt.toDateString() === hoje ? "" : dt.toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" }) + " ") + dt.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+        return "<tr><td>" + quando + "</td><td>" + esc(x.pagina) + "</td><td>" + esc(x.fonte) + (x.site && x.fonte === "Outros sites" ? ' <span class="muted">(' + esc(x.site) + ")</span>" : "") +
+          "</td><td>" + (esc(x.cidade) || '<span class="muted">—</span>') + "</td><td>" + esc(x.disp) + ' <span class="muted">· ' + esc(x.so) + " · " + esc(x.nav) + "</span></td><td>" +
+          (x.tempo ? fmtTempo(x.tempo) : '<span class="muted">—</span>') + '</td><td class="vis-tags">' +
+          (x.novo ? '<span class="vis-tag">novo</span>' : "") + (x.ouviu ? '<span class="vis-tag vis-tag--ouviu">ouviu a rádio</span>' : "") + "</td></tr>";
+      }).join("") + "</tbody>";
+  }
+
+  function renderVisitas(d) {
+    var t = d.totais, a = d.anterior;
+    $("#visAgora").textContent = fmtN(d.agora);
+    $("#countAgora").textContent = d.agora ? d.agora : "";
+    $("#visDesde").textContent = d.desde ? "Contando desde " + d.desde.split("-").reverse().join("/") + ". Mostrando: " + d.rotulo + "." : "O contador começou agora: as visitas aparecem aqui assim que alguém abrir o site.";
+    var pctNovos = t.visitantes ? Math.round((t.novos / t.visitantes) * 100) : 0;
+    $("#visTotais").innerHTML =
+      visStat(fmtN(t.visitas), "visitas (páginas abertas)", variacao(t.visitas, a.visitas)) +
+      visStat(fmtN(t.visitantes), "visitantes únicos", variacao(t.visitantes, a.visitantes)) +
+      visStat(fmtN(t.ouvintes), "deram play na rádio", { t: t.visitantes ? Math.round((t.ouvintes / t.visitantes) * 100) + "% dos visitantes" : "", c: "" }) +
+      visStat(fmtTempo(t.ouvindo), "tempo total ouvindo", { t: t.ouvintes ? "média de " + fmtTempo(t.ouvindo / t.ouvintes) + " por ouvinte" : "", c: "" }) +
+      visStat(fmtTempo(t.tempoMedio), "tempo médio no site", { t: "", c: "" }) +
+      visStat(pctNovos + "%", "visitantes novos", { t: fmtN(t.novos) + " novos · " + fmtN(t.visitantes - t.novos) + " voltaram", c: "" });
+    graficoSerie(d);
+    graficoHoras(d);
+    graficoCalor(d);
+    lista($("#visFontes"), d.fontes, t.visitas);
+    lista($("#visCidades"), d.cidades, t.visitas);
+    lista($("#visDisp"), d.dispositivos, t.visitas);
+    lista($("#visPaginas"), d.paginas, t.visitas);
+    lista($("#visSistemas"), d.sistemas, t.visitas);
+    lista($("#visNav"), d.navegadores, t.visitas);
+    lista($("#visEstados"), d.estados, t.visitas);
+    lista($("#visSites"), d.sites, d.sites.reduce(function (s, i) { return s + i.n; }, 0));
+    lista($("#visPaises"), d.paises, t.visitas);
+    tabelaUltimas(d);
+    $("#visAtual").textContent = "atualizado às " + new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+  }
+
+  function carregarVisitas(silencioso) {
+    if (vis.carregando) return;
+    vis.carregando = true;
+    if (!silencioso) $("section[data-tab=visitas]").classList.add("is-carregando");
+    api("visitas&periodo=" + encodeURIComponent(vis.periodo), null, { method: "GET" })
+      .then(function (d) { vis.dados = d; renderVisitas(d); })
+      .catch(function (e) { if (!silencioso) toast(e.message, true); })
+      .then(function () { vis.carregando = false; $("section[data-tab=visitas]").classList.remove("is-carregando"); });
+  }
+  function visitasVisivel() { return (location.hash || "").slice(1) === "visitas"; }
+  $$("#visPeriodo button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      vis.periodo = b.dataset.p;
+      $$("#visPeriodo button").forEach(function (x) { x.classList.toggle("is-on", x === b); });
+      $("#visCsv").href = "api.php?acao=visitas-csv&periodo=" + encodeURIComponent(vis.periodo);
+      carregarVisitas();
+    });
+  });
+  $("#visAtualizar").addEventListener("click", function () { carregarVisitas(); });
+  window.addEventListener("hashchange", function () { if (visitasVisivel()) carregarVisitas(); });
+  // atualiza sozinho a cada minuto enquanto a página de visitas estiver aberta
+  setInterval(function () { if (visitasVisivel() && !document.hidden) carregarVisitas(true); }, 60000);
+
+  var naoConta = $("#visNaoConta");
+  try { naoConta.checked = localStorage.getItem("fmsc_naoconta") !== "0"; if (naoConta.checked) localStorage.setItem("fmsc_naoconta", "1"); } catch (e) {}
+  naoConta.addEventListener("change", function () {
+    try { localStorage.setItem("fmsc_naoconta", naoConta.checked ? "1" : "0"); } catch (e) {}
+    toast(naoConta.checked ? "Pronto: suas visitas neste aparelho não serão contadas." : "Suas visitas neste aparelho voltarão a ser contadas.");
+  });
+  $("#visApagar").addEventListener("click", function () {
+    var r = prompt("Isso apaga TODO o histórico de visitas e não dá para desfazer.\nPara confirmar, digite APAGAR:");
+    if (r === null) return;
+    if (r.trim().toUpperCase() !== "APAGAR") { toast("Nada foi apagado (a confirmação não confere).", true); return; }
+    api("visitas-apagar", { confirmar: "APAGAR" }).then(function (j) {
+      toast("Histórico apagado (" + j.apagados + " dia(s) removido(s)).");
+      carregarVisitas();
+    }).catch(function (e) { toast(e.message, true); });
+  });
+
   /* ---------- Carregar ---------- */
   api("dados", null, { method: "GET" }).then(function (j) {
     site = j.site;
@@ -947,5 +1146,6 @@
     preencherRodape();
     renderTudo();
     abrirAba();
+    carregarVisitas(true);
   }).catch(function (err) { toast(err.message, true); });
 })();

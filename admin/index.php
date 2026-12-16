@@ -119,6 +119,7 @@ $v    = '?v=' . (@filemtime(__DIR__ . '/admin.js') ?: 1);
         <div class="rail__sec">
           <p class="rail__grupo"><span>Visão geral</span></p>
           <a href="#inicio" data-tab="inicio" data-busca="início painel resumo" title="Início"><span class="rail__ico"><svg viewBox="0 0 24 24"><path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z"/></svg></span><span class="rail__txt">Início</span></a>
+          <a href="#visitas" data-tab="visitas" data-busca="visitas acessos estatísticas audiência ouvintes relatório origem aparelhos horários pico" title="Visitas ao site"><span class="rail__ico"><svg viewBox="0 0 24 24"><path d="M4 20V10h3v10zm6.5 0V4h3v16zM17 20v-7h3v7z"/></svg><span class="count count--vivo" id="countAgora"></span></span><span class="rail__txt">Visitas</span></a>
         </div>
         <div class="rail__sec">
           <p class="rail__grupo"><span>Site</span></p>
@@ -170,6 +171,87 @@ $v    = '?v=' . (@filemtime(__DIR__ . '/admin.js') ?: 1);
             <a href="#geral" class="shortcut"><strong>Streaming e WhatsApp</strong><span>Link do áudio ao vivo e número do estúdio</span></a>
           </div>
           <div class="alert" id="alertConfig" hidden></div>
+        </section>
+
+        <!-- Visitas -->
+        <section class="tab" data-tab="visitas" hidden>
+          <div class="vis-topo">
+            <div>
+              <h2>Visitas ao site</h2>
+              <p class="muted" id="visDesde">Quem visitou, de onde veio, por qual aparelho e em que horário.</p>
+            </div>
+            <div class="vis-agora" title="Pessoas com o site aberto nos últimos 5 minutos"><span class="vis-agora__dot"></span><strong id="visAgora">0</strong> no site agora</div>
+          </div>
+          <div class="vis-filtros">
+            <div class="seg" id="visPeriodo" role="tablist" aria-label="Período">
+              <button type="button" data-p="hoje" class="is-on">Hoje</button>
+              <button type="button" data-p="ontem">Ontem</button>
+              <button type="button" data-p="7">7 dias</button>
+              <button type="button" data-p="30">30 dias</button>
+              <button type="button" data-p="mes">Este mês</button>
+              <button type="button" data-p="90">90 dias</button>
+            </div>
+            <span class="vis-atual muted" id="visAtual"></span>
+            <button type="button" class="btn btn--soft btn--sm" id="visAtualizar">Atualizar</button>
+          </div>
+
+          <div class="stats stats--vis" id="visTotais"></div>
+
+          <div class="card">
+            <div class="card__head"><h2 id="visSerieTit">Visitas por hora</h2><span class="muted" id="visSerieSub"></span></div>
+            <div class="vis-serie" id="visSerie"></div>
+          </div>
+
+          <div class="vis-grid">
+            <div class="card">
+              <div class="card__head"><h2>Horários de pico</h2></div>
+              <p class="vis-pico" id="visPico"></p>
+              <div class="vis-horas" id="visHoras"></div>
+            </div>
+            <div class="card">
+              <div class="card__head"><h2>Dia da semana × horário</h2><span class="muted">quanto mais forte, mais visitas</span></div>
+              <div class="vis-calor" id="visCalor"></div>
+            </div>
+          </div>
+
+          <div class="vis-grid vis-grid--3">
+            <div class="card"><h2>De onde vieram</h2><div class="vis-lista" id="visFontes"></div></div>
+            <div class="card"><h2>Cidades</h2><div class="vis-lista" id="visCidades"></div></div>
+            <div class="card"><h2>Aparelhos</h2><div class="vis-lista" id="visDisp"></div></div>
+            <div class="card"><h2>Páginas mais vistas</h2><div class="vis-lista" id="visPaginas"></div></div>
+            <div class="card"><h2>Sistemas</h2><div class="vis-lista" id="visSistemas"></div></div>
+            <div class="card"><h2>Navegadores</h2><div class="vis-lista" id="visNav"></div></div>
+            <div class="card"><h2>Estados</h2><div class="vis-lista" id="visEstados"></div></div>
+            <div class="card"><h2>Sites que trouxeram visitas</h2><div class="vis-lista" id="visSites"></div></div>
+            <div class="card"><h2>Países</h2><div class="vis-lista" id="visPaises"></div></div>
+          </div>
+
+          <div class="card">
+            <div class="card__head"><h2>Últimas visitas</h2><span class="muted">as 60 mais recentes do período</span></div>
+            <div class="vis-tabela"><table id="visUltimas"></table></div>
+          </div>
+
+          <div class="card vis-gerenciar">
+            <h2>Gerenciar</h2>
+            <div class="vis-acoes">
+              <div>
+                <strong>Baixar planilha</strong>
+                <p class="muted">Todas as visitas do período escolhido acima, para abrir no Excel.</p>
+                <a class="btn btn--soft btn--sm" id="visCsv" href="api.php?acao=visitas-csv&amp;periodo=hoje">Baixar planilha (CSV)</a>
+              </div>
+              <div>
+                <strong>Minhas visitas</strong>
+                <p class="muted">Evita que você mesmo apareça nos números quando abre o site.</p>
+                <label class="switch"><input type="checkbox" id="visNaoConta"><span></span> Não contar as visitas deste aparelho</label>
+              </div>
+              <div>
+                <strong>Apagar histórico</strong>
+                <p class="muted">Remove todas as visitas guardadas e começa a contar do zero.</p>
+                <button type="button" class="btn btn--danger btn--sm" id="visApagar">Apagar todas as visitas</button>
+              </div>
+            </div>
+            <p class="vis-nota">O contador é do próprio site: não usa Google Analytics. O endereço IP não é guardado; a cidade é aproximada (pela rede de internet) e pode aparecer a cidade do provedor. Robôs de busca e prévias de link não entram na conta. O histórico fica guardado por 400 dias.</p>
+          </div>
         </section>
 
         <!-- Geral -->

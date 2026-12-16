@@ -5,6 +5,7 @@
  */
 declare(strict_types=1);
 require __DIR__ . '/lib.php';
+require __DIR__ . '/visitas.php';
 
 start_session();
 header('X-Content-Type-Options: nosniff');
@@ -25,7 +26,7 @@ function valid_password(string $p): ?string
     return null;
 }
 
-if ($metodo !== 'POST' && $acao !== 'dados') json_out(['erro' => 'Método não permitido.'], 405);
+if ($metodo !== 'POST' && !in_array($acao, ['dados', 'visitas', 'visitas-csv'], true)) json_out(['erro' => 'Método não permitido.'], 405);
 
 switch ($acao) {
 
@@ -117,6 +118,18 @@ switch ($acao) {
         $_SESSION['user'] = $user;
         session_regenerate_id(true);
         json_out(['ok' => true, 'usuario' => $user, 'nome' => $nome]);
+
+    /* Visitas ao site: resumo do período, planilha e limpeza. */
+    case 'visitas':
+        json_out(vis_resumo((string) ($_GET['periodo'] ?? 'hoje')));
+
+    case 'visitas-csv':
+        vis_csv((string) ($_GET['periodo'] ?? '30'));
+
+    case 'visitas-apagar':
+        check_csrf();
+        if ((string) (body()['confirmar'] ?? '') !== 'APAGAR') json_out(['erro' => 'Confirmação inválida.'], 400);
+        json_out(['ok' => true, 'apagados' => vis_apagar_tudo()]);
 }
 
 json_out(['erro' => 'Ação desconhecida.'], 404);

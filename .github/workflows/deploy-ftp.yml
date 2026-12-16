@@ -50,3 +50,4 @@ jobs:
             data/auth.php
             data/tentativas.json
             data/backups/**
+            data/visitas/**
