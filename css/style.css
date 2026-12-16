@@ -768,7 +768,7 @@ a.flink:hover .flink__ico, button.flink:hover .flink__ico { background: rgba(246
 .dev { display: inline-flex; align-items: center; gap: .35rem; font-weight: 700; color: var(--text); transition: color .2s; }
 .dev:hover { color: var(--gold); }
 /* símbolo de desenvolvimento de sistemas antes do nome */
-.dev-code { color: var(--gold); font: 800 .95rem var(--font-head); letter-spacing: -.02em; }
+.dev-code { color: var(--gold); font: 800 .85rem var(--font-head); letter-spacing: -.02em; }
 .dev svg { width: 16px; height: 16px; fill: currentColor; flex: none; }
 
 .to-top {
