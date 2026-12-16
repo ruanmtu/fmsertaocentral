@@ -52,7 +52,7 @@ a.sponsor:hover .sponsor__arrow { opacity: 1; transform: none; }
   background: radial-gradient(90% 120% at 100% 0%, rgba(246, 195, 59, .18), transparent 60%), linear-gradient(135deg, #0d3a20, #08170e);
   border-color: rgba(246, 195, 59, .45);
 }
-.sponsor--master .sponsor__logo { width: 62%; align-self: center; border-radius: 0 12px 12px 0; }
+.sponsor--master .sponsor__logo { width: auto; height: auto; flex: 0 0 auto; align-self: stretch; aspect-ratio: 16 / 9; max-width: 70%; border-radius: 0; }
 .sponsor--master .sponsor__body { flex: 1; min-width: 0; justify-content: center; padding: 1.1rem 1.3rem; }
 .sponsor--master .sponsor__body::before { display: none; }
 .sponsor--master .sponsor__body h3 { font-size: 1.25rem; }
@@ -62,4 +62,5 @@ a.sponsor:hover .sponsor__arrow { opacity: 1; transform: none; }
   align-self: flex-start; display: inline-flex; align-items: center; gap: .35rem; margin-bottom: .45rem;
   padding: .28rem .6rem; border-radius: 999px; background: var(--gold, #f6c33b); color: var(--ink, #0b1a11);
   font: 800 .64rem var(--font-head, "Plus Jakarta Sans", sans-serif); text-transform: uppercase; letter-spacing: .1em;
+  white-space: nowrap;
 }
