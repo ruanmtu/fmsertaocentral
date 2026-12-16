@@ -102,7 +102,7 @@ svg { fill: currentColor; }
 .header__inner { display: flex; align-items: center; gap: 2rem; }
 .brand { display: flex; align-items: center; gap: .75rem; flex: none; }
 /* Logo oficial com contorno branco (estilo adesivo) para destacar no verde escuro */
-.footer__logo img { width: auto; filter: drop-shadow(0 8px 16px rgba(0, 0, 0, .45)); }
+.footer__logo img { width: auto; filter: none; }
 /* no cabeçalho: só a logo, sem sombra */
 .brand__logo { width: auto; filter: none; }
 .brand__logo { height: 60px; }
@@ -550,6 +550,16 @@ a.tick:hover img { transform: translateY(-3px) scale(1.04); }
 .section--light { background: var(--light); color: var(--ink); }
 .section--light .eyebrow { color: var(--green-2); }
 .section--light .section__head p { color: var(--ink-muted); }
+/* Apoiadores no amarelo da logo */
+#apoiadores { background: #f6cc0d; border-block: 0; }
+#apoiadores .eyebrow { color: #0b3d20; }
+#apoiadores .section__head p { color: rgba(11, 26, 17, .78); }
+#apoiadores .filters button { background: rgba(255, 255, 255, .55); border-color: rgba(11, 26, 17, .18); color: #2b3a30; }
+#apoiadores .filters button:hover { background: #fff; border-color: var(--ink); color: var(--ink); }
+#apoiadores .filters button[aria-selected="true"] { background: var(--ink); border-color: var(--ink); color: var(--gold); }
+#apoiadores .sponsor { border-color: rgba(11, 26, 17, .1); box-shadow: 0 14px 30px -20px rgba(80, 60, 0, .55); }
+#apoiadores .sponsors__empty { color: rgba(11, 26, 17, .7); }
+#apoiadores .cta { box-shadow: 0 30px 60px -30px rgba(60, 45, 0, .6); }
 .filters { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 2rem; }
 .filters button {
   border: 1px solid #dfe5e1; background: #fff; color: var(--ink-muted); cursor: pointer; padding: .55rem 1.05rem; border-radius: 999px;
