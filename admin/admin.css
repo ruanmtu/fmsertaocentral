@@ -239,9 +239,9 @@ label small { font: 400 .8rem var(--font-body); color: var(--muted); }
 .rail__busca:focus-within svg { color: var(--gold); }
 
 /* lista com grupos */
-.rail__nav { display: flex; flex-direction: column; width: 100%; flex: 1; padding: 0 12px .3rem; overflow-y: auto; overflow-x: hidden; min-height: 0; scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, .16) transparent; }
-.rail__nav::-webkit-scrollbar { width: 4px; }
-.rail__nav::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, .16); border-radius: 4px; }
+.rail__nav { display: flex; flex-direction: column; width: 100%; flex: 1; padding: 0 12px .3rem; overflow-y: auto; overflow-x: hidden; min-height: 0; scrollbar-width: none; }
+/* rolagem pela roda do mouse ou pelo toque, sem a barra aparente */
+.rail__nav::-webkit-scrollbar { display: none; }
 .rail__sec { display: flex; flex-direction: column; gap: .18rem; }
 .rail__grupo {
   position: relative; height: 22px; margin: .35rem 0 .05rem; padding: 0 .55rem; display: flex; align-items: center;
