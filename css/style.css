@@ -361,6 +361,9 @@ a.ad:hover { filter: brightness(1.06); }
   .hero__content { transform: translateY(-42px); }
 }
 .strip__inner { position: relative; display: flex; align-items: center; min-height: 132px; }
+/* o contêiner da faixa não bloqueia os cliques do player (volume) por baixo dela */
+.strip, .strip__inner { pointer-events: none; }
+.strip__inner > *, .strip .destaque { pointer-events: auto; }
 .strip__faixa {
   position: absolute; inset: 50% 0 auto; transform: translateY(-50%); z-index: 1; height: 132px;
   display: flex; flex-direction: column; justify-content: center; gap: .55rem;
