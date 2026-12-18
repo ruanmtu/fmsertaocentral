@@ -976,3 +976,23 @@ a.flink:hover .flink__ico, button.flink:hover .flink__ico { background: rgba(246
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* Participe (pedidos): notebook e desktop com altura reduzida. O mobile não muda. */
+@media (min-width: 768px) {
+  .request { padding: 22px 26px !important; gap: 28px !important; }
+  .request__text p { margin: 0 !important; }
+  .checks { margin-top: 1.1rem !important; }
+  .checks li { padding: .55rem 0 !important; }
+  .form { padding: 20px !important; gap: 12px !important; }
+  .form__head { padding-bottom: 10px !important; }
+  .tipos { margin-bottom: 0 !important; }
+  .tipo span { padding: 9px 6px !important; }
+  .form__row { gap: .75rem !important; }
+  .form label { gap: .35rem !important; }
+  .form input { height: 44px !important; }
+  .form input, .form textarea { padding-top: .45rem !important; padding-bottom: .45rem !important; }
+  .form textarea { height: 78px !important; min-height: 0 !important; }
+  .btn--pedido { height: 48px !important; }
+  .form__nota { margin: 4px 0 0 !important; }
+}
+
